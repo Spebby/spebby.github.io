@@ -3,6 +3,18 @@ title = "Thom's Website"
 description = "The portfolio website of Thom 'Spebby' Mott. You can view my projects, and learn a bit about me here :)"
 default_language = "en"
 
+taxonomies = [
+  {name = "tags", feed = true},
+  {name = "categories", feed = true},
+]
+taxonomy_root = "blog"
+
+# built-in highlighter (Giallo)
+[markdown.highlighting]
+theme = "github-dark"
+style = "inline"
+error_on_missing_language = false
+
 [extra]
 # Image used for og:image / twitter:image, relative to the site root.
 default_image = "favicon.ico"
@@ -26,4 +38,5 @@ stylesheets = [
   "statusbar",
   "theme",
   "tui-bootstrap",
+  "blog",
 ]

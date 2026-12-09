@@ -36,6 +36,16 @@
         {% if page.reading_time %}<span>{{ page.reading_time }} min read</span>{% endif %}
       </div>
       {% if page.description %}<p class="tagline">{{ page.description }}</p>{% endif %}
+      {% if page.taxonomies.tags or page.taxonomies.categories %}
+      <div class="blog-taxonomies blog-post-taxonomies">
+        {% for tag in page.taxonomies.tags | default(value=[]) %}
+        <a class="blog-taxonomy" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
+        {% endfor %}
+        {% for category in page.taxonomies.categories | default(value=[]) %}
+        <a class="blog-taxonomy blog-taxonomy-category" href="{{ get_taxonomy_url(kind='categories', name=category) }}">{{ category }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
     </header>
 
     {{ page.content | safe }}
@@ -47,5 +57,53 @@
   </nav>
   <div class="more-indicator"></div>
 </div>
+<script>
+(() => {
+  const decorateCodeBlocks = () => {
+    document.querySelectorAll('.page article pre').forEach((pre) => {
+      if (pre.parentElement.classList.contains('blog-code-block')) return;
+
+      const code = pre.querySelector('code');
+      if (!code) return;
+
+      const language = code.dataset.lang || pre.dataset.lang || 'text';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'blog-code-block';
+      const toolbar = document.createElement('div');
+      toolbar.className = 'blog-code-toolbar';
+
+      const label = document.createElement('span');
+      label.className = 'blog-code-language';
+      label.textContent = language;
+
+      const button = document.createElement('button');
+      button.className = 'blog-code-copy';
+      button.type = 'button';
+      button.textContent = 'Copy';
+      button.addEventListener('click', async () => {
+        const source = code.innerText;
+        try {
+          await navigator.clipboard.writeText(source);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Copy failed';
+        }
+        window.setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+      });
+
+      toolbar.append(label, button);
+      pre.parentNode.insertBefore(wrapper, pre);
+      wrapper.append(toolbar, pre);
+    });
+  };
+
+  document.addEventListener('turbo:load', decorateCodeBlocks);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', decorateCodeBlocks, {once: true});
+  } else {
+    decorateCodeBlocks();
+  }
+})();
+</script>
 {% endblock content %}
 

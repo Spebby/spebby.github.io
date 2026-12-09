@@ -1,0 +1,140 @@
+/* Blog taxonomy and code-block presentation. Uses the site's TUI colour tokens. */
+.blog-taxonomies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.blog-post-taxonomies {
+  margin-top: 0.85rem;
+}
+
+.blog-taxonomy {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.15rem 0.45rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.blog-taxonomy:hover,
+.blog-taxonomy:focus-visible {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.blog-taxonomy-category {
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+}
+
+.blog-taxonomy-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.65rem;
+}
+
+.blog-taxonomy-index-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.85rem;
+  color: var(--fg);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+
+.blog-taxonomy-index-item:hover,
+.blog-taxonomy-index-item:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.blog-taxonomy-count {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-code-block {
+  margin: 1.25rem 0;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, #000 30%, transparent);
+  overflow: hidden;
+}
+
+.blog-code-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.2rem;
+  padding: 0.3rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.blog-code-copy {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.15rem 0.5rem;
+  color: var(--fg);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.blog-code-copy:hover,
+.blog-code-copy:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.blog-code-block pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: transparent !important;
+  tab-size: 4;
+}
+
+.blog-code-block pre code {
+  display: block;
+  min-width: max-content;
+  color: inherit;
+  background: transparent;
+}
+
+.blog-code-block .giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+
+.blog-code-block .giallo-ln {
+  display: inline-block;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0.4em;
+  min-width: 3ch;
+  text-align: right;
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-taxonomy { transition: none; }
+}
+

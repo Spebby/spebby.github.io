@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block meta %}
+  {% set title = taxonomy.name | capitalize %}
+  <title>{{ title }} · {{ config.title }}</title>
+  <meta name="description" content="Browse blog {{ taxonomy.name }}.">
+  <meta property="og:title" content="{{ title }} · {{ config.title }}">
+  <meta property="og:description" content="Browse blog {{ taxonomy.name }}.">
+  <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
+  <meta property="og:url" content="{{ current_url }}">
+  <meta property="og:type" content="website">
+{% endblock meta %}
+
+{% block content %}
+<div class="page scrollpane">
+  <header>
+    <p><a href="{{ get_url(path='blog/', trailing_slash=true) }}">← Back to blog</a></p>
+    <h1>{{ taxonomy.name | capitalize }}</h1>
+    <p class="tagline">Browse posts by {{ taxonomy.name }}.</p>
+  </header>
+
+  <div class="blog-taxonomy-index">
+    {% for term in terms %}
+    <a class="blog-taxonomy-index-item" href="{{ term.permalink }}">
+      <span>{{ term.name }}</span>
+      <span class="blog-taxonomy-count">{{ term.page_count }}</span>
+    </a>
+    {% else %}
+    <p>No {{ taxonomy.name }} yet.</p>
+    {% endfor %}
+  </div>
+  <div class="more-indicator"></div>
+</div>
+{% endblock content %}
