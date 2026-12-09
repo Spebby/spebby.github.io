@@ -12,12 +12,9 @@ import { initThemes } from "./themes";
 function updateNavigation(): void {
   const path = window.location.pathname;
 
-  for (const link of document.querySelectorAll<HTMLAnchorElement>(
-    ".tabs a[data-nav]",
-  )) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(".tabs a[data-nav]")) {
     const target = new URL(link.href).pathname;
-    const active =
-      target === path || (target.endsWith("/blog/") && path.startsWith(target));
+    const active = target === path || (target.endsWith("/blog/") && path.startsWith(target));
     link.classList.toggle("active", active);
 
     if (active) link.setAttribute("aria-current", "page");

@@ -25,7 +25,8 @@ function filterProjects(): void {
     const description = card.dataset.projectDescription ?? "";
     const tags = getProjectTags(card);
     const searchable = `${title} ${description} ${tags.join(" ")}`.toLocaleLowerCase();
-    const matches = (!query || searchable.includes(query)) &&
+    const matches =
+      (!query || searchable.includes(query)) &&
       (!selectedTag || tags.some((tag) => tag.toLocaleLowerCase() === selectedTag));
 
     card.hidden = !matches;
@@ -55,9 +56,7 @@ export function initProjectFilters(): void {
   }
 
   tagSelect.replaceChildren(new Option("All tags", ""));
-  for (const [value, label] of [...tags.entries()].sort((a, b) =>
-    a[1].localeCompare(b[1])
-  )) {
+  for (const [value, label] of [...tags.entries()].sort((a, b) => a[1].localeCompare(b[1]))) {
     tagSelect.add(new Option(label, value));
   }
 

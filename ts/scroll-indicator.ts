@@ -21,16 +21,13 @@ let observer: ResizeObserver | null = null;
 let listenersInstalled = false;
 
 function updateAll(): void {
-  for (const pane of document.querySelectorAll(".scrollpane"))
-    updateIndicator(pane);
+  for (const pane of document.querySelectorAll(".scrollpane")) updateIndicator(pane);
 }
 
 export function initScrollIndicators(): void {
   if (!listenersInstalled) {
     window.addEventListener("resize", updateAll, { passive: true });
-    document.addEventListener("turbo:before-render", () =>
-      observer?.disconnect(),
-    );
+    document.addEventListener("turbo:before-render", () => observer?.disconnect());
     listenersInstalled = true;
   }
 

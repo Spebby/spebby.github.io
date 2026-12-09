@@ -18,11 +18,7 @@ const DIAMOND_WX = 2 * MESH_HALF_RANGE * Math.cos(YAW); // max |view.x|
 const DIAMOND_HY = 2 * MESH_HALF_RANGE * Math.cos(YAW) * Math.sin(PITCH); // max |view.y|
 const BASE_ZOOM = 0.4;
 
-function compileShader(
-  gl: WebGLRenderingContext,
-  type: number,
-  source: string,
-): WebGLShader {
+function compileShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader {
   const shader = gl.createShader(type);
   if (!shader) throw new Error("gl.createShader() failed.");
 

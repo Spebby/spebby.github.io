@@ -67,15 +67,12 @@ function save(): void {
 
 /** Takes a stored value only if it has the same type as the default. */
 function restoreKey<K extends SettingKey>(key: K, candidate: unknown): void {
-  if (typeof candidate === typeof DEFAULTS[key])
-    values[key] = candidate as SettingValues[K];
+  if (typeof candidate === typeof DEFAULTS[key]) values[key] = candidate as SettingValues[K];
 }
 
 function loadSaved(): void {
   try {
-    const saved: unknown = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) ?? "{}",
-    );
+    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
     if (typeof saved !== "object" || saved === null) return;
     const record = saved as Record<string, unknown>;
     for (const key of KEYS) restoreKey(key, record[key]);
@@ -89,10 +86,7 @@ function applyGlobal(key: SettingKey): void {
   const root = document.documentElement.style;
   switch (key) {
     case "transparency":
-      root.setProperty(
-        "--transparency",
-        `${Math.round(values.transparency * 100)}%`,
-      );
+      root.setProperty("--transparency", `${Math.round(values.transparency * 100)}%`);
       break;
     case "blur":
       root.setProperty("--blur", `${Math.round(values.blur * 25)}px`);
@@ -131,10 +125,7 @@ export const settings = {
   get: <K extends SettingKey>(key: K): SettingValues[K] => values[key],
   set,
   reset,
-  onChange: (
-    keys: readonly SettingKey[],
-    fn: (key: SettingKey) => void,
-  ): (() => void) => {
+  onChange: (keys: readonly SettingKey[], fn: (key: SettingKey) => void): (() => void) => {
     const listener = { keys, fn };
     listeners.push(listener);
     return () => {
@@ -303,9 +294,7 @@ function buildRow(control: Control): Row {
     input.step = String(control.step);
     output = document.createElement("span");
     output.className = "setting-value";
-    input.addEventListener("input", () =>
-      set(control.key, Number.parseFloat(input.value)),
-    );
+    input.addEventListener("input", () => set(control.key, Number.parseFloat(input.value)));
     row.append(name, input, output);
   }
 
