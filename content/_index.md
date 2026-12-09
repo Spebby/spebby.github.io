@@ -7,7 +7,13 @@ aliases = ["/Home/", "/home/", "/Landing/", "/landing/"]
 [extra]
 layout = "split"
 tagline = "game dev · computer graphics · game ai"
-projects = "data/projFeat.json"
+
+featured = [
+    "gambagun",
+    "california2",
+    "wang-slime",
+    "webgl",
+]
 
 [[extra.profiles]]
 label = "GitHub"

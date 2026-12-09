@@ -54,7 +54,6 @@
 
             Build:
               nix run .#build    Bundle TypeScript and build the Zola site
-              nix run build      ditto
               nix run            Run the default build app (ditto)
 
             Development:

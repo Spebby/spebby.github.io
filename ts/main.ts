@@ -3,7 +3,7 @@ import "./core";
 
 import { initClock } from "./clock";
 import { startPeekers } from "./peekers";
-import { loadProjects } from "./projects";
+import { initProjectFilters } from "./projects-filter";
 import { initScrollIndicators } from "./scroll-indicator";
 import { mountSettings, unmountSettings } from "./settings";
 import { startTerrain } from "./terrain";
@@ -28,11 +28,10 @@ function updateNavigation(): void {
 function initPage(): void {
   updateNavigation();
   initScrollIndicators();
+  initProjectFilters();
 
   const settingsRoot = document.getElementById("settingsRoot");
   if (settingsRoot) mountSettings(settingsRoot);
-
-  void loadProjects();
 
   // Turbo restores the body class from the fetched page, so we'll need to
   // remove the fallback present there so theres no visual glitches

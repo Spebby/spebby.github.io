@@ -1,0 +1,10 @@
++++
+title = "California 2"
+description = "A vastly overhauled update for the 2019 'California' map for Unturned. The project had 6 years of development time with 5-6 active developers at any given time from many countries. This update featured a greatly expanded map, gameplay loop and increased visual fidelity."
+weight = 2
+
+[extra]
+image = "/img/cards/C2.png"
+link = "https://store.steampowered.com/news/app/304930/view/502855621608997213?l=english"
+tags = ["Unturned", "2026"]
++++

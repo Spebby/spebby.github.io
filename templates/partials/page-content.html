@@ -17,8 +17,38 @@
   </div>
 
   <div class="pane pane-cards scrollpane">
-    {% if extra.projects %}
-    <div class="cards row g-4 justify-content-center" data-projects="{{ get_url(path=extra.projects) }}"></div>
+    {% if extra.all_projects %}
+    <div class="project-filters mb-4" data-project-filters>
+      <label class="visually-hidden" for="project-search">Search projects</label>
+      <input id="project-search" class="project-filter-search" type="search"
+             placeholder="search projects..." autocomplete="off" data-project-search>
+      <label class="visually-hidden" for="project-tag">Filter by tag</label>
+      <div class="project-filter-select">
+        <select id="project-tag" data-project-tag>
+          <option value="">all tags</option>
+        </select>
+      </div>
+      <output class="project-filter-count" aria-live="polite" data-project-count>All projects</output>
+    </div>
+    {% endif %}
+    <div class="cards row g-4 justify-content-center" data-project-list>
+      {% if extra.featured %}
+        {% set project_section = get_section(path="projects/_index.md") %}
+        {% for featured_slug in extra.featured %}
+          {% for project in project_section.pages %}
+            {% if project.slug == featured_slug %}
+              {% include "partials/project-card.html" %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% elif extra.all_projects %}
+        {% for project in content_page.pages %}
+          {% include "partials/project-card.html" %}
+        {% endfor %}
+      {% endif %}
+    </div>
+    {% if extra.all_projects %}
+    <p class="small text-body-secondary text-center mt-3" data-project-empty hidden>No projects match those filters.</p>
     {% endif %}
     <div class="more-indicator"></div>
   </div>
@@ -34,3 +64,4 @@
   <div class="more-indicator"></div>
 </div>
 {% endif %}
+

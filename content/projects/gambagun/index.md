@@ -1,0 +1,11 @@
++++
+title = "Gamba Gun"
+description = "An ongoing action roguelike game project, developed by 'Nolamo Softworks'. My contributions focus on refactoring the project and managing development of supporting gameplay systems, specifically the GPU-based splats, enemy AI and localisation systems."
+weight = 1
+
+[extra]
+image = "/img/cards/Gamba.png"
+link = "https://store.steampowered.com/app/3497930/Gamba_Gun/"
+credit = "https://x.com/FlodotelitoKifo"
+tags = ["Unity", "WIP"]
++++
