@@ -1,6 +1,5 @@
 +++
-title = "Résumé"
-template = "redirect.html"
+title = "CV"
 aliases = ["/Resume/", "/CV/", "/cv/"]
 
 [extra]

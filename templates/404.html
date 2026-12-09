@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block meta %}
+  <title>404 · {{ config.title }}</title>
+  <meta name="description" content="The page you're looking for could not be found.">
+  <meta name="robots" content="noindex">
+{% endblock meta %}
+
+{% block content %}
+<div class="page scrollpane">
+  <h1>404</h1>
+  <p class="tagline">page not found</p>
+  <p>The page you're looking for doesn't exist, or may have moved.</p>
+  <p>
+    <a class="btn tui-btn tui-btn-accent" href="{{ get_url(path='/', trailing_slash=true) }}">Return home</a>
+    <a class="btn tui-btn" href="{{ get_url(path='blog/', trailing_slash=true) }}">Visit the blog</a>
+  </p>
+  <div class="more-indicator"></div>
+</div>
+{% endblock content %}

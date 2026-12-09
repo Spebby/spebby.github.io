@@ -1,0 +1,11 @@
+{# partial, for sites that want different navigation comp #}
+<nav class="tabs" aria-label="Primary navigation">
+  <a class="tab" data-nav href="{{ get_url(path='/', trailing_slash=true) }}">~/home</a>
+  <a class="tab" data-nav href="{{ get_url(path='about/', trailing_slash=true) }}">~/about</a>
+  <a class="tab" data-nav href="{{ get_url(path='projects/', trailing_slash=true) }}">~/projects</a>
+  <a class="tab" data-nav href="{{ get_url(path='blog/', trailing_slash=true) }}">~/blog</a>
+  <a class="tab" data-nav href="{{ get_url(path='resume/', trailing_slash=true) }}">~/resume</a>
+  <a class="tab" data-nav href="{{ get_url(path='contact/', trailing_slash=true) }}">~/contact</a>
+  <a class="tab" data-nav href="{{ get_url(path='settings/', trailing_slash=true) }}">~/settings</a>
+</nav>
+

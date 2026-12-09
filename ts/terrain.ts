@@ -18,7 +18,11 @@ const DIAMOND_WX = 2 * MESH_HALF_RANGE * Math.cos(YAW); // max |view.x|
 const DIAMOND_HY = 2 * MESH_HALF_RANGE * Math.cos(YAW) * Math.sin(PITCH); // max |view.y|
 const BASE_ZOOM = 0.4;
 
-function compileShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader {
+function compileShader(
+  gl: WebGLRenderingContext,
+  type: number,
+  source: string,
+): WebGLShader {
   const shader = gl.createShader(type);
   if (!shader) throw new Error("gl.createShader() failed.");
 
@@ -82,17 +86,26 @@ function buildMesh(): { positions: Float32Array; indices: Uint16Array } {
     }
   }
 
-  return { positions: new Float32Array(positions), indices: new Uint16Array(indices) };
+  return {
+    positions: new Float32Array(positions),
+    indices: new Uint16Array(indices),
+  };
 }
 
 export function startTerrain(): void {
-  const body = document.body;
-
   // The CSS fallback is on by default (<body class="shader-fallback">); it is removed
   // once the terrain initialises, and restored if anything fails.
-  const canvas = document.createElement("canvas");
-  canvas.id = "terrain-bg";
-  Object.assign(canvas.style, {
+  const canvas = document.querySelector<HTMLCanvasElement>("#terrain-bg");
+  if (!canvas) {
+    document.body.classList.add("shader-fallback");
+    console.error("[terrain-bg] Missing persistent canvas.");
+    return;
+  }
+  const terrainCanvas = canvas;
+  if (terrainCanvas.dataset.initialized === "true") return;
+  terrainCanvas.dataset.initialized = "true";
+
+  Object.assign(terrainCanvas.style, {
     position: "fixed",
     inset: "0",
     width: "100vw",
@@ -101,17 +114,16 @@ export function startTerrain(): void {
     pointerEvents: "none",
     zIndex: "0",
   });
-  body.prepend(canvas);
-
   function fail(reason: string, error?: unknown): void {
     console.error(`[terrain-bg] ${reason}`, error ?? "");
-    canvas.remove();
-    body.classList.add("shader-fallback");
+    terrainCanvas.style.display = "none";
+    delete terrainCanvas.dataset.ready;
+    document.body.classList.add("shader-fallback");
   }
 
   let context: WebGLRenderingContext | null;
   try {
-    context = canvas.getContext("webgl", {
+    context = terrainCanvas.getContext("webgl", {
       alpha: false,
       antialias: false,
       depth: true,
@@ -133,9 +145,9 @@ export function startTerrain(): void {
     const width = Math.max(1, Math.floor(window.innerWidth * dpr * QUALITY));
     const height = Math.max(1, Math.floor(window.innerHeight * dpr * QUALITY));
 
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
+    if (terrainCanvas.width !== width || terrainCanvas.height !== height) {
+      terrainCanvas.width = width;
+      terrainCanvas.height = height;
       gl.viewport(0, 0, width, height);
     }
 
@@ -227,7 +239,7 @@ export function startTerrain(): void {
     gl.uniform1f(uHue, settings.get("hue"));
     gl.uniform1f(uIntensity, settings.get("intensity"));
     gl.uniform1f(uBands, settings.get("bands"));
-    gl.uniform2f(uResolution, canvas.width, canvas.height);
+    gl.uniform2f(uResolution, terrainCanvas.width, terrainCanvas.height);
     gl.uniform2f(uMouse, mouseX, mouseY);
     gl.uniform1f(uMouseActive, mouseActive);
     gl.uniform1f(uZoom, currentZoom);
@@ -236,13 +248,14 @@ export function startTerrain(): void {
     gl.drawElements(gl.TRIANGLES, mesh.indices.length, gl.UNSIGNED_SHORT, 0);
   }
 
-  canvas.addEventListener("webglcontextlost", (event) => {
+  terrainCanvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
     stopped = true;
     core.remove(render);
     fail("WebGL context was lost.");
   });
 
-  body.classList.remove("shader-fallback");
+  terrainCanvas.dataset.ready = "true";
+  document.body.classList.remove("shader-fallback");
   core.add(render);
 }

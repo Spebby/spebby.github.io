@@ -4,3 +4,4 @@ result
 static/js/
 _site/
 .pre-commit-config.yaml
+*.zip

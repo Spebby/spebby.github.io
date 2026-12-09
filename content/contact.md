@@ -1,6 +1,5 @@
 +++
 title = "Contact"
-template = "redirect.html"
 aliases = ["/Contact/"]
 
 [extra]

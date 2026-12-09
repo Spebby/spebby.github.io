@@ -16,29 +16,41 @@ export function updateScrollpane(pane: Element): void {
   updateIndicator(pane);
 }
 
+const initialized = new WeakSet<Element>();
+let observer: ResizeObserver | null = null;
+let listenersInstalled = false;
+
+function updateAll(): void {
+  for (const pane of document.querySelectorAll(".scrollpane"))
+    updateIndicator(pane);
+}
+
 export function initScrollIndicators(): void {
-  const panes = Array.from(document.querySelectorAll(".scrollpane"));
-
-  for (const pane of panes) {
-    pane.addEventListener("scroll", () => updateIndicator(pane), { passive: true });
+  if (!listenersInstalled) {
+    window.addEventListener("resize", updateAll, { passive: true });
+    document.addEventListener("turbo:before-render", () =>
+      observer?.disconnect(),
+    );
+    listenersInstalled = true;
   }
 
-  window.addEventListener("resize", () => {
-    for (const pane of panes) updateIndicator(pane);
-  });
+  if (!observer) {
+    observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const pane = entry.target.closest(".scrollpane");
+        if (pane) updateIndicator(pane);
+      }
+    });
+  }
 
-  // Watch the content, because its size can change without changing the
-  // scrollpane's own size.
-  const observer = new ResizeObserver((entries) => {
-    for (const entry of entries) {
-      const pane = entry.target.closest(".scrollpane");
-      if (pane) updateIndicator(pane);
+  for (const pane of document.querySelectorAll(".scrollpane")) {
+    if (!initialized.has(pane)) {
+      pane.addEventListener("scroll", () => updateIndicator(pane), {
+        passive: true,
+      });
+      initialized.add(pane);
     }
-  });
-
-  for (const pane of panes) {
     for (const child of Array.from(pane.children)) observer.observe(child);
+    updateIndicator(pane);
   }
-
-  for (const pane of panes) updateIndicator(pane);
 }

@@ -44,8 +44,12 @@ const KEYS = Object.keys(DEFAULTS) as SettingKey[];
 
 const values: SettingValues = { ...DEFAULTS };
 
-type Listener = { readonly keys: readonly SettingKey[]; readonly fn: (key: SettingKey) => void };
+type Listener = {
+  readonly keys: readonly SettingKey[];
+  readonly fn: (key: SettingKey) => void;
+};
 const listeners: Listener[] = [];
+let cleanupSettings: (() => void) | null = null;
 
 function notify(key: SettingKey): void {
   for (const listener of listeners) {
@@ -63,12 +67,15 @@ function save(): void {
 
 /** Takes a stored value only if it has the same type as the default. */
 function restoreKey<K extends SettingKey>(key: K, candidate: unknown): void {
-  if (typeof candidate === typeof DEFAULTS[key]) values[key] = candidate as SettingValues[K];
+  if (typeof candidate === typeof DEFAULTS[key])
+    values[key] = candidate as SettingValues[K];
 }
 
 function loadSaved(): void {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
+    const saved: unknown = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) ?? "{}",
+    );
     if (typeof saved !== "object" || saved === null) return;
     const record = saved as Record<string, unknown>;
     for (const key of KEYS) restoreKey(key, record[key]);
@@ -82,7 +89,10 @@ function applyGlobal(key: SettingKey): void {
   const root = document.documentElement.style;
   switch (key) {
     case "transparency":
-      root.setProperty("--transparency", `${Math.round(values.transparency * 100)}%`);
+      root.setProperty(
+        "--transparency",
+        `${Math.round(values.transparency * 100)}%`,
+      );
       break;
     case "blur":
       root.setProperty("--blur", `${Math.round(values.blur * 25)}px`);
@@ -121,8 +131,16 @@ export const settings = {
   get: <K extends SettingKey>(key: K): SettingValues[K] => values[key],
   set,
   reset,
-  onChange: (keys: readonly SettingKey[], fn: (key: SettingKey) => void): void => {
-    listeners.push({ keys, fn });
+  onChange: (
+    keys: readonly SettingKey[],
+    fn: (key: SettingKey) => void,
+  ): (() => void) => {
+    const listener = { keys, fn };
+    listeners.push(listener);
+    return () => {
+      const index = listeners.indexOf(listener);
+      if (index >= 0) listeners.splice(index, 1);
+    };
   },
 };
 
@@ -285,7 +303,9 @@ function buildRow(control: Control): Row {
     input.step = String(control.step);
     output = document.createElement("span");
     output.className = "setting-value";
-    input.addEventListener("input", () => set(control.key, Number.parseFloat(input.value)));
+    input.addEventListener("input", () =>
+      set(control.key, Number.parseFloat(input.value)),
+    );
     row.append(name, input, output);
   }
 
@@ -305,8 +325,17 @@ function refreshRow({ row, input, output, control }: Row): void {
   row.classList.toggle("disabled", off);
 }
 
+/** Releases the settings page's subscription before Turbo replaces its DOM. */
+export function unmountSettings(): void {
+  cleanupSettings?.();
+  cleanupSettings = null;
+}
+
 /** Builds the settings controls into `root`. */
 export function mountSettings(root: HTMLElement): void {
+  unmountSettings();
+  root.replaceChildren();
+
   const rows: Row[] = [];
 
   for (const group of SCHEMA) {
@@ -334,10 +363,12 @@ export function mountSettings(root: HTMLElement): void {
   const refresh = (): void => {
     for (const row of rows) refreshRow(row);
   };
-  listeners.push({ keys: rows.map((row) => row.control.key), fn: refresh });
+  const unsubscribe = settings.onChange(
+    rows.map((row) => row.control.key),
+    refresh,
+  );
+  cleanupSettings = unsubscribe;
   refresh();
 
-  // The tab router ran before this content existed; nudge the "-- more --"
-  // indicators to re-measure.
   window.dispatchEvent(new Event("resize"));
 }

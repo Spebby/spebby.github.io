@@ -1,21 +1,5 @@
-{%- set parts = url | split(pat="/") -%}
-{%- set slug = parts | nth(n=parts | length - 2) -%}
-{%- set home = get_section(path="_index.md") -%}
-
-{%- set_global is_tab = false -%}
-{%- for tab in home.extra.tabs -%}
-  {%- if tab.slug == slug -%}
-    {%- set_global is_tab = true -%}
-  {%- endif -%}
-{%- endfor -%}
-
-{%- set tab_target = get_url(path="/", trailing_slash=true) ~ "#" ~ slug -%}
-{%- if is_tab -%}
-  {%- set target = tab_target -%}
-{%- else -%}
-  {%- set target = url -%}
-{%- endif -%}
-
+{# Zola passes the canonical destination URL for an alias page. #}
+{%- set target = url -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -30,3 +14,4 @@
   <p><a href="{{ target | safe }}">Continue</a></p>
 </body>
 </html>
+

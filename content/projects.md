@@ -1,6 +1,5 @@
 +++
 title = "Projects"
-template = "redirect.html"
 aliases = ["/Projects/", "/Portfolio/", "/portfolio/", "/Work/", "/work/"]
 
 [extra]

@@ -23,6 +23,29 @@
         pkgs = import nixpkgs { inherit system; };
         inherit (nixpkgs) lib;
 
+        # at some point I should rlly just make a dedicated package for this,
+        # but Hotwire Turbo is not packaged, so instead just get an NPM pck
+        # and expose it as a node_modules package for esbuild's resolver.
+        turbo = pkgs.stdenvNoCC.mkDerivation {
+          pname = "hotwired-turbo";
+          version = "8.0.23";
+          src = pkgs.fetchurl {
+            url = "https://registry.npmjs.org/@hotwired/turbo/-/turbo-8.0.23.tgz";
+            hash = "sha512-GZ7cijxEZ6Ig71u7rD6LHaRv/wcE/hNsc+nEfiWOkLNqUgLOwo5MNGWOy5ZV9ZUDSiQx1no7YxjTNnT4O6//cQ==";
+          };
+          nativeBuildInputs = [ pkgs.gnutar ];
+          dontUnpack = true;
+          installPhase = ''
+            mkdir -p "$out"
+            tar -xzf "$src" --strip-components=1 -C "$out"
+          '';
+        };
+
+        turboNodeModules = pkgs.runCommand "hotwired-turbo-node-modules" { } ''
+          mkdir -p "$out/@hotwired"
+          ln -s ${turbo} "$out/@hotwired/turbo"
+        '';
+
         help = pkgs.writeShellApplication {
           name = "help";
           text = ''
@@ -88,6 +111,7 @@
           ];
           text = ''
             set -e
+            export NODE_PATH="${turboNodeModules}"
             esbuild ${esbuildFlags}
             zola build "$@"
           '';
@@ -106,6 +130,7 @@
 
           buildPhase = ''
             runHook preBuild
+            export NODE_PATH="${turboNodeModules}"
             esbuild ${esbuildFlags}
             zola build --output-dir "$out"
             runHook postBuild
@@ -157,6 +182,7 @@
           ];
 
           text = ''
+            export NODE_PATH="${turboNodeModules}"
             esbuild ${esbuildFlags}
             esbuild ${esbuildFlags} --watch=forever --log-level=warning &
             trap 'kill 0' EXIT
@@ -196,13 +222,13 @@
           help = {
             type = "app";
             program = "${help}/bin/help";
-            meta.description = "Show available project commands";
+            meta.description = "Show available commands";
           };
 
           preview = {
             type = "app";
             program = "${preview}/bin/preview";
-            meta.description = "Build and serve a local production preview";
+            meta.description = "Build & serve a local production preview";
           };
 
           default = self.apps.${system}.build;

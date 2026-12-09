@@ -1,7 +1,22 @@
-{#- One real page; every other URL is a redirect shim and should not be indexed. -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{{ get_url(path="/", trailing_slash=true) }}</loc>
   </url>
+  {% set root = get_section(path="_index.md") %}
+  {% for page in root.pages %}
+  <url>
+    <loc>{{ page.permalink }}</loc>
+  </url>
+  {% endfor %}
+  {% set blog = get_section(path="blog/_index.md") %}
+  <url>
+    <loc>{{ blog.permalink }}</loc>
+  </url>
+  {% for post in blog.pages %}
+  <url>
+    <loc>{{ post.permalink }}</loc>
+  </url>
+  {% endfor %}
 </urlset>
+

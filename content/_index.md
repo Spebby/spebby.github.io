@@ -1,34 +1,13 @@
 +++
 title = "Thom Mott"
 template = "index.html"
+page_template = "page.html"
 aliases = ["/Home/", "/home/", "/Landing/", "/landing/"]
 
 [extra]
 layout = "split"
 tagline = "game dev · computer graphics · game ai"
 projects = "data/projFeat.json"
-
-# Tabs, in display order. Each slug other than "home" is a Markdown file at
-# content/<slug>.md that supplies the pane's text, and `/<slug>/` redirects to
-# `/#<slug>`. "home" is this file.
-
-[[extra.tabs]]
-slug = "home"
-
-[[extra.tabs]]
-slug = "about"
-
-[[extra.tabs]]
-slug = "projects"
-
-[[extra.tabs]]
-slug = "resume"
-
-[[extra.tabs]]
-slug = "contact"
-
-[[extra.tabs]]
-slug = "settings"
 
 [[extra.profiles]]
 label = "GitHub"

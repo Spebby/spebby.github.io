@@ -1,6 +1,5 @@
 +++
 title = "Settings"
-template = "redirect.html"
 aliases = ["/Settings/"]
 
 [extra]
