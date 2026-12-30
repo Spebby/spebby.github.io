@@ -10,10 +10,10 @@
   <meta property="og:url" content="{{ current_url }}">
   <meta property="og:type" content="article">
   {% if page.date %}
-  <meta property="article:published_time" content="{{ page.date | date(format='%+') }}">
+  <meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
   {% endif %}
   {% if page.updated %}
-  <meta property="article:modified_time" content="{{ page.updated | date(format='%+') }}">
+  <meta property="article:modified_time" content="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
   {% endif %}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page.title }} · {{ config.title }}">
@@ -24,13 +24,13 @@
 
 {% block content %}
 <div class="page scrollpane">
-  <article>
+  <article class="blog-post">
     <header>
       <p><a href="{{ get_url(path='blog/', trailing_slash=true) }}">← All posts</a></p>
       <h1>{{ page.title }}</h1>
       <div class="blog-entry-meta">
         {% if page.date %}
-        <time datetime="{{ page.date | date(format='%+') }}">{{ page.date | date(format='%B %d, %Y') }}</time>
+        <time datetime="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">{{ page.date | date(format='%B %d, %Y') }}</time>
         {% endif %}
         {% if page.updated %}<span>Updated {{ page.updated | date(format='%B %d, %Y') }}</span>{% endif %}
         {% if page.reading_time %}<span>{{ page.reading_time }} min read</span>{% endif %}
@@ -48,7 +48,27 @@
       {% endif %}
     </header>
 
-    {{ page.content | safe }}
+    {% set blog_content = page.content
+      | regex_replace(
+          pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)" title="(?P<caption>[^"]+)"[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
+          rep=`<figure class="post-figure post-figure--side"><img src="$src" alt="$alt"><figcaption>$caption</figcaption></figure>`
+        )
+      | regex_replace(
+          pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)"(?: title="")?[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
+          rep=`<figure class="post-figure post-figure--side"><img src="$src" alt="$alt"></figure>`
+        )
+      | regex_replace(
+          pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)" title="(?P<caption>[^"]+)"[[:space:]]*/>[[:space:]]*</p>`,
+          rep=`<figure class="post-figure"><img src="$src" alt="$alt"><figcaption>$caption</figcaption></figure>`
+        )
+      | regex_replace(
+          pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)"(?: title="")?[[:space:]]*/>[[:space:]]*</p>`,
+          rep=`<figure class="post-figure"><img src="$src" alt="$alt"></figure>`
+        )
+    %}
+    <div class="blog-post-body">
+      {{ blog_content | safe }}
+    </div>
   </article>
 
   <nav class="blog-post-nav" aria-label="Post navigation">
@@ -57,53 +77,5 @@
   </nav>
   <div class="more-indicator"></div>
 </div>
-<script>
-(() => {
-  const decorateCodeBlocks = () => {
-    document.querySelectorAll('.page article pre').forEach((pre) => {
-      if (pre.parentElement.classList.contains('blog-code-block')) return;
-
-      const code = pre.querySelector('code');
-      if (!code) return;
-
-      const language = code.dataset.lang || pre.dataset.lang || 'text';
-      const wrapper = document.createElement('div');
-      wrapper.className = 'blog-code-block';
-      const toolbar = document.createElement('div');
-      toolbar.className = 'blog-code-toolbar';
-
-      const label = document.createElement('span');
-      label.className = 'blog-code-language';
-      label.textContent = language;
-
-      const button = document.createElement('button');
-      button.className = 'blog-code-copy';
-      button.type = 'button';
-      button.textContent = 'Copy';
-      button.addEventListener('click', async () => {
-        const source = code.innerText;
-        try {
-          await navigator.clipboard.writeText(source);
-          button.textContent = 'Copied';
-        } catch {
-          button.textContent = 'Copy failed';
-        }
-        window.setTimeout(() => { button.textContent = 'Copy'; }, 1600);
-      });
-
-      toolbar.append(label, button);
-      pre.parentNode.insertBefore(wrapper, pre);
-      wrapper.append(toolbar, pre);
-    });
-  };
-
-  document.addEventListener('turbo:load', decorateCodeBlocks);
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', decorateCodeBlocks, {once: true});
-  } else {
-    decorateCodeBlocks();
-  }
-})();
-</script>
 {% endblock content %}
 

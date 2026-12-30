@@ -6,15 +6,18 @@
   <meta name="description" content="{{ description }}">
   <meta property="og:title" content="{{ page.title }} · {{ config.title }}">
   <meta property="og:description" content="{{ description }}">
+
   {% if page.extra.image %}
-    {% if page.extra.image is starting_with("http") %}
+    {% if page.extra.image is starting_with(pat="http") %}
       <meta property="og:image" content="{{ page.extra.image }}">
     {% else %}
-      <meta property="og:image" content="{{ get_url(path=page.extra.image | trim_start_matches(pat="/")) }}">
+      {% set image_path = page.extra.image | trim_start(pat="/") %}
+      <meta property="og:image" content="{{ get_url(path=image_path) }}">
     {% endif %}
   {% else %}
-  <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
+    <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
   {% endif %}
+
   <meta property="og:url" content="{{ current_url }}">
   <meta property="og:type" content="article">
 {% endblock meta %}
@@ -23,7 +26,10 @@
 <div class="page scrollpane project-detail">
   <p><a href="{{ get_url(path='projects/') }}">← All projects</a></p>
   <h1>{{ page.title }}</h1>
-  {% if page.description %}<p class="tagline">{{ page.description }}</p>{% endif %}
+
+  {% if page.description %}
+    <p class="tagline">{{ page.description }}</p>
+  {% endif %}
 
   {% if page.extra.video %}
     {% set video_embed = page.extra.video | replace(from="watch?v=", to="embed/") %}
@@ -32,31 +38,32 @@
     </div>
   {% elif page.extra.image %}
     <figure class="mb-4">
-      {% if page.extra.image is starting_with("http") %}
+      {% if page.extra.image is starting_with(pat="http") %}
         <img src="{{ page.extra.image }}" class="img-fluid" alt="{{ page.title }}">
       {% else %}
-        <img src="{{ get_url(path=page.extra.image | trim_start_matches(pat="/")) }}" class="img-fluid" alt="{{ page.title }}">
+        {% set image_path = page.extra.image | trim_start(pat="/") %}
+        <img src="{{ get_url(path=image_path) }}" class="img-fluid" alt="{{ page.title }}">
       {% endif %}
     </figure>
   {% endif %}
 
   {% if page.extra.tags %}
-  <div class="mb-3">
-    {% for tag in page.extra.tags %}
-    <span class="badge tui-badge me-2">{{ tag }}</span>
-    {% endfor %}
-  </div>
+    <div class="mb-3">
+      {% for tag in page.extra.tags %}
+        <span class="badge tui-badge me-2">{{ tag }}</span>
+      {% endfor %}
+    </div>
   {% endif %}
 
   <div class="d-flex flex-wrap gap-2 mb-4">
     {% if page.extra.link %}
-    <a href="{{ page.extra.link }}" class="btn tui-btn tui-btn-accent" target="_blank" rel="noopener noreferrer">View Project</a>
+      <a href="{{ page.extra.link }}" class="btn tui-btn tui-btn-accent" target="_blank" rel="noopener noreferrer">View Project</a>
     {% endif %}
     {% if page.extra.source %}
-    <a href="{{ page.extra.source }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Source</a>
+      <a href="{{ page.extra.source }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Source</a>
     {% endif %}
     {% if page.extra.credit %}
-    <a href="{{ page.extra.credit }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Image Credit</a>
+      <a href="{{ page.extra.credit }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Image Credit</a>
     {% endif %}
   </div>
 

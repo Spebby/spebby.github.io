@@ -9,6 +9,10 @@ taxonomies = [
 ]
 taxonomy_root = "blog"
 
+[markdown]
+bottom_footnotes = true
+smart_punctuation = true
+
 # built-in highlighter (Giallo)
 [markdown.highlighting]
 theme = "github-dark"
@@ -39,4 +43,5 @@ stylesheets = [
   "theme",
   "tui-bootstrap",
   "blog",
+  "blog-media"
 ]

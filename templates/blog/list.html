@@ -37,7 +37,7 @@
         <div class="card-body d-flex flex-column">
           <div class="blog-entry-meta text-body-secondary small mb-2 d-flex flex-wrap gap-3">
             {% if post.date %}
-            <time datetime="{{ post.date | date(format='%+') }}">{{ post.date | date(format='%B %d, %Y') }}</time>
+			<time datetime="{{ post.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">{{ post.date | date(format='%B %d, %Y') }}</time>
             {% endif %}
             {% if post.reading_time %}<span>{{ post.reading_time }} min read</span>{% endif %}
           </div>

@@ -1,6 +1,7 @@
 import "@hotwired/turbo";
 import "./core";
 
+import { initBlogMedia } from "./blog-media";
 import { initClock } from "./clock";
 import { startPeekers } from "./peekers";
 import { initProjectFilters } from "./projects-filter";
@@ -26,6 +27,7 @@ function initPage(): void {
   updateNavigation();
   initScrollIndicators();
   initProjectFilters();
+  initBlogMedia();
 
   const settingsRoot = document.getElementById("settingsRoot");
   if (settingsRoot) mountSettings(settingsRoot);

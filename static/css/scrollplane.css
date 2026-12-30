@@ -43,11 +43,49 @@
     background: var(--accent);
 }
 
+.scrollpane :is(h1, h2, h3, h4, h5, h6) {
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+    scroll-margin-top: 1.5rem;
+}
+
 .scrollpane h1 {
     margin: 0 0 0.3em;
     font-size: clamp(1.4rem, 3vw, 2.2rem);
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    color: var(--accent);
+}
+
+.scrollpane h2 {
+    margin: 1.8em 0 0.6em;
+    font-size: 1.6rem;
+    color: var(--cyan);
+}
+
+.scrollpane h3 {
+    margin: 1.5em 0 0.5em;
+    font-size: 1.3rem;
+    color: var(--purple);
+}
+
+.scrollpane h4 {
+    margin: 1.3em 0 0.45em;
+    font-size: 1.1rem;
+    color: var(--fg);
+}
+
+.scrollpane h5 {
+    margin: 1.2em 0 0.4em;
+    font-size: 1rem;
+    color: var(--dim);
+}
+
+.scrollpane h6 {
+    margin: 1.1em 0 0.4em;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--dim);
 }
 
 .scrollpane .tagline {
