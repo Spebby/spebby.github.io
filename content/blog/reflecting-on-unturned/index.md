@@ -196,7 +196,8 @@ changes to the map. Likely, this was content held back from the initial release
 that was finished up in the time between release. I remember this being a
 fairly substantial update, and I felt quite inspired by it at the time.
 
-![Postcard from Hawaii.](https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/6119952/c13872fbdc7e2a17f52009261b2a19bbd5178c1f.jpg "Postcard from Hawaii."){position=right}
+![Postcard from Hawaii.](https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/6119952/c13872fbdc7e2a17f52009261b2a19bbd5178c1f.jpg "Postcard from Hawaii.")
+{position=right}
 
 Not long after Hawaii's overhaul, Germany would release in July of 2017.
 This map marked the game's exit from Early Access into "full" release.
