@@ -1,7 +1,12 @@
+function getProjectTaxonomies(card: HTMLElement): string[] {
+  return Array.from(card.querySelectorAll<HTMLElement>("[data-project-taxonomy]"))
+    .map((element) => element.dataset.projectTaxonomy ?? "")
+    .filter(Boolean);
+}
+
 function getProjectTags(card: HTMLElement): string[] {
-  return (card.dataset.projectTags ?? "")
-    .split(",")
-    .map((tag) => tag.trim())
+  return Array.from(card.querySelectorAll<HTMLElement>("[data-project-tag]"))
+    .map((element) => element.dataset.projectTag ?? "")
     .filter(Boolean);
 }
 
@@ -23,8 +28,9 @@ function filterProjects(): void {
   for (const card of cards) {
     const title = card.dataset.projectTitle ?? "";
     const description = card.dataset.projectDescription ?? "";
+    const taxonomies = getProjectTaxonomies(card);
     const tags = getProjectTags(card);
-    const searchable = `${title} ${description} ${tags.join(" ")}`.toLocaleLowerCase();
+    const searchable = `${title} ${description} ${taxonomies.join(" ")}`.toLocaleLowerCase();
     const matches =
       (!query || searchable.includes(query)) &&
       (!selectedTag || tags.some((tag) => tag.toLocaleLowerCase() === selectedTag));

@@ -165,7 +165,7 @@ I must of shown some promise, because he managed to get me an invite into the
 "Modject" in April, the designated modder's clubhouse. I don't know exactly when
 the Modject started, sometime in 2016 is all I know, but the modding community
 for the game had existed long before then. The Modject would exist in some form
-until [INSERT DATE] but I had left before that point. It was there I met almost
+until January of 2020, but I had left before that point. It was there I met almost
 everyone who would go on to become a big player, it was the start of the game's
 curated community.
 

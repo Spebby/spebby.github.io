@@ -1,0 +1,21 @@
+{% set rendered_content = page.content
+  | regex_replace(
+      pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)" title="(?P<caption>[^"]+)"[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
+      rep=`<figure class="content-figure content-figure--side"><img src="$src" alt="$alt"><figcaption>$caption</figcaption></figure>`
+    )
+  | regex_replace(
+      pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)"(?: title="")?[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
+      rep=`<figure class="content-figure content-figure--side"><img src="$src" alt="$alt"></figure>`
+    )
+  | regex_replace(
+      pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)" title="(?P<caption>[^"]+)"[[:space:]]*/>[[:space:]]*</p>`,
+      rep=`<figure class="content-figure"><img src="$src" alt="$alt"><figcaption>$caption</figcaption></figure>`
+    )
+  | regex_replace(
+      pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)"(?: title="")?[[:space:]]*/>[[:space:]]*</p>`,
+      rep=`<figure class="content-figure"><img src="$src" alt="$alt"></figure>`
+    )
+%}
+<div class="content-body" data-content-body>
+  {{ rendered_content | safe }}
+</div>

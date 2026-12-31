@@ -7,5 +7,8 @@ weight = 13
 image = "/img/cards/EggRush.png"
 link = "https://www.newgrounds.com/portal/view/807164"
 credit = "https://x.com/FlodotelitoKifo"
-tags = ["Unity", "2021"]
+
+[taxonomies]
+tags = ["2021", "Unity"]
+categories = ["Newgrounds", "Games", "Web", "Contest"]
 +++

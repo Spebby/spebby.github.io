@@ -6,5 +6,8 @@ weight = 10
 [extra]
 image = "/img/cards/Chess.png"
 source = "https://github.com/Spebby/CMPM123-Chess/"
-tags = ["C++", "AI", "2024"]
+
+[taxonomies]
+tags = ["2024", "C++"]
+categories = ["AI"]
 +++

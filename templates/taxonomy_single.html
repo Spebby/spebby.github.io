@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 
 {% block meta %}
-  <title>{{ term.name }} · {{ taxonomy.name | capitalize }} · {{ config.title }}</title>
-  <meta name="description" content="Blog posts filed under {{ term.name }}.">
-  <meta property="og:title" content="{{ term.name }} · {{ taxonomy.name | capitalize }} · {{ config.title }}">
-  <meta property="og:description" content="Blog posts filed under {{ term.name }}.">
+  {% set taxonomy_title = taxonomy.name | capitalize %}
+  {% set title = term.name ~ " · " ~ taxonomy_title %}
+  <title>{{ title }} · {{ config.title }}</title>
+  <meta name="description" content="Projects and writing filed under {{ term.name }}.">
+  <meta property="og:title" content="{{ title }} · {{ config.title }}">
+  <meta property="og:description" content="Projects and writing filed under {{ term.name }}.">
   <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
   <meta property="og:url" content="{{ current_url }}">
   <meta property="og:type" content="website">
@@ -13,31 +15,37 @@
 {% block content %}
 <div class="page scrollpane">
   <header>
-    <p><a href="{{ get_url(path='blog/', trailing_slash=true) }}">← Back to blog</a></p>
+    <p><a href="{{ get_url(path='projects/', trailing_slash=true) }}">Projects</a> · <a href="{{ get_url(path='blog/', trailing_slash=true) }}">Writing</a></p>
     <h1>{{ term.name }}</h1>
-    <p class="tagline">{{ term.page_count }} {% if term.page_count == 1 %}post{% else %}posts{% endif %} filed under {{ taxonomy.name }}.</p>
+    <p class="tagline">Projects and writing filed under {{ taxonomy.name }}.</p>
   </header>
 
-  {% if term.pages %}
-  <div class="row g-4">
-    {% for post in term.pages %}
-    <div class="col-12">
-      <article class="card tui-card h-100">
-        <div class="card-body d-flex flex-column">
-          <div class="blog-entry-meta text-body-secondary small mb-2 d-flex flex-wrap gap-3">
-            {% if post.date %}<time datetime="{{ post.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">{{ post.date | date(format='%B %d, %Y') }}</time>{% endif %}
-            {% if post.reading_time %}<span>{{ post.reading_time }} min read</span>{% endif %}
-          </div>
-          <h2 class="card-title fs-6 fw-semibold"><a href="{{ post.permalink }}">{{ post.title }}</a></h2>
-          {% if post.description %}<p class="card-text text-body-secondary">{{ post.description }}</p>{% endif %}
-          <div class="mt-auto"><a class="btn tui-btn tui-btn-accent" href="{{ post.permalink }}">Read post</a></div>
-        </div>
-      </article>
+  {% set project_pages = [item for item in term.pages if item.components[0] == "projects"] %}
+  {% if project_pages %}
+  <section class="taxonomy-content-group">
+    <h2>Projects</h2>
+    <div class="row g-4">
+      {% for project in project_pages %}
+        {% include "partials/project-card.html" %}
+      {% endfor %}
     </div>
-    {% endfor %}
-  </div>
-  {% else %}
-  <p>No posts in this {{ taxonomy.name }} yet.</p>
+  </section>
+  {% endif %}
+
+  {% set blog_pages = [item for item in term.pages if item.components[0] == "blog"] %}
+  {% if blog_pages %}
+  <section class="taxonomy-content-group">
+    <h2>Writing</h2>
+    <div class="row g-4">
+      {% for post in blog_pages %}
+        {% include "partials/blog-card.html" %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if not project_pages and not blog_pages %}
+  <p>No content in this {{ taxonomy.name }} yet.</p>
   {% endif %}
   <div class="more-indicator"></div>
 </div>

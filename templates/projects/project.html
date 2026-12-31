@@ -6,7 +6,6 @@
   <meta name="description" content="{{ description }}">
   <meta property="og:title" content="{{ page.title }} · {{ config.title }}">
   <meta property="og:description" content="{{ description }}">
-
   {% if page.extra.image %}
     {% if page.extra.image is starting_with(pat="http") %}
       <meta property="og:image" content="{{ page.extra.image }}">
@@ -17,57 +16,109 @@
   {% else %}
     <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
   {% endif %}
-
   <meta property="og:url" content="{{ current_url }}">
   <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title }} · {{ config.title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  {% if page.extra.image %}
+    {% if page.extra.image is starting_with(pat="http") %}
+      <meta name="twitter:image" content="{{ page.extra.image }}">
+    {% else %}
+      {% set image_path = page.extra.image | trim_start(pat="/") %}
+      <meta name="twitter:image" content="{{ get_url(path=image_path) }}">
+    {% endif %}
+  {% else %}
+    <meta name="twitter:image" content="{{ get_url(path=config.extra.default_image) }}">
+  {% endif %}
 {% endblock meta %}
 
 {% block content %}
-<div class="page scrollpane project-detail">
-  <p><a href="{{ get_url(path='projects/') }}">← All projects</a></p>
-  <h1>{{ page.title }}</h1>
+{% set project = page %}
+<div class="page scrollpane">
+  <div class="project-page">
+    <div class="project-layout">
+      <article class="project-main">
+        <header>
+          <p><a href="{{ get_url(path='projects/', trailing_slash=true) }}">← All projects</a></p>
+          <h1>{{ page.title }}</h1>
+          {% if page.description %}<p class="tagline">{{ page.description }}</p>{% endif %}
+          {% include "partials/content-taxonomies.html" %}
+        </header>
 
-  {% if page.description %}
-    <p class="tagline">{{ page.description }}</p>
-  {% endif %}
+        {% if page.extra.video %}
+          {% set video_embed = page.extra.video | replace(from="watch?v=", to="embed/") %}
+          <div class="project-feature project-feature--video ratio ratio-16x9">
+            <iframe src="{{ video_embed }}" title="{{ page.title }}" loading="lazy" allowfullscreen></iframe>
+          </div>
+        {% elif page.extra.image %}
+          <figure class="project-feature">
+            {% set project_image_class = "project-feature-image" %}
+            {% include "partials/project-image.html" %}
+          </figure>
+        {% endif %}
 
-  {% if page.extra.video %}
-    {% set video_embed = page.extra.video | replace(from="watch?v=", to="embed/") %}
-    <div class="ratio ratio-16x9 mb-4">
-      <iframe src="{{ video_embed }}" title="{{ page.title }}" allowfullscreen></iframe>
-    </div>
-  {% elif page.extra.image %}
-    <figure class="mb-4">
-      {% if page.extra.image is starting_with(pat="http") %}
-        <img src="{{ page.extra.image }}" class="img-fluid" alt="{{ page.title }}">
-      {% else %}
-        {% set image_path = page.extra.image | trim_start(pat="/") %}
-        <img src="{{ get_url(path=image_path) }}" class="img-fluid" alt="{{ page.title }}">
+        {% include "partials/content-body.html" %}
+      </article>
+
+      {% if page.extra.status or page.extra.technologies or page.extra.languages or page.extra.platforms or page.extra.link or page.extra.source or page.extra.credit or page.taxonomies.tags or page.extra.related_posts %}
+      <aside class="project-sidebar" aria-label="Project information">
+        {% if page.extra.status or page.extra.technologies or page.extra.languages or page.extra.platforms %}
+        <section class="project-sidebar-section">
+          <h2>Project info</h2>
+          <dl class="project-facts">
+            {% if page.extra.status %}
+            <div><dt>Status</dt><dd>{{ page.extra.status }}</dd></div>
+            {% endif %}
+            {% if page.extra.technologies %}
+            <div><dt>Technologies</dt><dd>{{ page.extra.technologies | join(sep=", ") }}</dd></div>
+            {% endif %}
+            {% if page.extra.languages %}
+            <div><dt>Languages</dt><dd>{{ page.extra.languages | join(sep=", ") }}</dd></div>
+            {% endif %}
+            {% if page.extra.platforms %}
+            <div><dt>Platforms</dt><dd>{{ page.extra.platforms | join(sep=", ") }}</dd></div>
+            {% endif %}
+          </dl>
+        </section>
+        {% endif %}
+
+        {% if page.extra.link or page.extra.source or page.extra.credit %}
+        <section class="project-sidebar-section">
+          <h2>Links</h2>
+          <div class="d-flex flex-wrap gap-2">
+            {% include "partials/project-links.html" %}
+          </div>
+        </section>
+        {% endif %}
+
+        {% if page.taxonomies.tags %}
+        <section class="project-sidebar-section">
+          <h2>Related topics</h2>
+          <div class="content-taxonomies">
+            {% for tag in page.taxonomies.tags | default(value=[]) %}
+            <a class="content-taxonomy" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
+            {% endfor %}
+          </div>
+          {% if page.taxonomies.tags %}<p class="project-sidebar-note">Browse each topic for related projects and writing.</p>{% endif %}
+        </section>
+        {% endif %}
+
+        {% if page.extra.related_posts %}
+        <section class="project-sidebar-section">
+          <h2>Related writing</h2>
+          <ul class="project-related-posts">
+            {% for post_path in page.extra.related_posts %}
+              {% set related_post = get_page(path=post_path, allow_missing=true) %}
+              {% if related_post %}<li><a href="{{ related_post.permalink }}">{{ related_post.title }}</a></li>{% endif %}
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+      </aside>
       {% endif %}
-    </figure>
-  {% endif %}
-
-  {% if page.extra.tags %}
-    <div class="mb-3">
-      {% for tag in page.extra.tags %}
-        <span class="badge tui-badge me-2">{{ tag }}</span>
-      {% endfor %}
     </div>
-  {% endif %}
-
-  <div class="d-flex flex-wrap gap-2 mb-4">
-    {% if page.extra.link %}
-      <a href="{{ page.extra.link }}" class="btn tui-btn tui-btn-accent" target="_blank" rel="noopener noreferrer">View Project</a>
-    {% endif %}
-    {% if page.extra.source %}
-      <a href="{{ page.extra.source }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Source</a>
-    {% endif %}
-    {% if page.extra.credit %}
-      <a href="{{ page.extra.credit }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Image Credit</a>
-    {% endif %}
   </div>
-
-  {{ page.content | safe }}
   <div class="more-indicator"></div>
 </div>
 {% endblock content %}

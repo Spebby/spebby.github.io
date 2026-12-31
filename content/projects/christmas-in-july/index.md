@@ -6,5 +6,8 @@ weight = 17
 [extra]
 image = "/img/cards/CIJ.jpg"
 link = "https://steamcommunity.com/sharedfiles/filedetails/?id=1945083886"
-tags = ["Unturned", "2019"]
+
+[taxonomies]
+tags = ["2019"]
+categories = ["Unturned", "Games", "Contest"]
 +++

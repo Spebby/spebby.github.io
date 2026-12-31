@@ -7,4 +7,8 @@ weight = 18
 image = "/img/cards/Freighter.jpg"
 link = "https://steamcommunity.com/sharedfiles/filedetails/?id=1765946790"
 tags = ["Unturned", "2019"]
+
+[taxonomies]
+tags = ["2019"]
+categories = ["Unturned", "Games", "Contest"]
 +++

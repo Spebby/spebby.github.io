@@ -7,5 +7,8 @@ weight = 3
 image = "https://spebby.net/CSE160/assets/images/lighting.png"
 link = "https://spebby.net/CSE160/"
 source = "https://github.com/Spebby/CSE160"
-tags = ["OpenGL", "Graphics", "2026"]
+
+[taxonomies]
+tags = ["2026", "OpenGL"]
+categories = ["Graphics", "Web"]
 +++

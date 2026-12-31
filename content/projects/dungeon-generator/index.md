@@ -6,5 +6,8 @@ weight = 7
 [extra]
 image = "/img/cards/Dungeons.png"
 source = "https://github.com/Spebby/Dungeon-Generator"
+
+[taxonomies]
 tags = ["Unity", "2025"]
+categories = ["PCG"]
 +++

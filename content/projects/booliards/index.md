@@ -7,5 +7,8 @@ weight = 12
 image = "/img/cards/Booliards.png"
 link = "https://www.newgrounds.com/portal/view/879200"
 credit = "https://www.linkedin.com/in/nolan-max-ross/"
-tags = ["Unity", "2023"]
+
+[taxonomies]
+tags = ["2023", "Unity"]
+categories = ["Newgrounds", "Games", "Web"]
 +++

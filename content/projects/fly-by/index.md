@@ -7,5 +7,8 @@ weight = 9
 image = "/img/cards/Flyby.png"
 link = "https://spebby.net/Fly-By/"
 source = "https://github.com/Spebby/Fly-By"
-tags = ["Phaser", "2025"]
+
+[taxonomies]
+tags = ["2025", "Phaser"]
+categories = ["Games", "Web"]
 +++

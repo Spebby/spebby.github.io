@@ -7,23 +7,23 @@ let listenersInstalled = false;
 
 function decorateCodeBlocks(root: ParentNode): void {
   for (const pre of root.querySelectorAll<HTMLPreElement>("pre")) {
-    if (pre.parentElement?.classList.contains("blog-code-block")) continue;
+    if (pre.parentElement?.classList.contains("content-code-block")) continue;
 
     const code = pre.querySelector("code");
     if (!code) continue;
 
     const wrapper = document.createElement("div");
-    wrapper.className = "blog-code-block";
+    wrapper.className = "content-code-block";
 
     const toolbar = document.createElement("div");
-    toolbar.className = "blog-code-toolbar";
+    toolbar.className = "content-code-toolbar";
 
     const label = document.createElement("span");
-    label.className = "blog-code-language";
+    label.className = "content-code-language";
     label.textContent = code.dataset.lang || pre.dataset.lang || "text";
 
     const button = document.createElement("button");
-    button.className = "blog-code-copy";
+    button.className = "content-code-copy";
     button.type = "button";
     button.textContent = "Copy";
     button.setAttribute("aria-label", "Copy code");
@@ -34,7 +34,7 @@ function decorateCodeBlocks(root: ParentNode): void {
   }
 }
 
-function prepareBlogImages(root: ParentNode): void {
+function prepareContentImages(root: ParentNode): void {
   for (const image of root.querySelectorAll<HTMLImageElement>("img")) {
     const link = image.closest<HTMLAnchorElement>("a");
     if (link) {
@@ -50,7 +50,7 @@ function prepareBlogImages(root: ParentNode): void {
 }
 
 function decorateGalleryImages(root: ParentNode): void {
-  for (const gallery of root.querySelectorAll<HTMLElement>(".post-gallery")) {
+  for (const gallery of root.querySelectorAll<HTMLElement>(".content-gallery")) {
     for (const paragraph of gallery.querySelectorAll<HTMLParagraphElement>(":scope > p")) {
       const images = Array.from(paragraph.querySelectorAll<HTMLImageElement>("img"));
       if (images.length === 0 || paragraph.textContent?.trim()) continue;
@@ -60,7 +60,7 @@ function decorateGalleryImages(root: ParentNode): void {
         const link = image.closest<HTMLAnchorElement>("a");
         const media = link?.parentElement === paragraph ? link : image;
         const figure = document.createElement("figure");
-        figure.className = "post-gallery__item";
+        figure.className = "content-gallery__item";
         figure.append(media);
 
         const captionText = image.getAttribute("title")?.trim();
@@ -81,15 +81,15 @@ function decorateGalleryImages(root: ParentNode): void {
 
 function groupSideMedia(root: ParentNode): void {
   for (const media of root.querySelectorAll<HTMLElement>(
-    ".post-figure--side, .post-gallery--side",
+    ".content-figure--side, .content-gallery--side",
   )) {
-    if (media.parentElement?.classList.contains("post-figure-group")) continue;
+    if (media.parentElement?.classList.contains("content-figure-group")) continue;
 
     const paragraph = media.previousElementSibling;
     if (!(paragraph instanceof HTMLParagraphElement)) continue;
 
     const group = document.createElement("div");
-    group.className = "post-figure-group";
+    group.className = "content-figure-group";
 
     paragraph.before(group);
     group.append(media, paragraph);
@@ -102,8 +102,8 @@ const VIEWER_MAX_UPSCALE = 1.5;
 function fitViewerImage(): void {
   if (!viewer) return;
 
-  const stage = viewer.querySelector<HTMLElement>(".blog-image-viewer__stage");
-  const image = viewer.querySelector<HTMLImageElement>(".blog-image-viewer__image");
+  const stage = viewer.querySelector<HTMLElement>(".content-image-viewer__stage");
+  const image = viewer.querySelector<HTMLImageElement>(".content-image-viewer__image");
   if (!stage || !image || image.naturalWidth === 0 || image.naturalHeight === 0) return;
 
   const maxWidth = stage.clientWidth;
@@ -129,11 +129,11 @@ function renderViewer(): void {
   const source = gallery[galleryIndex];
   if (!source) return;
 
-  const image = viewer.querySelector<HTMLImageElement>(".blog-image-viewer__image");
-  const caption = viewer.querySelector<HTMLElement>(".blog-image-viewer__caption-text");
-  const count = viewer.querySelector<HTMLElement>(".blog-image-viewer__count");
-  const previous = viewer.querySelector<HTMLButtonElement>(".blog-image-viewer__previous");
-  const next = viewer.querySelector<HTMLButtonElement>(".blog-image-viewer__next");
+  const image = viewer.querySelector<HTMLImageElement>(".content-image-viewer__image");
+  const caption = viewer.querySelector<HTMLElement>(".content-image-viewer__caption-text");
+  const count = viewer.querySelector<HTMLElement>(".content-image-viewer__count");
+  const previous = viewer.querySelector<HTMLButtonElement>(".content-image-viewer__previous");
+  const next = viewer.querySelector<HTMLButtonElement>(".content-image-viewer__next");
   if (!image || !caption || !count || !previous || !next) return;
 
   const text = source.closest("figure")?.querySelector("figcaption")?.textContent?.trim() ?? "";
@@ -158,23 +158,23 @@ function navigateViewer(offset: number): void {
 
 function createViewer(): HTMLDialogElement {
   const dialog = document.createElement("dialog");
-  dialog.className = "blog-image-viewer";
+  dialog.className = "content-image-viewer";
   dialog.setAttribute("aria-label", "Image viewer");
   dialog.innerHTML = `
-    <button class="blog-image-viewer__button blog-image-viewer__close" data-action="close" type="button" aria-label="Close image viewer" autofocus>×</button>
-    <button class="blog-image-viewer__button blog-image-viewer__previous" data-action="previous" type="button" aria-label="Previous image">‹</button>
-    <figure class="blog-image-viewer__figure">
-      <div class="blog-image-viewer__stage"><img class="blog-image-viewer__image" alt=""></div>
-      <figcaption class="blog-image-viewer__caption">
-        <span class="blog-image-viewer__caption-text"></span>
-        <span class="blog-image-viewer__count" aria-live="polite"></span>
+    <button class="content-image-viewer__button content-image-viewer__close" data-action="close" type="button" aria-label="Close image viewer" autofocus>×</button>
+    <button class="content-image-viewer__button content-image-viewer__previous" data-action="previous" type="button" aria-label="Previous image">‹</button>
+    <figure class="content-image-viewer__figure">
+      <div class="content-image-viewer__stage"><img class="content-image-viewer__image" alt=""></div>
+      <figcaption class="content-image-viewer__caption">
+        <span class="content-image-viewer__caption-text"></span>
+        <span class="content-image-viewer__count" aria-live="polite"></span>
       </figcaption>
     </figure>
-    <button class="blog-image-viewer__button blog-image-viewer__next" data-action="next" type="button" aria-label="Next image">›</button>
+    <button class="content-image-viewer__button content-image-viewer__next" data-action="next" type="button" aria-label="Next image">›</button>
   `;
 
-  const stage = dialog.querySelector<HTMLElement>(".blog-image-viewer__stage");
-  const image = dialog.querySelector<HTMLImageElement>(".blog-image-viewer__image");
+  const stage = dialog.querySelector<HTMLElement>(".content-image-viewer__stage");
+  const image = dialog.querySelector<HTMLImageElement>(".content-image-viewer__image");
   if (stage) {
     viewerResizeObserver = new ResizeObserver(fitViewerImage);
     viewerResizeObserver.observe(stage);
@@ -215,7 +215,7 @@ function createViewer(): HTMLDialogElement {
 }
 
 function openViewer(image: HTMLImageElement): void {
-  const body = image.closest<HTMLElement>(".blog-post-body");
+  const body = image.closest<HTMLElement>(".content-body, .project-feature");
   if (!body) return;
 
   gallery = Array.from(body.querySelectorAll<HTMLImageElement>("img"));
@@ -245,8 +245,10 @@ function onDocumentClick(event: MouseEvent): void {
   if (!(target instanceof Element)) return;
 
   const image =
-    target.closest<HTMLImageElement>(".blog-post-body img") ??
-    target.closest<HTMLAnchorElement>(".blog-post-body a")?.querySelector<HTMLImageElement>("img");
+    target.closest<HTMLImageElement>(".content-body img, .project-feature img") ??
+    target
+      .closest<HTMLAnchorElement>(".content-body a, .project-feature a")
+      ?.querySelector<HTMLImageElement>("img");
   if (!image) return;
 
   event.preventDefault();
@@ -257,7 +259,7 @@ function onDocumentKeydown(event: KeyboardEvent): void {
   const target = event.target;
   if (
     !(target instanceof HTMLImageElement) ||
-    !target.matches(".blog-post-body img[role='button']")
+    !target.matches(".content-body img[role='button'], .project-feature img[role='button']")
   )
     return;
   if (event.key !== "Enter" && event.key !== " ") return;
@@ -270,10 +272,10 @@ function onCodeCopy(event: MouseEvent): void {
   const target = event.target;
   if (!(target instanceof Element)) return;
 
-  const button = target.closest<HTMLButtonElement>(".blog-code-copy");
+  const button = target.closest<HTMLButtonElement>(".content-code-copy");
   if (!button) return;
 
-  const code = button.closest(".blog-code-block")?.querySelector("pre code");
+  const code = button.closest(".content-code-block")?.querySelector("pre code");
   if (!code) return;
 
   const copy = async (): Promise<void> => {
@@ -302,13 +304,17 @@ function installListeners(): void {
   document.addEventListener("turbo:before-cache", closeViewer);
 }
 
-export function initBlogMedia(): void {
-  const body = document.querySelector<HTMLElement>(".blog-post-body");
-  if (!body) return;
+export function initContentMedia(): void {
+  const bodies = document.querySelectorAll<HTMLElement>(".content-body");
+  const feature = document.querySelector<HTMLElement>(".project-feature");
+  if (bodies.length === 0 && !feature) return;
 
   installListeners();
-  decorateGalleryImages(body);
-  groupSideMedia(body);
-  decorateCodeBlocks(body);
-  prepareBlogImages(body);
+  for (const body of bodies) {
+    decorateGalleryImages(body);
+    groupSideMedia(body);
+    decorateCodeBlocks(body);
+    prepareContentImages(body);
+  }
+  if (feature) prepareContentImages(feature);
 }

@@ -6,5 +6,8 @@ weight = 6
 [extra]
 image = "/img/cards/Rio2.png"
 link = "https://store.steampowered.com/news/app/304930/view/615409552076048049"
-tags = ["Unturned", "2025"]
+
+[taxonomies]
+tags = ["2025"]
+categories = ["Unturned", "Games"]
 +++

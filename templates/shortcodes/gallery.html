@@ -1,5 +1,5 @@
 {% component gallery(position: string = "inline") %}
-<div class="post-gallery{% if position == 'right' %} post-gallery--side{% endif %}">
+<div class="content-gallery{% if position == 'right' %} content-gallery--side{% endif %}">
   {{ body | markdown | safe }}
 </div>
 {% endcomponent gallery %}

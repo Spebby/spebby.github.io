@@ -6,5 +6,8 @@ weight = 15
 [extra]
 image = "/img/cards/EasterIsland.png"
 link = "https://steamcommunity.com/games/304930/announcements/detail/1702860089589301134"
-tags = ["Unturned", "2020"]
+
+[taxonomies]
+tags = ["2020"]
+categories = ["Unturned", "Games"]
 +++

@@ -7,5 +7,8 @@ weight = 1
 image = "/img/cards/Gamba.png"
 link = "https://store.steampowered.com/app/3497930/Gamba_Gun/"
 credit = "https://x.com/FlodotelitoKifo"
+
+[taxonomies]
 tags = ["Unity", "WIP"]
+categories = ["Gamba Gun", "Games"]
 +++

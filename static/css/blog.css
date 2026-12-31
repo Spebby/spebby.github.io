@@ -1,16 +1,16 @@
-/* Blog taxonomy and code-block presentation. Uses the site's TUI colour tokens. */
-.blog-taxonomies {
+/* Shared taxonomy and code-block presentation for long-form content. */
+.content-taxonomies {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
 }
 
-.blog-post-taxonomies {
+.content-article > header > .content-taxonomies {
   margin-top: 0.85rem;
 }
 
-.blog-taxonomy {
+.content-taxonomy {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--line);
@@ -23,26 +23,26 @@
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-.blog-taxonomy:hover,
-.blog-taxonomy:focus-visible {
+.content-taxonomy:hover,
+.content-taxonomy:focus-visible {
   color: var(--fg);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
-.blog-taxonomy-category {
+.content-taxonomy--category {
   color: var(--dim);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-size: 0.72rem;
 }
 
-.blog-taxonomy-index {
+.content-taxonomy-index {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 0.65rem;
 }
 
-.blog-taxonomy-index-item {
+.content-taxonomy-index-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -54,25 +54,25 @@
   background: color-mix(in srgb, var(--fg) 3%, transparent);
 }
 
-.blog-taxonomy-index-item:hover,
-.blog-taxonomy-index-item:focus-visible {
+.content-taxonomy-index-item:hover,
+.content-taxonomy-index-item:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.blog-taxonomy-count {
+.content-taxonomy-count {
   color: var(--dim);
   font-variant-numeric: tabular-nums;
 }
 
-.blog-code-block {
+.content-code-block {
   margin: 1.25rem 0;
   border: 1px solid var(--line);
   background: color-mix(in srgb, #000 30%, transparent);
   overflow: hidden;
 }
 
-.blog-code-toolbar {
+.content-code-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -87,7 +87,7 @@
   letter-spacing: 0.04em;
 }
 
-.blog-code-copy {
+.content-code-copy {
   border: 1px solid var(--line);
   border-radius: 2px;
   padding: 0.15rem 0.5rem;
@@ -97,13 +97,13 @@
   cursor: pointer;
 }
 
-.blog-code-copy:hover,
-.blog-code-copy:focus-visible {
+.content-code-copy:hover,
+.content-code-copy:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.blog-code-block pre {
+.content-code-block pre {
   margin: 0;
   padding: 0.9rem 1rem;
   overflow-x: auto;
@@ -111,20 +111,20 @@
   tab-size: 4;
 }
 
-.blog-code-block pre code {
+.content-code-block pre code {
   display: block;
   min-width: max-content;
   color: inherit;
   background: transparent;
 }
 
-.blog-code-block .giallo-l {
+.content-code-block .giallo-l {
   display: inline-block;
   min-height: 1lh;
   width: 100%;
 }
 
-.blog-code-block .giallo-ln {
+.content-code-block .giallo-ln {
   display: inline-block;
   user-select: none;
   margin-right: 0.4em;
@@ -135,6 +135,101 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blog-taxonomy { transition: none; }
+  .content-taxonomy { transition: none; }
 }
 
+
+
+/* Project showcase information. The sidebar remains deliberately compact;
+   project pages are landing pages, not a second long-form article format. */
+.taxonomy-content-group + .taxonomy-content-group {
+  margin-top: 2rem;
+}
+
+.project-page {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  container-name: project-page;
+  container-type: inline-size;
+}
+
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.project-main {
+  min-width: 0;
+}
+
+.project-sidebar {
+  display: grid;
+  gap: 1.35rem;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+.project-sidebar-section {
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-sidebar-section h2 {
+  margin: 0 0 0.75rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-facts {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.project-facts > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.project-facts dt {
+  color: var(--dim);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.project-facts dd {
+  margin: 0;
+}
+
+.project-sidebar-note {
+  margin: 0.65rem 0 0;
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+
+.project-related-posts {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+@container project-page (min-width: 64rem) {
+  .project-layout {
+    grid-template-columns: minmax(0, 48rem) minmax(14rem, 1fr);
+    column-gap: 2rem;
+  }
+
+  .project-sidebar {
+    position: sticky;
+    top: 1rem;
+  }
+}

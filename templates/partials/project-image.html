@@ -1,0 +1,8 @@
+{% if project.extra.image %}
+  {% if project.extra.image is starting_with(pat="http") %}
+    <img src="{{ project.extra.image }}" class="{{ project_image_class | default(value='') }}" alt="{{ project.title }}"{% if project_image_loading | default(value=false) %} loading="lazy"{% endif %}>
+  {% else %}
+    {% set image_path = project.extra.image | trim_start(pat="/") %}
+    <img src="{{ get_url(path=image_path) }}" class="{{ project_image_class | default(value='') }}" alt="{{ project.title }}"{% if project_image_loading | default(value=false) %} loading="lazy"{% endif %}>
+  {% endif %}
+{% endif %}

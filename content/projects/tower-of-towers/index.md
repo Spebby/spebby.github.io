@@ -7,5 +7,8 @@ weight = 14
 image = "/img/cards/TowerOfTowers.png"
 link = "https://www.newgrounds.com/portal/view/794975"
 credit = "https://www.linkedin.com/in/nolan-max-ross/"
-tags = ["Unity", "2021"]
+
+[taxonomies]
+tags = ["2021", "Unity"]
+categories = ["Games", "Web", "Contest"]
 +++

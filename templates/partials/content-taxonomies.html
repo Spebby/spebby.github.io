@@ -1,0 +1,10 @@
+{% if page.taxonomies.tags or page.taxonomies.categories %}
+<div class="content-taxonomies">
+  {% for tag in page.taxonomies.tags | default(value=[]) %}
+  <a class="content-taxonomy" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
+  {% endfor %}
+  {% for category in page.taxonomies.categories | default(value=[]) %}
+  <a class="content-taxonomy content-taxonomy--category" href="{{ get_taxonomy_url(kind='categories', name=category) }}">{{ category }}</a>
+  {% endfor %}
+</div>
+{% endif %}

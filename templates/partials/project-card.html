@@ -1,8 +1,9 @@
+{% set project_tags = project.taxonomies.tags | default(value=[]) %}
+{% set project_categories = project.taxonomies.categories | default(value=[]) %}
 <div class="col-12 col-xl-4 project-card-item"
      data-project-card
      data-project-title="{{ project.title | escape }}"
-     data-project-description="{{ project.description | default(value='') | escape }}"
-     data-project-tags="{% for tag in project.extra.tags %}{{ tag | escape }}{% if not loop.last %},{% endif %}{% endfor %}">
+     data-project-description="{{ project.description | default(value='') | escape }}">
   <article class="card tui-card h-100">
     {% if project.extra.video %}
       {% set video_embed = project.extra.video | replace(from="watch?v=", to="embed/") %}
@@ -11,12 +12,9 @@
       </div>
     {% elif project.extra.image %}
       <div class="ratio ratio-16x9 border-bottom">
-        {% if project.extra.image is starting_with(pat="http") %}
-          <img src="{{ project.extra.image }}" class="object-fit-cover" alt="{{ project.title }}" loading="lazy">
-        {% else %}
-          {% set image_path = project.extra.image | trim_start(pat="/") %}
-          <img src="{{ get_url(path=image_path) }}" class="object-fit-cover" alt="{{ project.title }}" loading="lazy">
-        {% endif %}
+        {% set project_image_class = "object-fit-cover" %}
+        {% set project_image_loading = true %}
+        {% include "partials/project-image.html" %}
       </div>
     {% endif %}
 
@@ -24,22 +22,19 @@
       <h5 class="card-title fs-6 fw-semibold"><a href="{{ project.permalink }}">{{ project.title }}</a></h5>
       <p class="card-text text-body-secondary small">{{ project.description }}</p>
       <div class="mt-auto">
-        <div class="mb-3">
-          {% for tag in project.extra.tags %}
-            <span class="badge tui-badge me-2">{{ tag }}</span>
+        {% if project_tags or project_categories %}
+        <div class="content-taxonomies mb-3">
+          {% for tag in project_tags %}
+            <a class="content-taxonomy" data-project-taxonomy="{{ tag | escape }}" data-project-tag="{{ tag | escape }}" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
+          {% endfor %}
+          {% for category in project_categories %}
+            <a class="content-taxonomy content-taxonomy--category" data-project-taxonomy="{{ category | escape }}" href="{{ get_taxonomy_url(kind='categories', name=category) }}">{{ category }}</a>
           {% endfor %}
         </div>
+        {% endif %}
         <div class="d-flex flex-wrap gap-2">
           <a href="{{ project.permalink }}" class="btn tui-btn tui-btn-accent">Details</a>
-          {% if project.extra.link %}
-            <a href="{{ project.extra.link }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">View Project</a>
-          {% endif %}
-          {% if project.extra.source %}
-            <a href="{{ project.extra.source }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Source</a>
-          {% endif %}
-          {% if project.extra.credit %}
-            <a href="{{ project.extra.credit }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Image Credit</a>
-          {% endif %}
+          {% include "partials/project-links.html" %}
         </div>
       </div>
     </div>

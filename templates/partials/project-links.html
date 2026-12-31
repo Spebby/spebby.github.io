@@ -1,0 +1,9 @@
+{% if project.extra.link %}
+<a href="{{ project.extra.link }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">View Project</a>
+{% endif %}
+{% if project.extra.source %}
+<a href="{{ project.extra.source }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Source</a>
+{% endif %}
+{% if project.extra.credit %}
+<a href="{{ project.extra.credit }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">Image Credit</a>
+{% endif %}

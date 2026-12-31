@@ -32,37 +32,7 @@
   {% if section.pages %}
   <div class="row g-4">
     {% for post in section.pages %}
-    <div class="col-12">
-      <article class="card tui-card h-100">
-        <div class="card-body d-flex flex-column">
-          <div class="blog-entry-meta text-body-secondary small mb-2 d-flex flex-wrap gap-3">
-            {% if post.date %}
-			<time datetime="{{ post.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">{{ post.date | date(format='%B %d, %Y') }}</time>
-            {% endif %}
-            {% if post.reading_time %}<span>{{ post.reading_time }} min read</span>{% endif %}
-          </div>
-          <h2 class="card-title fs-6 fw-semibold">
-            <a href="{{ post.permalink }}">{{ post.title }}</a>
-          </h2>
-          {% if post.description %}
-          <p class="card-text text-body-secondary">{{ post.description }}</p>
-          {% endif %}
-          {% if post.taxonomies.tags or post.taxonomies.categories %}
-          <div class="blog-taxonomies mb-3">
-            {% for tag in post.taxonomies.tags | default(value=[]) %}
-            <a class="blog-taxonomy" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
-            {% endfor %}
-            {% for category in post.taxonomies.categories | default(value=[]) %}
-            <a class="blog-taxonomy blog-taxonomy-category" href="{{ get_taxonomy_url(kind='categories', name=category) }}">{{ category }}</a>
-            {% endfor %}
-          </div>
-          {% endif %}
-          <div class="mt-auto">
-            <a class="btn tui-btn tui-btn-accent" href="{{ post.permalink }}">Read post</a>
-          </div>
-        </div>
-      </article>
-    </div>
+      {% include "partials/blog-card.html" %}
     {% endfor %}
   </div>
   {% else %}
@@ -71,4 +41,3 @@
   <div class="more-indicator"></div>
 </div>
 {% endblock content %}
-

@@ -6,5 +6,8 @@ weight = 11
 [extra]
 image = "/img/cards/Frog.png"
 source = "https://github.com/Spebby/80K-Finale"
-tags = ["Godot", "2024"]
+
+[taxonomies]
+tags = ["2024", "Godot"]
+categories = ["Games"]
 +++

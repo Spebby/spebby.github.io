@@ -6,5 +6,8 @@ weight = 4
 [extra]
 video = "https://www.youtube.com/watch?v=br3pCslvHnw"
 source = "https://github.com/Spebby/Wang-Slime"
-tags = ["Unity", "Graphics", "2025"]
+
+[taxonomies]
+tags = ["2025", "Unity"]
+categories = ["Graphics"]
 +++

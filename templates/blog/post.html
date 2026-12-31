@@ -24,7 +24,7 @@
 
 {% block content %}
 <div class="page scrollpane">
-  <article class="blog-post">
+  <article class="content-article">
     <header>
       <p><a href="{{ get_url(path='blog/', trailing_slash=true) }}">← All posts</a></p>
       <h1>{{ page.title }}</h1>
@@ -36,39 +36,10 @@
         {% if page.reading_time %}<span>{{ page.reading_time }} min read</span>{% endif %}
       </div>
       {% if page.description %}<p class="tagline">{{ page.description }}</p>{% endif %}
-      {% if page.taxonomies.tags or page.taxonomies.categories %}
-      <div class="blog-taxonomies blog-post-taxonomies">
-        {% for tag in page.taxonomies.tags | default(value=[]) %}
-        <a class="blog-taxonomy" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
-        {% endfor %}
-        {% for category in page.taxonomies.categories | default(value=[]) %}
-        <a class="blog-taxonomy blog-taxonomy-category" href="{{ get_taxonomy_url(kind='categories', name=category) }}">{{ category }}</a>
-        {% endfor %}
-      </div>
-      {% endif %}
+      {% include "partials/content-taxonomies.html" %}
     </header>
 
-    {% set blog_content = page.content
-      | regex_replace(
-          pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)" title="(?P<caption>[^"]+)"[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
-          rep=`<figure class="post-figure post-figure--side"><img src="$src" alt="$alt"><figcaption>$caption</figcaption></figure>`
-        )
-      | regex_replace(
-          pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)"(?: title="")?[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
-          rep=`<figure class="post-figure post-figure--side"><img src="$src" alt="$alt"></figure>`
-        )
-      | regex_replace(
-          pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)" title="(?P<caption>[^"]+)"[[:space:]]*/>[[:space:]]*</p>`,
-          rep=`<figure class="post-figure"><img src="$src" alt="$alt"><figcaption>$caption</figcaption></figure>`
-        )
-      | regex_replace(
-          pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)"(?: title="")?[[:space:]]*/>[[:space:]]*</p>`,
-          rep=`<figure class="post-figure"><img src="$src" alt="$alt"></figure>`
-        )
-    %}
-    <div class="blog-post-body">
-      {{ blog_content | safe }}
-    </div>
+    {% include "partials/content-body.html" %}
   </article>
 
   <nav class="blog-post-nav" aria-label="Post navigation">
@@ -78,4 +49,3 @@
   <div class="more-indicator"></div>
 </div>
 {% endblock content %}
-

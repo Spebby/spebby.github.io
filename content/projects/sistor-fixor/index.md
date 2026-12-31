@@ -8,4 +8,8 @@ image = "/img/cards/Fixor.png"
 link = "https://spebby.net/SistorFixor/"
 source = "https://github.com/Spebby/SistorFixor/"
 tags = ["Unity", "2025"]
+
+[taxonomies]
+tags = ["2025", "Unity", "Prototype"]
+categories = ["Games", "Web"]
 +++

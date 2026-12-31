@@ -8,4 +8,8 @@ image = "/img/cards/SBZ.png"
 link = "https://spebby.net/StrongBadZone/"
 source = "https://github.com/Spebby/StrongBadZone"
 tags = ["Phaser", "2025"]
+
+[taxonomies]
+tags = ["2025", "Phaser"]
+categories = ["Games", "Web"]
 +++
