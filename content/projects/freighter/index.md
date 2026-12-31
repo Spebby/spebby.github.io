@@ -4,7 +4,7 @@ description = "Second place winner of the community-hosted 'MapJam June 2019'. D
 weight = 18
 
 [extra]
-image = "/img/cards/Freighter.jpg"
+thumbnail = "/img/cards/Freighter.jpg"
 link = "https://steamcommunity.com/sharedfiles/filedetails/?id=1765946790"
 tags = ["Unturned", "2019"]
 

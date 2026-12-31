@@ -4,7 +4,7 @@ description = "A fast dungeon generator based on the backtracking and a weighted
 weight = 7
 
 [extra]
-image = "/img/cards/Dungeons.png"
+thumbnail = "/img/cards/Dungeons.png"
 source = "https://github.com/Spebby/Dungeon-Generator"
 
 [taxonomies]

@@ -1,18 +1,9 @@
 {% if project_show_filters %}
-<div class="project-filters mb-4" data-project-filters>
-  <label class="visually-hidden" for="project-search">Search projects</label>
-  <input id="project-search" class="project-filter-search" type="search"
-         placeholder="search projects..." autocomplete="off" data-project-search>
-  <label class="visually-hidden" for="project-tag">Filter by tag</label>
-  <div class="project-filter-select">
-    <select id="project-tag" data-project-tag>
-      <option value="">all tags</option>
-    </select>
-  </div>
-  <output class="project-filter-count" aria-live="polite" data-project-count>All projects</output>
-</div>
+  {% set content_filter_type = "projects" %}
+  {% set content_filter_label = "projects" %}
+  {% include "partials/content-filter.html" %}
 {% endif %}
-<div class="cards row g-4 justify-content-center" data-project-list>
+<div class="cards row g-4 justify-content-center" data-content-filter-list>
   {% if project_featured_only %}
     {% for featured_slug in project_featured %}
       {% for project in project_source.pages %}
@@ -28,5 +19,5 @@
   {% endif %}
 </div>
 {% if project_show_filters %}
-<p class="small text-body-secondary text-center mt-3" data-project-empty hidden>No projects match those filters.</p>
+<p class="small text-body-secondary text-center mt-3" data-content-filter-empty hidden>No projects match those filters.</p>
 {% endif %}

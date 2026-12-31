@@ -2,9 +2,10 @@ import "@hotwired/turbo";
 import "./core";
 
 import { initContentMedia } from "./content-media";
+import { initContentHeadings } from "./content-headings";
 import { initClock } from "./clock";
 import { startPeekers } from "./peekers";
-import { initProjectFilters } from "./projects-filter";
+import { initContentFilters } from "./content-filter";
 import { initScrollIndicators } from "./scroll-indicator";
 import { mountSettings, unmountSettings } from "./settings";
 import { startTerrain } from "./terrain";
@@ -26,8 +27,9 @@ function updateNavigation(): void {
 function initPage(): void {
   updateNavigation();
   initScrollIndicators();
-  initProjectFilters();
+  initContentFilters();
   initContentMedia();
+  initContentHeadings();
 
   const settingsRoot = document.getElementById("settingsRoot");
   if (settingsRoot) mountSettings(settingsRoot);

@@ -4,7 +4,7 @@ description = "A prototype for a Digital Logic Sim puzzle game. Developed in 2 d
 weight = 5
 
 [extra]
-image = "/img/cards/Fixor.png"
+thumbnail = "/img/cards/Fixor.png"
 link = "https://spebby.net/SistorFixor/"
 source = "https://github.com/Spebby/SistorFixor/"
 tags = ["Unity", "2025"]

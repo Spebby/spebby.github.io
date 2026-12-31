@@ -85,22 +85,26 @@
 
 
 
-/* Project filters: full-width controls and comfortable touch targets. */
+/* Content filters: full-width controls and comfortable touch targets. */
 @media (max-width: 820px) {
-  .project-filters {
+  .content-filters {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.65rem;
   }
 
-  .project-filter-search,
-  .project-filter-select,
-  .project-filter-select select {
+  .content-filter-search,
+  .content-filter-select {
     width: 100%;
   }
 
-  .project-filter-count {
+  .content-filter-options {
+    right: auto;
+    left: 0;
+    width: 100%;
+  }
+
+  .content-filter-count {
     justify-self: start;
     padding-top: 0.1rem;
   }
 }
-

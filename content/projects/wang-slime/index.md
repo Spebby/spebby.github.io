@@ -4,7 +4,7 @@ description = "A slime mold simulation combined with wang tiles. Slime agents na
 weight = 4
 
 [extra]
-video = "https://www.youtube.com/watch?v=br3pCslvHnw"
+thumbnail = "https://www.youtube.com/watch?v=br3pCslvHnw"
 source = "https://github.com/Spebby/Wang-Slime"
 
 [taxonomies]

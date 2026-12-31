@@ -4,7 +4,7 @@ description = "An ongoing action roguelike game project, developed by 'Nolamo So
 weight = 1
 
 [extra]
-image = "/img/cards/Gamba.png"
+thumbnail = "/img/cards/Gamba.png"
 link = "https://store.steampowered.com/app/3497930/Gamba_Gun/"
 credit = "https://x.com/FlodotelitoKifo"
 

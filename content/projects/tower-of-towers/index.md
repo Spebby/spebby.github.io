@@ -4,7 +4,7 @@ description = "A charming 16-bit platformer, and winter of 'Best Technical Quali
 weight = 14
 
 [extra]
-image = "/img/cards/TowerOfTowers.png"
+thumbnail = "/img/cards/TowerOfTowers.png"
 link = "https://www.newgrounds.com/portal/view/794975"
 credit = "https://www.linkedin.com/in/nolan-max-ross/"
 

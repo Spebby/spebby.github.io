@@ -1,5 +1,5 @@
 +++
-title = "CV"
+title = "Resume"
 aliases = ["/Resume/", "/CV/", "/cv/"]
 
 [extra]

@@ -4,7 +4,7 @@ description = "A recreation of StrongBadZone from Homestar Runner, Strong Bad Em
 weight = 8
 
 [extra]
-image = "/img/cards/SBZ.png"
+thumbnail = "/img/cards/SBZ.png"
 link = "https://spebby.net/StrongBadZone/"
 source = "https://github.com/Spebby/StrongBadZone"
 tags = ["Phaser", "2025"]

@@ -385,3 +385,7 @@
     margin-block: 1.1rem;
   }
 }
+
+.project-card-media {
+  margin: 0;
+}

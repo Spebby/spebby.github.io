@@ -4,7 +4,7 @@ description = "Remake of the 2019 curated map, with greatly improved gameplay an
 weight = 6
 
 [extra]
-image = "/img/cards/Rio2.png"
+thumbnail = "/img/cards/Rio2.png"
 link = "https://store.steampowered.com/news/app/304930/view/615409552076048049"
 
 [taxonomies]

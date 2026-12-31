@@ -4,7 +4,7 @@ description = "A christmas-themed entry to the community-hosted '2019 Summer Map
 weight = 17
 
 [extra]
-image = "/img/cards/CIJ.jpg"
+thumbnail = "/img/cards/CIJ.jpg"
 link = "https://steamcommunity.com/sharedfiles/filedetails/?id=1945083886"
 
 [taxonomies]

@@ -4,7 +4,7 @@ description = "The original 2019 release of the curated unturned map. I assisted
 weight = 16
 
 [extra]
-image = "/img/cards/Rio1.png"
+thumbnail = "/img/cards/Rio1.png"
 link = "https://store.steampowered.com/news/app/304930/view/2909844527767404562"
 
 [taxonomies]

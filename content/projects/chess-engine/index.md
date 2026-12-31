@@ -4,10 +4,14 @@ description = "A basic Chess Engine & AI programmed in C++ using Dear ImGui as a
 weight = 10
 
 [extra]
-image = "/img/cards/Chess.png"
+thumbnail = "/img/cards/Chess.png"
 source = "https://github.com/Spebby/CMPM123-Chess/"
 
 [taxonomies]
 tags = ["2024", "C++"]
 categories = ["AI"]
 +++
+
+A minimax Chess Engine & AI built in C++.
+
+The engine does not comply with UCI,

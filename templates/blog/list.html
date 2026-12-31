@@ -30,11 +30,15 @@
   </header>
 
   {% if section.pages %}
-  <div class="row g-4">
-    {% for post in section.pages %}
-      {% include "partials/blog-card.html" %}
-    {% endfor %}
-  </div>
+    {% set content_filter_type = "posts" %}
+    {% set content_filter_label = "posts" %}
+    {% include "partials/content-filter.html" %}
+    <div class="row g-4" data-content-filter-list>
+      {% for post in section.pages %}
+        {% include "partials/blog-card.html" %}
+      {% endfor %}
+    </div>
+    <p class="small text-body-secondary text-center mt-3" data-content-filter-empty hidden>No posts match those filters.</p>
   {% else %}
     <p>No posts yet. Check back later.</p>
   {% endif %}

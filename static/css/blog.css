@@ -233,3 +233,81 @@
     top: 1rem;
   }
 }
+
+/* Blog navigation: only render a TOC when a post has multiple headings. */
+.content-toc {
+  width: min(100%, var(--content-text-width));
+  margin: 1.4rem 0 2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+
+.scrollpane .content-toc > h2 {
+  margin: 0 0 0.65rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.content-toc__list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content-toc__list .content-toc__list {
+  margin: 0.3rem 0 0.1rem 0.65rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--line);
+}
+
+.content-toc a {
+  color: var(--fg);
+  border: 0;
+}
+
+.content-toc a:hover,
+.content-toc a:focus-visible {
+  color: var(--accent);
+}
+
+/* The heading permalink sits just outside the right edge without shifting text. */
+.content-article .content-body :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+}
+
+.content-heading-anchor {
+  position: relative;
+  left: 0.5rem;
+  color: var(--dim) !important;
+  font-family: "Symbols Nerd Font", "Symbols Nerd Font Mono", "FiraCode Nerd Font",
+    "JetBrainsMono Nerd Font", monospace;
+  font-size: 0.8em;
+  font-weight: normal;
+  line-height: 1;
+  text-decoration: none;
+  border: 0 !important;
+  opacity: 0;
+  transition: opacity 120ms ease, color 120ms ease;
+}
+
+.content-body :is(h1, h2, h3, h4, h5, h6):hover > .content-heading-anchor,
+.content-body :is(h1, h2, h3, h4, h5, h6):focus-within > .content-heading-anchor,
+.content-heading-anchor:focus-visible {
+  color: var(--accent) !important;
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .content-heading-anchor { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-heading-anchor { transition: none; }
+}

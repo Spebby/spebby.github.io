@@ -1,0 +1,46 @@
+{% set media_lower = media_source | lower %}
+{% set media_query_parts = media_lower | split(pat="?") %}
+{% set media_path_parts = media_query_parts[0] | split(pat="#") %}
+{% set media_path = media_path_parts[0] %}
+{% set media_is_image_file =
+  media_path is ending_with(pat=".jpg") or media_path is ending_with(pat=".jpeg") or
+  media_path is ending_with(pat=".png") or media_path is ending_with(pat=".gif") or
+  media_path is ending_with(pat=".webp") or media_path is ending_with(pat=".avif") or
+  media_path is ending_with(pat=".bmp") or media_path is ending_with(pat=".svg")
+%}
+{% set media_is_direct_video =
+  media_path is ending_with(pat=".mp4") or media_path is ending_with(pat=".m4v") or
+  media_path is ending_with(pat=".mov") or media_path is ending_with(pat=".webm") or
+  media_path is ending_with(pat=".ogv") or media_path is ending_with(pat=".ogg")
+%}
+{% set media_is_embed_video = not media_is_image_file and (
+  media_lower is containing(pat="youtube.com/") or
+  media_lower is containing(pat="youtube-nocookie.com/") or
+  media_lower is containing(pat="youtu.be/") or
+  media_lower is containing(pat="vimeo.com/") or
+  media_lower is containing(pat="dailymotion.com/") or
+  media_lower is containing(pat="dai.ly/") or
+  media_lower is containing(pat="/embed/") or
+  media_lower is containing(pat="/embed?")
+) %}
+{% set media_is_video = media_is_direct_video or media_is_embed_video %}
+
+{% if media_is_video %}
+  {% if media_source is starting_with(pat="http") %}
+    {% set media_url = media_source %}
+  {% else %}
+    {% set media_path = media_source | trim_start(pat="/") %}
+    {% set media_url = get_url(path=media_path) %}
+  {% endif %}
+  {% include "partials/video-embed.html" %}
+{% else %}
+  {% if media_source is starting_with(pat="http") %}
+    {% set image_url = media_source %}
+  {% else %}
+    {% set image_path = media_source | trim_start(pat="/") %}
+    {% set image_url = get_url(path=image_path) %}
+  {% endif %}
+  <figure class="{{ media_image_wrapper_class | default(value='') }}">
+    <img src="{{ image_url }}" class="{{ media_image_class | default(value='') }}" alt="{{ media_title | default(value='') }}"{% if media_loading | default(value=false) %} loading="lazy"{% endif %}>
+  </figure>
+{% endif %}

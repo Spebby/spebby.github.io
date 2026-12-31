@@ -2,35 +2,84 @@
 
 {% block meta %}
   {% set description = page.description | default(value=config.description) %}
+  {% set social_image = config.extra.default_image %}
+  {% set social_image_found = false %}
+  {% if page.extra.thumbnail %}
+    {% set social_candidate = page.extra.thumbnail %}
+    {% set social_candidate_lower = social_candidate | lower %}
+    {% set social_candidate_query = social_candidate_lower | split(pat="?") %}
+    {% set social_candidate_path = social_candidate_query[0] | split(pat="#") %}
+    {% set social_candidate_path = social_candidate_path[0] %}
+    {% set social_candidate_is_image =
+      social_candidate_path is ending_with(pat=".jpg") or social_candidate_path is ending_with(pat=".jpeg") or
+      social_candidate_path is ending_with(pat=".png") or social_candidate_path is ending_with(pat=".gif") or
+      social_candidate_path is ending_with(pat=".webp") or social_candidate_path is ending_with(pat=".avif") or
+      social_candidate_path is ending_with(pat=".bmp") or social_candidate_path is ending_with(pat=".svg")
+    %}
+    {% set social_candidate_is_video = not social_candidate_is_image and (
+      social_candidate_path is ending_with(pat=".mp4") or social_candidate_path is ending_with(pat=".m4v") or
+      social_candidate_path is ending_with(pat=".mov") or social_candidate_path is ending_with(pat=".webm") or
+      social_candidate_path is ending_with(pat=".ogv") or social_candidate_path is ending_with(pat=".ogg") or
+      social_candidate_lower is containing(pat="youtube.com/") or
+      social_candidate_lower is containing(pat="youtube-nocookie.com/") or
+      social_candidate_lower is containing(pat="youtu.be/") or
+      social_candidate_lower is containing(pat="vimeo.com/") or
+      social_candidate_lower is containing(pat="dailymotion.com/") or
+      social_candidate_lower is containing(pat="dai.ly/") or
+      social_candidate_lower is containing(pat="/embed/") or
+      social_candidate_lower is containing(pat="/embed?")
+    ) %}
+    {% if not social_candidate_is_video %}
+      {% set social_image = social_candidate %}
+      {% set social_image_found = true %}
+    {% endif %}
+  {% endif %}
+  {% if not social_image_found and page.extra.hero %}
+    {% set social_candidate = page.extra.hero %}
+    {% set social_candidate_lower = social_candidate | lower %}
+    {% set social_candidate_query = social_candidate_lower | split(pat="?") %}
+    {% set social_candidate_path = social_candidate_query[0] | split(pat="#") %}
+    {% set social_candidate_path = social_candidate_path[0] %}
+    {% set social_candidate_is_image =
+      social_candidate_path is ending_with(pat=".jpg") or social_candidate_path is ending_with(pat=".jpeg") or
+      social_candidate_path is ending_with(pat=".png") or social_candidate_path is ending_with(pat=".gif") or
+      social_candidate_path is ending_with(pat=".webp") or social_candidate_path is ending_with(pat=".avif") or
+      social_candidate_path is ending_with(pat=".bmp") or social_candidate_path is ending_with(pat=".svg")
+    %}
+    {% set social_candidate_is_video = not social_candidate_is_image and (
+      social_candidate_path is ending_with(pat=".mp4") or social_candidate_path is ending_with(pat=".m4v") or
+      social_candidate_path is ending_with(pat=".mov") or social_candidate_path is ending_with(pat=".webm") or
+      social_candidate_path is ending_with(pat=".ogv") or social_candidate_path is ending_with(pat=".ogg") or
+      social_candidate_lower is containing(pat="youtube.com/") or
+      social_candidate_lower is containing(pat="youtube-nocookie.com/") or
+      social_candidate_lower is containing(pat="youtu.be/") or
+      social_candidate_lower is containing(pat="vimeo.com/") or
+      social_candidate_lower is containing(pat="dailymotion.com/") or
+      social_candidate_lower is containing(pat="dai.ly/") or
+      social_candidate_lower is containing(pat="/embed/") or
+      social_candidate_lower is containing(pat="/embed?")
+    ) %}
+    {% if not social_candidate_is_video %}
+      {% set social_image = social_candidate %}
+    {% endif %}
+  {% endif %}
+  {% if social_image is starting_with(pat="http") %}
+    {% set social_image_url = social_image %}
+  {% else %}
+    {% set social_image_path = social_image | trim_start(pat="/") %}
+    {% set social_image_url = get_url(path=social_image_path) %}
+  {% endif %}
   <title>{{ page.title }} · {{ config.title }}</title>
   <meta name="description" content="{{ description }}">
   <meta property="og:title" content="{{ page.title }} · {{ config.title }}">
   <meta property="og:description" content="{{ description }}">
-  {% if page.extra.image %}
-    {% if page.extra.image is starting_with(pat="http") %}
-      <meta property="og:image" content="{{ page.extra.image }}">
-    {% else %}
-      {% set image_path = page.extra.image | trim_start(pat="/") %}
-      <meta property="og:image" content="{{ get_url(path=image_path) }}">
-    {% endif %}
-  {% else %}
-    <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
-  {% endif %}
+  <meta property="og:image" content="{{ social_image_url }}">
   <meta property="og:url" content="{{ current_url }}">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page.title }} · {{ config.title }}">
   <meta name="twitter:description" content="{{ description }}">
-  {% if page.extra.image %}
-    {% if page.extra.image is starting_with(pat="http") %}
-      <meta name="twitter:image" content="{{ page.extra.image }}">
-    {% else %}
-      {% set image_path = page.extra.image | trim_start(pat="/") %}
-      <meta name="twitter:image" content="{{ get_url(path=image_path) }}">
-    {% endif %}
-  {% else %}
-    <meta name="twitter:image" content="{{ get_url(path=config.extra.default_image) }}">
-  {% endif %}
+  <meta name="twitter:image" content="{{ social_image_url }}">
 {% endblock meta %}
 
 {% block content %}
@@ -46,16 +95,14 @@
           {% include "partials/content-taxonomies.html" %}
         </header>
 
-        {% if page.extra.video %}
-          {% set video_embed = page.extra.video | replace(from="watch?v=", to="embed/") %}
-          <div class="project-feature project-feature--video ratio ratio-16x9">
-            <iframe src="{{ video_embed }}" title="{{ page.title }}" loading="lazy" allowfullscreen></iframe>
-          </div>
-        {% elif page.extra.image %}
-          <figure class="project-feature">
-            {% set project_image_class = "project-feature-image" %}
-            {% include "partials/project-image.html" %}
-          </figure>
+        {% set project_media_source = page.extra.hero | default(value=page.extra.thumbnail, boolean=true) %}
+        {% if project_media_source %}
+          {% set media_source = project_media_source %}
+          {% set media_title = page.title %}
+          {% set media_image_wrapper_class = "project-feature" %}
+          {% set media_video_wrapper_class = "project-feature project-feature--video ratio ratio-16x9" %}
+          {% set media_image_class = "project-feature-image" %}
+          {% include "partials/project-media.html" %}
         {% endif %}
 
         {% include "partials/content-body.html" %}

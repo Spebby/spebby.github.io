@@ -4,7 +4,7 @@ description = "A cracking beat-em-up staring a rotten egg, created as a submissi
 weight = 13
 
 [extra]
-image = "/img/cards/EggRush.png"
+thumbnail = "/img/cards/EggRush.png"
 link = "https://www.newgrounds.com/portal/view/807164"
 credit = "https://x.com/FlodotelitoKifo"
 

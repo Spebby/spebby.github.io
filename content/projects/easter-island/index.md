@@ -4,7 +4,7 @@ description = "In development for a little under a year, Easter Island is an off
 weight = 15
 
 [extra]
-image = "/img/cards/EasterIsland.png"
+thumbnail = "/img/cards/EasterIsland.png"
 link = "https://steamcommunity.com/games/304930/announcements/detail/1702860089589301134"
 
 [taxonomies]

@@ -5,17 +5,15 @@
      data-project-title="{{ project.title | escape }}"
      data-project-description="{{ project.description | default(value='') | escape }}">
   <article class="card tui-card h-100">
-    {% if project.extra.video %}
-      {% set video_embed = project.extra.video | replace(from="watch?v=", to="embed/") %}
-      <div class="ratio ratio-16x9 border-bottom">
-        <iframe src="{{ video_embed }}" title="{{ project.title }}" loading="lazy" allowfullscreen></iframe>
-      </div>
-    {% elif project.extra.image %}
-      <div class="ratio ratio-16x9 border-bottom">
-        {% set project_image_class = "object-fit-cover" %}
-        {% set project_image_loading = true %}
-        {% include "partials/project-image.html" %}
-      </div>
+    {% if project.extra.thumbnail %}
+      {% set media_source = project.extra.thumbnail %}
+      {% set media_title = project.title %}
+      {% set media_image_wrapper_class = "ratio ratio-16x9 border-bottom project-card-media" %}
+      {% set media_video_wrapper_class = "ratio ratio-16x9 border-bottom project-card-media" %}
+      {% set media_image_class = "object-fit-cover w-100 h-100" %}
+      {% set media_video_class = "object-fit-cover" %}
+      {% set media_loading = true %}
+      {% include "partials/project-media.html" %}
     {% endif %}
 
     <div class="card-body d-flex flex-column">

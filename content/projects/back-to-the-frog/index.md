@@ -4,7 +4,7 @@ description = "Final project for an introductory game design & programming class
 weight = 11
 
 [extra]
-image = "/img/cards/Frog.png"
+thumbnail = "/img/cards/Frog.png"
 source = "https://github.com/Spebby/80K-Finale"
 
 [taxonomies]

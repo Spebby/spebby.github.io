@@ -4,7 +4,7 @@ description = "My work for an introductory computer graphics class, in bare-bone
 weight = 3
 
 [extra]
-image = "https://spebby.net/CSE160/assets/images/lighting.png"
+thumbnail = "https://spebby.net/CSE160/assets/images/lighting.png"
 link = "https://spebby.net/CSE160/"
 source = "https://github.com/Spebby/CSE160"
 

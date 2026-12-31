@@ -4,7 +4,7 @@ description = "A fast-paced retro-styled arcadey billiards action game with clas
 weight = 12
 
 [extra]
-image = "/img/cards/Booliards.png"
+thumbnail = "/img/cards/Booliards.png"
 link = "https://www.newgrounds.com/portal/view/879200"
 credit = "https://www.linkedin.com/in/nolan-max-ross/"
 

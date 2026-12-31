@@ -4,7 +4,8 @@ description = "A vastly overhauled update for the 2019 'California' map for Untu
 weight = 2
 
 [extra]
-image = "/img/cards/C2.png"
+thumbnail = "/img/cards/C2.png"
+hero = "https://www.youtube.com/watch?v=kLlP9RasuWM"
 link = "https://store.steampowered.com/news/app/304930/view/502855621608997213?l=english"
 
 [taxonomies]

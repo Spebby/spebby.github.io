@@ -1,5 +1,5 @@
 +++
-title = "Thom Mott"
+title = "Home"
 template = "index.html"
 page_template = "page.html"
 aliases = ["/Home/", "/home/", "/Landing/", "/landing/"]

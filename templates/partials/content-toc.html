@@ -1,0 +1,52 @@
+<ol class="content-toc__list">
+{% for level_1 in page.toc %}
+    <li>
+      <a href="{{ level_1.permalink | safe }}">{{ level_1.title }}</a>
+      {% if level_1.children | length > 0 %}
+        <ol class="content-toc__list">
+    {% for level_2 in level_1.children %}
+      <li>
+        <a href="{{ level_2.permalink | safe }}">{{ level_2.title }}</a>
+        {% if level_2.children | length > 0 %}
+          <ol class="content-toc__list">
+      {% for level_3 in level_2.children %}
+        <li>
+          <a href="{{ level_3.permalink | safe }}">{{ level_3.title }}</a>
+          {% if level_3.children | length > 0 %}
+            <ol class="content-toc__list">
+        {% for level_4 in level_3.children %}
+          <li>
+            <a href="{{ level_4.permalink | safe }}">{{ level_4.title }}</a>
+            {% if level_4.children | length > 0 %}
+              <ol class="content-toc__list">
+          {% for level_5 in level_4.children %}
+            <li>
+              <a href="{{ level_5.permalink | safe }}">{{ level_5.title }}</a>
+              {% if level_5.children | length > 0 %}
+                <ol class="content-toc__list">
+            {% for level_6 in level_5.children %}
+              <li>
+                <a href="{{ level_6.permalink | safe }}">{{ level_6.title }}</a>
+              </li>
+            {% endfor %}
+                </ol>
+              {% endif %}
+            </li>
+          {% endfor %}
+              </ol>
+            {% endif %}
+          </li>
+        {% endfor %}
+            </ol>
+          {% endif %}
+        </li>
+      {% endfor %}
+          </ol>
+        {% endif %}
+      </li>
+    {% endfor %}
+        </ol>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ol>

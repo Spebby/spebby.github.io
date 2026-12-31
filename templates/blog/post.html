@@ -39,6 +39,18 @@
       {% include "partials/content-taxonomies.html" %}
     </header>
 
+    {% set toc_length = page.toc | length %}
+    {% set show_toc = toc_length > 1 %}
+    {% if toc_length == 1 and page.toc[0].children | length > 0 %}
+      {% set show_toc = true %}
+    {% endif %}
+    {% if show_toc %}
+      <nav class="content-toc" aria-label="Table of contents">
+        <h2>Contents</h2>
+        {% include "partials/content-toc.html" %}
+      </nav>
+    {% endif %}
+
     {% include "partials/content-body.html" %}
   </article>
 
