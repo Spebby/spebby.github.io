@@ -67,6 +67,34 @@
   line-height: 1.45;
 }
 
+/* Direct video embeds share the same responsive 16:9 frame as hosted embeds. */
+.content-body video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(60dvh, 34rem);
+  margin: 1.75rem 0;
+  background: #000;
+}
+
+.content-body .content-figure--video {
+  width: 100%;
+}
+
+.content-body .content-video {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.content-body .content-video > video {
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+}
+
 /* Inline galleries wrap around the available width. Items grow to use the
    space, but stay capped so a small gallery does not become oversized. */
 .content-gallery {

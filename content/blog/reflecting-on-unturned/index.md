@@ -154,8 +154,8 @@ the scene was a tutorial channel, [The_Gaming_4](https://www.youtube.com/@TheGam
 They made pretty standard, low-production value tutorials for the in-game editor.
 I remember watching quite a few of them when I was just starting out, but what
 what really propelled me in my mapping journey was the community discord, where
-I met some of my first friends in the community, Nolan and MeloCa. I am still
-friends with these two, Nolan and I have gone on to work on [Gamba Gun](../../projects/gambagun/)
+I met some of my first friends in the community, Nolan and Steven "MeloCa". I am
+still friends with these two, Nolan and I have gone on to work on [Gamba Gun](../../projects/gambagun/)
 and [California 2](../../projects/california2/), but I'm getting ahead of myself.
 I got to know Nolan better over the coming months, talking a lot, shooting the shit
 and learning how to mod from him. At that time, I was very much a student to a
@@ -330,6 +330,22 @@ Together, they'd form the second, and final, curated dynasty.
 ![Canyon Arena Screenshot 2](https://images.steamusercontent.com/ugc/771726276483805373/F8484EA774AD5A0E0025936CB3B80FB888CF7F1D/ "More of the same.")
 ![Canyon Arena Screenshot 2](https://images.steamusercontent.com/ugc/771726276483805733/6BB78F44A055A3007CE430FF320A79122CE65FE4/ "Still more.")
 {% </gallery> %}
+
+## Easter
+
+On the 10th of March, 2019, my dear friend Steven gave me a proposition.
+Easter. Island. Arena. A small, arena map based on Easter Island.
+Sounds like fun, and a much smaller scope compared to what I had worked
+on before. And with Athens Arena, and Canyon Arena around the corner,
+it was clear there was a curated market for this. The gameplay would
+be focused around more "primitive" stuff, less assault rifles, more
+hunting gear, like bolt-action rifles and bows. Looking back, perhaps
+a problematic angle to take with a culture that has been decimated
+and othered by the legacy of colonialism, but we didn't go down that path.
+
+like a fun pivot to take the game
+from my dear friend,
+Steven
 
 TODO: mention MapJams, Freighter & CiJ, and release of Easter Island.
 Mention start of California 2, and "blacklisting" from the community.

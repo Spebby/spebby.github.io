@@ -26,7 +26,7 @@ type NumberKey = KeysOfType<SettingValues, number>;
 const STORAGE_KEY = "tui-settings";
 
 const DEFAULTS: Readonly<SettingValues> = {
-  transparency: 0.65,
+  transparency: 0.75,
   blur: 0.2,
   paused: core.reduceMotion,
   timeScale: 1,

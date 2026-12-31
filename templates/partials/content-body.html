@@ -1,7 +1,26 @@
+{# Markdown renders video paths as images. Convert direct video sources before the
+   image-only figure transformations below; keep src unchanged so page-bundle-relative
+   paths continue to resolve exactly as they did in the Markdown output. #}
 {% set rendered_content = page.content
   | regex_replace(
-      pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)" title="(?P<caption>[^"]+)"[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
-      rep=`<figure class="content-figure content-figure--side"><img src="$src" alt="$alt"><figcaption>$caption</figcaption></figure>`
+      pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]+[.](?i:mp4|m4v|mov|webm|ogv|ogg)(?:[?#][^"]*)?)" alt="(?P<alt>[^"]*)" title="(?P<caption>[^"]+)"[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
+      rep=`<figure class="content-figure content-figure--side content-figure--video"><div class="content-video ratio ratio-16x9"><video src="$src" title="$alt" aria-label="$alt" controls playsinline preload="metadata"></video></div><figcaption>$caption</figcaption></figure>`
+    )
+  | regex_replace(
+      pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]+[.](?i:mp4|m4v|mov|webm|ogv|ogg)(?:[?#][^"]*)?)" alt="(?P<alt>[^"]*)"(?: title="")?[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
+      rep=`<figure class="content-figure content-figure--side content-figure--video"><div class="content-video ratio ratio-16x9"><video src="$src" title="$alt" aria-label="$alt" controls playsinline preload="metadata"></video></div></figure>`
+    )
+  | regex_replace(
+      pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]+[.](?i:mp4|m4v|mov|webm|ogv|ogg)(?:[?#][^"]*)?)" alt="(?P<alt>[^"]*)" title="(?P<caption>[^"]+)"[[:space:]]*/>[[:space:]]*</p>`,
+      rep=`<figure class="content-figure content-figure--video"><div class="content-video ratio ratio-16x9"><video src="$src" title="$alt" aria-label="$alt" controls playsinline preload="metadata"></video></div><figcaption>$caption</figcaption></figure>`
+    )
+  | regex_replace(
+      pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]+[.](?i:mp4|m4v|mov|webm|ogv|ogg)(?:[?#][^"]*)?)" alt="(?P<alt>[^"]*)"(?: title="")?[[:space:]]*/>[[:space:]]*</p>`,
+      rep=`<figure class="content-figure content-figure--video"><div class="content-video ratio ratio-16x9"><video src="$src" title="$alt" aria-label="$alt" controls playsinline preload="metadata"></video></div></figure>`
+    )
+  | regex_replace(
+      pattern=`<img src="(?P<src>[^"]+[.](?i:mp4|m4v|mov|webm|ogv|ogg)(?:[?#][^"]*)?)" alt="(?P<alt>[^"]*)"(?: title="[^"]*")?[[:space:]]*/>`,
+      rep=`<video src="$src" class="content-video__player" title="$alt" aria-label="$alt" controls playsinline preload="metadata"></video>`
     )
   | regex_replace(
       pattern=`(?s)<p>[[:space:]]*<img src="(?P<src>[^"]*)" alt="(?P<alt>[^"]*)"(?: title="")?[[:space:]]*/>[[:space:]]*(?:[{]position=right[}]|</p>[[:space:]]*<p>[[:space:]]*[{]position=right[}])[[:space:]]*</p>`,
