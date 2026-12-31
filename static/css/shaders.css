@@ -1,5 +1,5 @@
-/* MAIN SITE ONLY. Shader backdrop. The bare `canvas` selector would break MapLibre's canvas
-   (pointer-events: none), which is why this file is not shared. */
+/* MAIN SITE ONLY. Shader backdrop: the fallback gradient and the canvas's layout.
+   ts/terrain.ts only sizes the drawing buffer and hides the canvas if WebGL fails. */
 body.shader-fallback {
     background: radial-gradient(
         circle at 30% 20%,
@@ -8,20 +8,16 @@ body.shader-fallback {
     );
 }
 
-canvas {
+#terrain-bg {
     position: fixed;
     inset: 0;
-
-    /* dvh = dynamic viewport height.
-     * Unlike vh, dvh accounts for browser UI that can appear/disappear
-     * on mobile devices. This helps prevent the canvas from being too
-     * tall or short when the mobile browser chrome changes size.
-     */
     width: 100vw;
-    height: 100dvh;
-
+    height: 100vh;
     display: block;
     pointer-events: none;
-    z-index: -1;
-}
 
+    /* Must not be negative: the canvas would disappear behind body's background.
+     * .panel is positioned and comes later in the DOM, so it still paints on top.
+     */
+    z-index: 0;
+}

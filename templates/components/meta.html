@@ -1,0 +1,56 @@
+{# <head> metadata and standalone documents.
+   Components cannot see the template context, so everything they need is passed in. #}
+
+{# Title, description, Open Graph and (optionally) Twitter tags.
+   `site` is `config`. `image` is a URL or a static-relative path; empty uses the default.
+   The body is emitted between the Open Graph and Twitter tags. #}
+{% component page_meta(site: map, title: string, url: string, description, social_title: string = "", image: string = "", kind: string = "website", twitter: bool = true) %}
+  {% set summary = description %}
+  {% if not summary %}{% set summary = site.description %}{% endif %}
+  {% set full_title = title ~ " · " ~ site.title %}
+  {% set shared_title = social_title %}
+  {% if not shared_title %}{% set shared_title = full_title %}{% endif %}
+  {% set source = image %}
+  {% if not source %}{% set source = site.extra.default_image %}{% endif %}
+  {% if source is starting_with(pat="http") %}
+    {% set image_url = source %}
+  {% else %}
+    {% set image_url = get_url(path=source | trim_start(pat="/")) %}
+  {% endif %}
+  <title>{{ full_title }}</title>
+  <meta name="description" content="{{ summary }}">
+  <meta property="og:title" content="{{ shared_title }}">
+  <meta property="og:description" content="{{ summary }}">
+  <meta property="og:image" content="{{ image_url }}">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:type" content="{{ kind }}">
+  {{ body | default(value="") }}
+  {% if twitter %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ shared_title }}">
+  <meta name="twitter:description" content="{{ summary }}">
+  <meta name="twitter:image" content="{{ image_url }}">
+  {% endif %}
+{% endcomponent page_meta %}
+
+{% component blog_feed_link(site_title: string) %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site_title }} blog" href="{{ get_url(path='blog/atom.xml', trailing_slash=false) }}">
+{% endcomponent blog_feed_link %}
+
+{# Whole document used by both alias pages and `redirect.html`. #}
+{% component redirect_document(target: string) -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting&hellip;</title>
+  <link rel="canonical" href="{{ target | safe }}">
+  <meta http-equiv="refresh" content="0; url={{ target | safe }}">
+  <meta name="robots" content="noindex">
+  <script>window.location.replace({{ target | json_encode() | safe }});</script>
+</head>
+<body>
+  <p><a href="{{ target | safe }}">Continue</a></p>
+</body>
+</html>
+{%- endcomponent redirect_document %}

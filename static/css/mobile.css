@@ -4,6 +4,9 @@
  * This avoids nested scroll containers, which can make touch scrolling
  * awkward when the user moves between independently scrollable panes.
  */
+/* 820px is the layout breakpoint (also used in blog-media.css). isMobile() in
+ * ts/util.ts, which changes behaviour rather than layout, uses 720px.
+ */
 @media (max-width: 820px) {
     html, body {
         overflow-y: auto;
@@ -18,8 +21,6 @@
     .panel {
         min-height: 100dvh;
         border: none;
-        backdrop-filter: blur(var(--blur));
-        -webkit-backdrop-filter: blur(var(--blur));
     }
 
     .panel::before,
@@ -85,7 +86,10 @@
 
 
 
-/* Content filters: full-width controls and comfortable touch targets. */
+/* Content filters: full-width controls and comfortable touch targets.
+ * NOTE: tui-bootstrap.css loads after this file and sets the same properties on the
+ * same selectors, so only `justify-self` and `padding-top` below currently apply.
+ */
 @media (max-width: 820px) {
   .content-filters {
     grid-template-columns: minmax(0, 1fr);

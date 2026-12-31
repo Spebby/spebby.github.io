@@ -1,6 +1,8 @@
 /** Persisted settings store, and the ~/settings page UI. */
 
 import { core } from "./core";
+import { readStored, writeStored } from "./storage";
+import { el } from "./util";
 
 export interface SettingValues {
   transparency: number;
@@ -24,6 +26,8 @@ type BooleanKey = KeysOfType<SettingValues, boolean>;
 type NumberKey = KeysOfType<SettingValues, number>;
 
 const STORAGE_KEY = "tui-settings";
+/** Blur radius when the "panel blur" slider is at 1. */
+const MAX_BLUR_PX = 25;
 
 const DEFAULTS: Readonly<SettingValues> = {
   transparency: 0.75,
@@ -57,28 +61,34 @@ function notify(key: SettingKey): void {
   }
 }
 
-function save(): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
-  } catch {
-    // localStorage may be unavailable; settings still work for this visit.
-  }
-}
-
-/** Takes a stored value only if it has the same type as the default. */
+/** Take a stored value only if it has the same type as the default. */
 function restoreKey<K extends SettingKey>(key: K, candidate: unknown): void {
-  if (typeof candidate === typeof DEFAULTS[key]) values[key] = candidate as SettingValues[K];
+  if (typeof candidate === typeof DEFAULTS[key])
+    values[key] = candidate as SettingValues[K];
 }
 
 function loadSaved(): void {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
+    const saved: unknown = JSON.parse(readStored(STORAGE_KEY) ?? "{}");
     if (typeof saved !== "object" || saved === null) return;
     const record = saved as Record<string, unknown>;
     for (const key of KEYS) restoreKey(key, record[key]);
   } catch {
-    // Unreadable or unavailable storage: keep the defaults.
+    // Unreadable JSON: keep the defaults.
   }
+}
+
+/* Value formatting, shared by the CSS variables and the slider read-outs. */
+function percent(v: number): string {
+  return `${Math.round(v * 100)}%`;
+}
+
+function blurPx(v: number): string {
+  return `${Math.round(v * MAX_BLUR_PX)}px`;
+}
+
+function multiplier(v: number): string {
+  return `${v.toFixed(2)}x`;
 }
 
 /** Settings that act on globals rather than on one module. */
@@ -86,10 +96,10 @@ function applyGlobal(key: SettingKey): void {
   const root = document.documentElement.style;
   switch (key) {
     case "transparency":
-      root.setProperty("--transparency", `${Math.round(values.transparency * 100)}%`);
+      root.setProperty("--transparency", percent(values.transparency));
       break;
     case "blur":
-      root.setProperty("--blur", `${Math.round(values.blur * 25)}px`);
+      root.setProperty("--blur", blurPx(values.blur));
       break;
     case "paused":
       core.setPaused(values.paused);
@@ -106,7 +116,7 @@ function set<K extends SettingKey>(key: K, value: SettingValues[K]): void {
   if (values[key] === value) return;
   values[key] = value;
   applyGlobal(key);
-  save();
+  writeStored(STORAGE_KEY, JSON.stringify(values));
   notify(key);
 }
 
@@ -125,7 +135,10 @@ export const settings = {
   get: <K extends SettingKey>(key: K): SettingValues[K] => values[key],
   set,
   reset,
-  onChange: (keys: readonly SettingKey[], fn: (key: SettingKey) => void): (() => void) => {
+  onChange: (
+    keys: readonly SettingKey[],
+    fn: (key: SettingKey) => void,
+  ): (() => void) => {
     const listener = { keys, fn };
     listeners.push(listener);
     return () => {
@@ -174,7 +187,7 @@ const SCHEMA: readonly Group[] = [
         min: 0,
         max: 1,
         step: 0.01,
-        format: (v) => `${Math.round(v * 100)}%`,
+        format: percent,
       },
       {
         type: "range",
@@ -183,7 +196,7 @@ const SCHEMA: readonly Group[] = [
         min: 0,
         max: 1,
         step: 0.01,
-        format: (v) => `${Math.round(v * 25)}px`,
+        format: blurPx,
       },
     ],
   },
@@ -212,7 +225,7 @@ const SCHEMA: readonly Group[] = [
         min: 0.4,
         max: 2.5,
         step: 0.05,
-        format: (v) => `${v.toFixed(2)}x`,
+        format: multiplier,
       },
       {
         type: "range",
@@ -230,7 +243,7 @@ const SCHEMA: readonly Group[] = [
         min: 0,
         max: 1.6,
         step: 0.05,
-        format: (v) => `${Math.round(v * 100)}%`,
+        format: percent,
       },
       {
         type: "range",
@@ -239,7 +252,7 @@ const SCHEMA: readonly Group[] = [
         min: 0.3,
         max: 3,
         step: 0.05,
-        format: (v) => `${v.toFixed(2)}x`,
+        format: multiplier,
       },
     ],
   },
@@ -271,20 +284,14 @@ interface Row {
 }
 
 function buildRow(control: Control): Row {
-  const row = document.createElement("label");
-  row.className = `setting ${control.type}`;
-
-  const name = document.createElement("span");
-  name.className = "setting-label";
-  name.textContent = control.label;
-
-  const input = document.createElement("input");
+  const row = el("label", `setting ${control.type}`);
+  const name = el("span", "setting-label", control.label);
+  const input = el("input");
   let output: HTMLSpanElement | null = null;
 
   if (control.type === "toggle") {
     input.type = "checkbox";
-    const box = document.createElement("span");
-    box.className = "box";
+    const box = el("span", "box");
     input.addEventListener("change", () => set(control.key, input.checked));
     row.append(input, box, name);
   } else {
@@ -292,9 +299,10 @@ function buildRow(control: Control): Row {
     input.min = String(control.min);
     input.max = String(control.max);
     input.step = String(control.step);
-    output = document.createElement("span");
-    output.className = "setting-value";
-    input.addEventListener("input", () => set(control.key, Number.parseFloat(input.value)));
+    output = el("span", "setting-value");
+    input.addEventListener("input", () =>
+      set(control.key, Number.parseFloat(input.value)),
+    );
     row.append(name, input, output);
   }
 
@@ -328,11 +336,11 @@ export function mountSettings(root: HTMLElement): void {
   const rows: Row[] = [];
 
   for (const group of SCHEMA) {
-    const section = document.createElement("section");
-    section.className = `setting-group${group.desktopOnly ? " desktop-only" : ""}`;
-    const heading = document.createElement("h2");
-    heading.textContent = group.title;
-    section.appendChild(heading);
+    const section = el(
+      "section",
+      `setting-group${group.desktopOnly ? " desktop-only" : ""}`,
+    );
+    section.appendChild(el("h2", "", group.title));
 
     for (const control of group.controls) {
       const row = buildRow(control);
@@ -342,21 +350,18 @@ export function mountSettings(root: HTMLElement): void {
     root.appendChild(section);
   }
 
-  const resetButton = document.createElement("button");
+  const resetButton = el("button", "resetbtn", "reset to defaults");
   resetButton.type = "button";
-  resetButton.className = "resetbtn";
-  resetButton.textContent = "reset to defaults";
   resetButton.addEventListener("click", reset);
   root.appendChild(resetButton);
 
   const refresh = (): void => {
     for (const row of rows) refreshRow(row);
   };
-  const unsubscribe = settings.onChange(
+  cleanupSettings = settings.onChange(
     rows.map((row) => row.control.key),
     refresh,
   );
-  cleanupSettings = unsubscribe;
   refresh();
 
   window.dispatchEvent(new Event("resize"));

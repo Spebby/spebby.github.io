@@ -1,19 +1,9 @@
 {% extends "base.html" %}
 
 {% block meta %}
-  {% set description = section.description | default(value=config.description) %}
-  <title>{{ section.title }} · {{ config.title }}</title>
-  <meta name="description" content="{{ description }}">
-  <meta property="og:title" content="{{ section.title }} · {{ config.title }}">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
-  <meta property="og:url" content="{{ current_url }}">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ section.title }} · {{ config.title }}">
-  <meta name="twitter:description" content="{{ description }}">
-  <meta name="twitter:image" content="{{ get_url(path=config.extra.default_image) }}">
-  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} blog" href="{{ get_url(path='blog/atom.xml', trailing_slash=false) }}">
+  {{<page_meta site={config} url={current_url} title={section.title}
+      description={section.description} />}}
+  {{<blog_feed_link site_title={config.title} />}}
 {% endblock meta %}
 
 {% block content %}
@@ -35,7 +25,7 @@
     {% include "partials/content-filter.html" %}
     <div class="row g-4" data-content-filter-list>
       {% for post in section.pages %}
-        {% include "partials/blog-card.html" %}
+        {{<blog_card post={post} />}}
       {% endfor %}
     </div>
     <p class="small text-body-secondary text-center mt-3" data-content-filter-empty hidden>No posts match those filters.</p>

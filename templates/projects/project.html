@@ -1,108 +1,31 @@
 {% extends "base.html" %}
 
 {% block meta %}
-  {% set description = page.description | default(value=config.description) %}
-  {% set social_image = config.extra.default_image %}
-  {% set social_image_found = false %}
-  {% if page.extra.thumbnail %}
-    {% set social_candidate = page.extra.thumbnail %}
-    {% set social_candidate_lower = social_candidate | lower %}
-    {% set social_candidate_query = social_candidate_lower | split(pat="?") %}
-    {% set social_candidate_path = social_candidate_query[0] | split(pat="#") %}
-    {% set social_candidate_path = social_candidate_path[0] %}
-    {% set social_candidate_is_image =
-      social_candidate_path is ending_with(pat=".jpg") or social_candidate_path is ending_with(pat=".jpeg") or
-      social_candidate_path is ending_with(pat=".png") or social_candidate_path is ending_with(pat=".gif") or
-      social_candidate_path is ending_with(pat=".webp") or social_candidate_path is ending_with(pat=".avif") or
-      social_candidate_path is ending_with(pat=".bmp") or social_candidate_path is ending_with(pat=".svg")
-    %}
-    {% set social_candidate_is_video = not social_candidate_is_image and (
-      social_candidate_path is ending_with(pat=".mp4") or social_candidate_path is ending_with(pat=".m4v") or
-      social_candidate_path is ending_with(pat=".mov") or social_candidate_path is ending_with(pat=".webm") or
-      social_candidate_path is ending_with(pat=".ogv") or social_candidate_path is ending_with(pat=".ogg") or
-      social_candidate_lower is containing(pat="youtube.com/") or
-      social_candidate_lower is containing(pat="youtube-nocookie.com/") or
-      social_candidate_lower is containing(pat="youtu.be/") or
-      social_candidate_lower is containing(pat="vimeo.com/") or
-      social_candidate_lower is containing(pat="dailymotion.com/") or
-      social_candidate_lower is containing(pat="dai.ly/") or
-      social_candidate_lower is containing(pat="/embed/") or
-      social_candidate_lower is containing(pat="/embed?")
-    ) %}
-    {% if not social_candidate_is_video %}
-      {% set social_image = social_candidate %}
-      {% set social_image_found = true %}
+  {# Social image: the thumbnail if it is a still image, else the hero if it is,
+     else the site default (the last match in this loop wins). #}
+  {% set social_image = "" %}
+  {% for candidate in [page.extra.hero | default(value=""), page.extra.thumbnail | default(value="")] %}
+    {% if candidate %}
+      {% set kind %}{{<media_kind source={candidate} />}}{% endset %}
+      {% if kind == "image" %}{% set_global social_image = candidate %}{% endif %}
     {% endif %}
-  {% endif %}
-  {% if not social_image_found and page.extra.hero %}
-    {% set social_candidate = page.extra.hero %}
-    {% set social_candidate_lower = social_candidate | lower %}
-    {% set social_candidate_query = social_candidate_lower | split(pat="?") %}
-    {% set social_candidate_path = social_candidate_query[0] | split(pat="#") %}
-    {% set social_candidate_path = social_candidate_path[0] %}
-    {% set social_candidate_is_image =
-      social_candidate_path is ending_with(pat=".jpg") or social_candidate_path is ending_with(pat=".jpeg") or
-      social_candidate_path is ending_with(pat=".png") or social_candidate_path is ending_with(pat=".gif") or
-      social_candidate_path is ending_with(pat=".webp") or social_candidate_path is ending_with(pat=".avif") or
-      social_candidate_path is ending_with(pat=".bmp") or social_candidate_path is ending_with(pat=".svg")
-    %}
-    {% set social_candidate_is_video = not social_candidate_is_image and (
-      social_candidate_path is ending_with(pat=".mp4") or social_candidate_path is ending_with(pat=".m4v") or
-      social_candidate_path is ending_with(pat=".mov") or social_candidate_path is ending_with(pat=".webm") or
-      social_candidate_path is ending_with(pat=".ogv") or social_candidate_path is ending_with(pat=".ogg") or
-      social_candidate_lower is containing(pat="youtube.com/") or
-      social_candidate_lower is containing(pat="youtube-nocookie.com/") or
-      social_candidate_lower is containing(pat="youtu.be/") or
-      social_candidate_lower is containing(pat="vimeo.com/") or
-      social_candidate_lower is containing(pat="dailymotion.com/") or
-      social_candidate_lower is containing(pat="dai.ly/") or
-      social_candidate_lower is containing(pat="/embed/") or
-      social_candidate_lower is containing(pat="/embed?")
-    ) %}
-    {% if not social_candidate_is_video %}
-      {% set social_image = social_candidate %}
-    {% endif %}
-  {% endif %}
-  {% if social_image is starting_with(pat="http") %}
-    {% set social_image_url = social_image %}
-  {% else %}
-    {% set social_image_path = social_image | trim_start(pat="/") %}
-    {% set social_image_url = get_url(path=social_image_path) %}
-  {% endif %}
-  <title>{{ page.title }} · {{ config.title }}</title>
-  <meta name="description" content="{{ description }}">
-  <meta property="og:title" content="{{ page.title }} · {{ config.title }}">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:image" content="{{ social_image_url }}">
-  <meta property="og:url" content="{{ current_url }}">
-  <meta property="og:type" content="article">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page.title }} · {{ config.title }}">
-  <meta name="twitter:description" content="{{ description }}">
-  <meta name="twitter:image" content="{{ social_image_url }}">
+  {% endfor %}
+  {{<page_meta site={config} url={current_url} title={page.title} kind="article" image={social_image}
+      description={page.description} />}}
 {% endblock meta %}
 
 {% block content %}
-{% set project = page %}
 <div class="page scrollpane">
   <div class="project-page">
     <div class="project-layout">
       <article class="project-main">
-        <header>
-          <p><a href="{{ get_url(path='projects/', trailing_slash=true) }}">← All projects</a></p>
-          <h1>{{ page.title }}</h1>
-          {% if page.description %}<p class="tagline">{{ page.description }}</p>{% endif %}
-          {% include "partials/content-taxonomies.html" %}
-        </header>
+        {% <detail_header item={page} back_path="projects/" back_label="All projects"> %}{% </detail_header> %}
 
-        {% set project_media_source = page.extra.hero | default(value=page.extra.thumbnail, boolean=true) %}
-        {% if project_media_source %}
-          {% set media_source = project_media_source %}
-          {% set media_title = page.title %}
-          {% set media_image_wrapper_class = "project-feature" %}
-          {% set media_video_wrapper_class = "project-feature project-feature--video ratio ratio-16x9" %}
-          {% set media_image_class = "project-feature-image" %}
-          {% include "partials/project-media.html" %}
+        {% set media_source = page.extra.hero | default(value=page.extra.thumbnail, boolean=true) %}
+        {% if media_source %}
+          {{<project_media source={media_source} title={page.title}
+              image_wrapper_class="project-feature" image_class="project-feature-image"
+              video_wrapper_class="project-feature project-feature--video ratio ratio-16x9" />}}
         {% endif %}
 
         {% include "partials/content-body.html" %}
@@ -117,15 +40,11 @@
             {% if page.extra.status %}
             <div><dt>Status</dt><dd>{{ page.extra.status }}</dd></div>
             {% endif %}
-            {% if page.extra.technologies %}
-            <div><dt>Technologies</dt><dd>{{ page.extra.technologies | join(sep=", ") }}</dd></div>
-            {% endif %}
-            {% if page.extra.languages %}
-            <div><dt>Languages</dt><dd>{{ page.extra.languages | join(sep=", ") }}</dd></div>
-            {% endif %}
-            {% if page.extra.platforms %}
-            <div><dt>Platforms</dt><dd>{{ page.extra.platforms | join(sep=", ") }}</dd></div>
-            {% endif %}
+            {% for fact in [["technologies", "Technologies"], ["languages", "Languages"], ["platforms", "Platforms"]] %}
+              {% if page.extra[fact[0]] %}
+              <div><dt>{{ fact[1] }}</dt><dd>{{ page.extra[fact[0]] | join(sep=", ") }}</dd></div>
+              {% endif %}
+            {% endfor %}
           </dl>
         </section>
         {% endif %}
@@ -134,7 +53,7 @@
         <section class="project-sidebar-section">
           <h2>Links</h2>
           <div class="d-flex flex-wrap gap-2">
-            {% include "partials/project-links.html" %}
+            {{<project_links extra={page.extra} />}}
           </div>
         </section>
         {% endif %}
@@ -142,12 +61,8 @@
         {% if page.taxonomies.tags %}
         <section class="project-sidebar-section">
           <h2>Related topics</h2>
-          <div class="content-taxonomies">
-            {% for tag in page.taxonomies.tags | default(value=[]) %}
-            <a class="content-taxonomy" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
-            {% endfor %}
-          </div>
-          {% if page.taxonomies.tags %}<p class="project-sidebar-note">Browse each topic for related projects and writing.</p>{% endif %}
+          {{<taxonomy_links tags={page.taxonomies.tags} />}}
+          <p class="project-sidebar-note">Browse each topic for related projects and writing.</p>
         </section>
         {% endif %}
 

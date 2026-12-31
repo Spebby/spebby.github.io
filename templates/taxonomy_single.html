@@ -1,24 +1,14 @@
 {% extends "base.html" %}
 
 {% block meta %}
-  {% set taxonomy_title = taxonomy.name | capitalize %}
-  {% set title = term.name ~ " · " ~ taxonomy_title %}
-  <title>{{ title }} · {{ config.title }}</title>
-  <meta name="description" content="Projects and writing filed under {{ term.name }}.">
-  <meta property="og:title" content="{{ title }} · {{ config.title }}">
-  <meta property="og:description" content="Projects and writing filed under {{ term.name }}.">
-  <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
-  <meta property="og:url" content="{{ current_url }}">
-  <meta property="og:type" content="website">
+  {{<page_meta site={config} url={current_url} twitter={false}
+      title={term.name ~ " · " ~ (taxonomy.name | capitalize)}
+      description={"Projects and writing filed under " ~ term.name ~ "."} />}}
 {% endblock meta %}
 
 {% block content %}
 <div class="page scrollpane">
-  <header>
-    <p><a href="{{ get_url(path='projects/', trailing_slash=true) }}">Projects</a> · <a href="{{ get_url(path='blog/', trailing_slash=true) }}">Writing</a></p>
-    <h1>{{ term.name }}</h1>
-    <p class="tagline">Projects and writing filed under {{ taxonomy.name }}.</p>
-  </header>
+  {{<taxonomy_header heading={term.name} tagline={"Projects and writing filed under " ~ taxonomy.name ~ "."} />}}
 
   {% set project_pages = [item for item in term.pages if item.components[0] == "projects"] %}
   {% if project_pages %}
@@ -26,7 +16,7 @@
     <h2>Projects</h2>
     <div class="row g-4">
       {% for project in project_pages %}
-        {% include "partials/project-card.html" %}
+        {{<project_card project={project} />}}
       {% endfor %}
     </div>
   </section>
@@ -38,7 +28,7 @@
     <h2>Writing</h2>
     <div class="row g-4">
       {% for post in blog_pages %}
-        {% include "partials/blog-card.html" %}
+        {{<blog_card post={post} />}}
       {% endfor %}
     </div>
   </section>

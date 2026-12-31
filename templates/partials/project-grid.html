@@ -8,13 +8,13 @@
     {% for featured_slug in project_featured %}
       {% for project in project_source.pages %}
         {% if project.slug == featured_slug %}
-          {% include "partials/project-card.html" %}
+          {{<project_card project={project} />}}
         {% endif %}
       {% endfor %}
     {% endfor %}
   {% else %}
     {% for project in project_source.pages %}
-      {% include "partials/project-card.html" %}
+      {{<project_card project={project} />}}
     {% endfor %}
   {% endif %}
 </div>

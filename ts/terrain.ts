@@ -101,15 +101,6 @@ export function startTerrain(): void {
   if (terrainCanvas.dataset.initialized === "true") return;
   terrainCanvas.dataset.initialized = "true";
 
-  Object.assign(terrainCanvas.style, {
-    position: "fixed",
-    inset: "0",
-    width: "100vw",
-    height: "100vh",
-    display: "block",
-    pointerEvents: "none",
-    zIndex: "0",
-  });
   function fail(reason: string, error?: unknown): void {
     console.error(`[terrain-bg] ${reason}`, error ?? "");
     terrainCanvas.style.display = "none";

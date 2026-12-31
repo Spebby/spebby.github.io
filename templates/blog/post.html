@@ -1,43 +1,28 @@
 {% extends "base.html" %}
 
 {% block meta %}
-  {% set description = page.description | default(value=config.description) %}
-  <title>{{ page.title }} · {{ config.title }}</title>
-  <meta name="description" content="{{ description }}">
-  <meta property="og:title" content="{{ page.title }} · {{ config.title }}">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
-  <meta property="og:url" content="{{ current_url }}">
-  <meta property="og:type" content="article">
-  {% if page.date %}
-  <meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
-  {% endif %}
-  {% if page.updated %}
-  <meta property="article:modified_time" content="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
-  {% endif %}
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page.title }} · {{ config.title }}">
-  <meta name="twitter:description" content="{{ description }}">
-  <meta name="twitter:image" content="{{ get_url(path=config.extra.default_image) }}">
-  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} blog" href="{{ get_url(path='blog/atom.xml', trailing_slash=false) }}">
+  {% <page_meta site={config} url={current_url} title={page.title} kind="article"
+      description={page.description}> %}
+    {% if page.date %}
+    <meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
+    {% endif %}
+    {% if page.updated %}
+    <meta property="article:modified_time" content="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
+    {% endif %}
+  {% </page_meta> %}
+  {{<blog_feed_link site_title={config.title} />}}
 {% endblock meta %}
 
 {% block content %}
 <div class="page scrollpane">
   <article class="content-article">
-    <header>
-      <p><a href="{{ get_url(path='blog/', trailing_slash=true) }}">← All posts</a></p>
-      <h1>{{ page.title }}</h1>
+    {% <detail_header item={page} back_path="blog/" back_label="All posts"> %}
       <div class="blog-entry-meta">
-        {% if page.date %}
-        <time datetime="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">{{ page.date | date(format='%B %d, %Y') }}</time>
-        {% endif %}
+        {% if page.date %}{{<entry_date date={page.date} />}}{% endif %}
         {% if page.updated %}<span>Updated {{ page.updated | date(format='%B %d, %Y') }}</span>{% endif %}
         {% if page.reading_time %}<span>{{ page.reading_time }} min read</span>{% endif %}
       </div>
-      {% if page.description %}<p class="tagline">{{ page.description }}</p>{% endif %}
-      {% include "partials/content-taxonomies.html" %}
-    </header>
+    {% </detail_header> %}
 
     {% set toc_length = page.toc | length %}
     {% set show_toc = toc_length > 1 %}
@@ -47,12 +32,25 @@
     {% if show_toc %}
       <nav class="content-toc" aria-label="Table of contents">
         <h2>Contents</h2>
-        {% include "partials/content-toc.html" %}
+        {{<toc_list headings={page.toc} />}}
       </nav>
     {% endif %}
 
     {% include "partials/content-body.html" %}
   </article>
+
+  {# Backlinks: every project that lists this post in its `extra.related_posts`. #}
+  {% set section = get_section(path="projects/_index.md") %}
+  {% set projects = section.pages %}
+  {% set related = [p for p in projects if page.relative_path in p.extra.related_posts | default(value=[])] %}
+  {% if related %}
+  <section class="post-related-projects">
+    <h2>Related projects</h2>
+    <ul>
+      {% for project in related %}<li><a href="{{ project.permalink }}">{{ project.title }}</a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
   <nav class="blog-post-nav" aria-label="Post navigation">
     {% if page.higher %}<a href="{{ page.higher.permalink }}">← {{ page.higher.title }}</a>{% endif %}

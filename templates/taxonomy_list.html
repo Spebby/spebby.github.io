@@ -1,23 +1,14 @@
 {% extends "base.html" %}
 
 {% block meta %}
-  {% set title = taxonomy.name | capitalize %}
-  <title>{{ title }} · {{ config.title }}</title>
-  <meta name="description" content="Browse by {{ taxonomy.name }}.">
-  <meta property="og:title" content="{{ title }} · {{ config.title }}">
-  <meta property="og:description" content="Browse by {{ taxonomy.name }}.">
-  <meta property="og:image" content="{{ get_url(path=config.extra.default_image) }}">
-  <meta property="og:url" content="{{ current_url }}">
-  <meta property="og:type" content="website">
+  {{<page_meta site={config} url={current_url} twitter={false}
+      title={taxonomy.name | capitalize}
+      description={"Browse by " ~ taxonomy.name ~ "."} />}}
 {% endblock meta %}
 
 {% block content %}
 <div class="page scrollpane">
-  <header>
-    <p><a href="{{ get_url(path='projects/', trailing_slash=true) }}">Projects</a> · <a href="{{ get_url(path='blog/', trailing_slash=true) }}">Writing</a></p>
-    <h1>{{ taxonomy.name | capitalize }}</h1>
-    <p class="tagline">Browse by {{ taxonomy.name }}.</p>
-  </header>
+  {{<taxonomy_header heading={taxonomy.name | capitalize} tagline={"Browse by " ~ taxonomy.name ~ "."} />}}
 
   <div class="content-taxonomy-index">
     {% for term in terms %}

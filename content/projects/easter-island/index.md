@@ -6,6 +6,7 @@ weight = 15
 [extra]
 thumbnail = "/img/cards/EasterIsland.png"
 link = "https://steamcommunity.com/games/304930/announcements/detail/1702860089589301134"
+related_posts = ["blog/dev-easter-island/index.md"]
 
 [taxonomies]
 tags = ["2020"]

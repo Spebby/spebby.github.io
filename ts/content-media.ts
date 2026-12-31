@@ -1,3 +1,5 @@
+import { el } from "./util";
+
 let viewer: HTMLDialogElement | null = null;
 let gallery: HTMLImageElement[] = [];
 let galleryIndex = 0;
@@ -12,20 +14,12 @@ function decorateCodeBlocks(root: ParentNode): void {
     const code = pre.querySelector("code");
     if (!code) continue;
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "content-code-block";
-
-    const toolbar = document.createElement("div");
-    toolbar.className = "content-code-toolbar";
-
-    const label = document.createElement("span");
-    label.className = "content-code-language";
-    label.textContent = code.dataset.lang || pre.dataset.lang || "text";
-
-    const button = document.createElement("button");
-    button.className = "content-code-copy";
+    const wrapper = el("div", "content-code-block");
+    const toolbar = el("div", "content-code-toolbar");
+    const language = code.dataset.lang || pre.dataset.lang || "text";
+    const label = el("span", "content-code-language", language);
+    const button = el("button", "content-code-copy", "Copy");
     button.type = "button";
-    button.textContent = "Copy";
     button.setAttribute("aria-label", "Copy code");
 
     toolbar.append(label, button);
@@ -59,15 +53,12 @@ function decorateGalleryImages(root: ParentNode): void {
       for (const image of images) {
         const link = image.closest<HTMLAnchorElement>("a");
         const media = link?.parentElement === paragraph ? link : image;
-        const figure = document.createElement("figure");
-        figure.className = "content-gallery__item";
+        const figure = el("figure", "content-gallery__item");
         figure.append(media);
 
         const captionText = image.getAttribute("title")?.trim();
         if (captionText) {
-          const caption = document.createElement("figcaption");
-          caption.textContent = captionText;
-          figure.append(caption);
+          figure.append(el("figcaption", "", captionText));
           image.removeAttribute("title");
         }
 
@@ -88,12 +79,19 @@ function groupSideMedia(root: ParentNode): void {
     const paragraph = media.previousElementSibling;
     if (!(paragraph instanceof HTMLParagraphElement)) continue;
 
-    const group = document.createElement("div");
-    group.className = "content-figure-group";
+    const group = el("div", "content-figure-group");
 
     paragraph.before(group);
     group.append(media, paragraph);
   }
+}
+
+/** Containers whose images open in the viewer. */
+const ZOOM_ROOTS = [".content-body", ".project-feature"];
+
+/** `inZoomRoots(" img")` -> ".content-body img, .project-feature img" */
+function inZoomRoots(suffix = ""): string {
+  return ZOOM_ROOTS.map((root) => root + suffix).join(", ");
 }
 
 const VIEWER_MIN_IMAGE_SIDE = 160;
@@ -157,8 +155,7 @@ function navigateViewer(offset: number): void {
 }
 
 function createViewer(): HTMLDialogElement {
-  const dialog = document.createElement("dialog");
-  dialog.className = "content-image-viewer";
+  const dialog = el("dialog", "content-image-viewer");
   dialog.setAttribute("aria-label", "Image viewer");
   dialog.innerHTML = `
     <button class="content-image-viewer__button content-image-viewer__close" data-action="close" type="button" aria-label="Close image viewer" autofocus>×</button>
@@ -215,7 +212,7 @@ function createViewer(): HTMLDialogElement {
 }
 
 function openViewer(image: HTMLImageElement): void {
-  const body = image.closest<HTMLElement>(".content-body, .project-feature");
+  const body = image.closest<HTMLElement>(inZoomRoots());
   if (!body) return;
 
   gallery = Array.from(body.querySelectorAll<HTMLImageElement>("img"));
@@ -245,10 +242,8 @@ function onDocumentClick(event: MouseEvent): void {
   if (!(target instanceof Element)) return;
 
   const image =
-    target.closest<HTMLImageElement>(".content-body img, .project-feature img") ??
-    target
-      .closest<HTMLAnchorElement>(".content-body a, .project-feature a")
-      ?.querySelector<HTMLImageElement>("img");
+    target.closest<HTMLImageElement>(inZoomRoots(" img")) ??
+    target.closest<HTMLAnchorElement>(inZoomRoots(" a"))?.querySelector<HTMLImageElement>("img");
   if (!image) return;
 
   event.preventDefault();
@@ -257,10 +252,7 @@ function onDocumentClick(event: MouseEvent): void {
 
 function onDocumentKeydown(event: KeyboardEvent): void {
   const target = event.target;
-  if (
-    !(target instanceof HTMLImageElement) ||
-    !target.matches(".content-body img[role='button'], .project-feature img[role='button']")
-  )
+  if (!(target instanceof HTMLImageElement) || !target.matches(inZoomRoots(" img[role='button']")))
     return;
   if (event.key !== "Enter" && event.key !== " ") return;
 

@@ -1,4 +1,10 @@
-/* Shared taxonomy and code-block presentation for long-form content. */
+/* Long-form content and listings (main site). Sections, in order:
+ *   taxonomy links and index, code blocks, project showcase,
+ *   table of contents, heading permalinks.
+ * Images, figures, galleries and the image viewer are in blog-media.css.
+ */
+
+/* ---------------- taxonomy links and index ---------------- */
 .content-taxonomies {
   display: flex;
   flex-wrap: wrap;
@@ -65,6 +71,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------------- code blocks ---------------- */
 .content-code-block {
   margin: 1.25rem 0;
   border: 1px solid var(--line);
@@ -140,6 +147,7 @@
 
 
 
+/* ---------------- project showcase ---------------- */
 /* Project showcase information. The sidebar remains deliberately compact;
    project pages are landing pages, not a second long-form article format. */
 .taxonomy-content-group + .taxonomy-content-group {
@@ -234,6 +242,7 @@
   }
 }
 
+/* ---------------- table of contents ---------------- */
 /* Blog navigation: only render a TOC when a post has multiple headings. */
 .content-toc {
   width: min(100%, var(--content-text-width));
@@ -277,6 +286,7 @@
   color: var(--accent);
 }
 
+/* ---------------- heading permalinks ---------------- */
 /* The heading permalink sits just outside the right edge without shifting text. */
 .content-article .content-body :is(h1, h2, h3, h4, h5, h6) {
   position: relative;

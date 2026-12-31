@@ -1,3 +1,5 @@
+import { el } from "./util";
+
 type FilterKind = "tags" | "categories";
 
 interface FilterTerm {
@@ -11,29 +13,40 @@ function normalizeTerm(value: string): string {
   return value.trim().toLocaleLowerCase();
 }
 
-function getCardTerms(card: HTMLElement, kind: FilterKind): string[] {
+function isFilterKind(kind: string | undefined): kind is FilterKind {
+  return kind === "tags" || kind === "categories";
+}
+
+function findRoot(): HTMLElement | null {
+  return document.querySelector<HTMLElement>("[data-content-filters]");
+}
+
+function findCards(list: HTMLElement): HTMLElement[] {
+  return Array.from(list.querySelectorAll<HTMLElement>("[data-content-filter-card]"));
+}
+
+function findOptions(root: HTMLElement): HTMLInputElement[] {
+  return Array.from(root.querySelectorAll<HTMLInputElement>("[data-content-filter-option]"));
+}
+
+/** A card's tags or categories, as displayed (trimmed, not lowercased). */
+function getCardLabels(card: HTMLElement, kind: FilterKind): string[] {
   return Array.from(
     card.querySelectorAll<HTMLElement>(
       `[data-content-filter-term][data-content-filter-kind="${kind}"]`,
     ),
   )
-    .map((element) => normalizeTerm(element.dataset.contentFilterValue ?? ""))
+    .map((element) => element.dataset.contentFilterValue?.trim() ?? "")
     .filter(Boolean);
 }
 
+/** Every distinct term across the cards: normalized value -> first label seen. */
 function collectTerms(cards: HTMLElement[], kind: FilterKind): Map<string, string> {
   const terms = new Map<string, string>();
 
-  for (const card of cards) {
-    for (const element of Array.from(
-      card.querySelectorAll<HTMLElement>(
-        `[data-content-filter-term][data-content-filter-kind="${kind}"]`,
-      ),
-    )) {
-      const label = element.dataset.contentFilterValue?.trim() ?? "";
-      const value = normalizeTerm(label);
-      if (value && !terms.has(value)) terms.set(value, label);
-    }
+  for (const label of cards.flatMap((card) => getCardLabels(card, kind))) {
+    const value = normalizeTerm(label);
+    if (!terms.has(value)) terms.set(value, label);
   }
 
   return terms;
@@ -50,19 +63,15 @@ function appendFilterOptions(
 
   const fragment = document.createDocumentFragment();
   for (const [value, labelText] of [...terms.entries()].sort((a, b) => a[1].localeCompare(b[1]))) {
-    const label = document.createElement("label");
-    label.className = "content-filter-option";
-
-    const input = document.createElement("input");
+    const label = el("label", "content-filter-option");
+    const input = el("input");
     input.type = "checkbox";
     input.name = kind;
     input.value = value;
     input.dataset.contentFilterOption = "";
     input.dataset.contentFilterKind = kind;
 
-    const text = document.createElement("span");
-    text.textContent = labelText;
-    label.append(input, text);
+    label.append(input, el("span", "", labelText));
     fragment.append(label);
   }
 
@@ -71,12 +80,9 @@ function appendFilterOptions(
 }
 
 function selectedFilterTerms(root: HTMLElement): FilterTerm[] {
-  return Array.from(
-    root.querySelectorAll<HTMLInputElement>("[data-content-filter-option]:checked"),
-  ).flatMap((input) => {
+  return findOptions(root).flatMap((input) => {
     const kind = input.dataset.contentFilterKind;
-    if (kind !== "tags" && kind !== "categories") return [];
-    return [{ kind, value: input.value }];
+    return input.checked && isFilterKind(kind) ? [{ kind, value: input.value }] : [];
   });
 }
 
@@ -92,12 +98,9 @@ function termsFromUrl(): Map<FilterKind, Set<string>> {
 
 function applyUrlFilters(root: HTMLElement): void {
   const wanted = termsFromUrl();
-  for (const input of Array.from(
-    root.querySelectorAll<HTMLInputElement>("[data-content-filter-option]"),
-  )) {
+  for (const input of findOptions(root)) {
     const kind = input.dataset.contentFilterKind;
-    if (kind !== "tags" && kind !== "categories") continue;
-    input.checked = wanted.get(kind)?.has(input.value) ?? false;
+    if (isFilterKind(kind)) input.checked = wanted.get(kind)?.has(input.value) ?? false;
   }
 }
 
@@ -113,7 +116,7 @@ function updateFilterUrl(root: HTMLElement): void {
 }
 
 function filterContent(): void {
-  const root = document.querySelector<HTMLElement>("[data-content-filters]");
+  const root = findRoot();
   const list = document.querySelector<HTMLElement>("[data-content-filter-list]");
   const search = root?.querySelector<HTMLInputElement>("[data-content-filter-search]");
   const summary = root?.querySelector<HTMLElement>("[data-content-filter-summary]");
@@ -125,28 +128,22 @@ function filterContent(): void {
 
   const query = search.value.trim().toLocaleLowerCase();
   const selected = selectedFilterTerms(root);
-  const selectedByKind = new Map<FilterKind, Set<string>>(
-    FILTER_KINDS.map((kind) => [
-      kind,
-      new Set(selected.filter((term) => term.kind === kind).map((term) => term.value)),
-    ]),
-  );
-  const cards = Array.from(list.querySelectorAll<HTMLElement>("[data-content-filter-card]"));
+  const cards = findCards(list);
   let visible = 0;
 
   for (const card of cards) {
     const title = card.dataset.contentFilterTitle ?? "";
     const description = card.dataset.contentFilterDescription ?? "";
-    const tagTerms = getCardTerms(card, "tags");
-    const categoryTerms = getCardTerms(card, "categories");
+    const terms: Record<FilterKind, string[]> = {
+      tags: getCardLabels(card, "tags").map(normalizeTerm),
+      categories: getCardLabels(card, "categories").map(normalizeTerm),
+    };
     const searchable =
-      `${title} ${description} ${tagTerms.join(" ")} ${categoryTerms.join(" ")}`.toLocaleLowerCase();
+      `${title} ${description} ${terms.tags.join(" ")} ${terms.categories.join(" ")}`.toLocaleLowerCase();
+    // Search text AND every checked term must match.
     const matches =
       (!query || searchable.includes(query)) &&
-      [...(selectedByKind.get("tags") ?? [])].every((tag) => tagTerms.includes(tag)) &&
-      [...(selectedByKind.get("categories") ?? [])].every((category) =>
-        categoryTerms.includes(category),
-      );
+      selected.every((term) => terms[term.kind].includes(term.value));
 
     card.hidden = !matches;
     if (matches) visible++;
@@ -164,12 +161,12 @@ function filterContent(): void {
 }
 
 export function initContentFilters(): void {
-  const root = document.querySelector<HTMLElement>("[data-content-filters]");
+  const root = findRoot();
   const list = document.querySelector<HTMLElement>("[data-content-filter-list]");
   const menu = root?.querySelector<HTMLElement>("[data-content-filter-menu]");
   if (!root || !list || !menu) return;
 
-  const cards = Array.from(list.querySelectorAll<HTMLElement>("[data-content-filter-card]"));
+  const cards = findCards(list);
   for (const kind of FILTER_KINDS) {
     appendFilterOptions(root, kind, collectTerms(cards, kind));
   }
@@ -180,6 +177,11 @@ export function initContentFilters(): void {
   menu.hidden = !hasOptions;
 
   applyUrlFilters(root);
+  commitSelection(root);
+}
+
+/** Call after checkboxes change: syncs the URL, then re-filters. */
+function commitSelection(root: HTMLElement): void {
   updateFilterUrl(root);
   filterContent();
 }
@@ -193,10 +195,8 @@ document.addEventListener("input", (event: Event) => {
 
 document.addEventListener("change", (event: Event) => {
   if ((event.target as Element | null)?.matches("[data-content-filter-option]")) {
-    const root = document.querySelector<HTMLElement>("[data-content-filters]");
-    if (!root) return;
-    updateFilterUrl(root);
-    filterContent();
+    const root = findRoot();
+    if (root) commitSelection(root);
   }
 });
 
@@ -204,20 +204,15 @@ document.addEventListener("click", (event: MouseEvent) => {
   const target = event.target as Element | null;
   if (!target?.closest("[data-content-filter-clear]")) return;
 
-  const root = document.querySelector<HTMLElement>("[data-content-filters]");
+  const root = findRoot();
   if (!root) return;
 
-  for (const input of Array.from(
-    root.querySelectorAll<HTMLInputElement>("[data-content-filter-option]"),
-  )) {
-    input.checked = false;
-  }
-  updateFilterUrl(root);
-  filterContent();
+  for (const input of findOptions(root)) input.checked = false;
+  commitSelection(root);
 });
 
 window.addEventListener("popstate", () => {
-  const root = document.querySelector<HTMLElement>("[data-content-filters]");
+  const root = findRoot();
   if (!root) return;
   applyUrlFilters(root);
   filterContent();

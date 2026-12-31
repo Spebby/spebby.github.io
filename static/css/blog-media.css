@@ -1,4 +1,10 @@
-/* Shared image and figure layout for blog articles and project showcases. */
+/* Shared image and figure layout for blog articles and project showcases.
+ *
+ * The markup comes from templates/partials/content-body.html (figures, video) and
+ * ts/content-media.ts (gallery items, side groups, image viewer).
+ * Sections, in order: article and body, figures, video, galleries, side media,
+ * wide-container layout, image viewer, project feature media.
+ */
 
 :root {
   --content-text-width: 48rem;
@@ -46,6 +52,7 @@
   vertical-align: middle;
 }
 
+/* ---------------- figures ---------------- */
 /* Standalone images are figures. Placement is inline unless opted into the rail. */
 .content-body .content-figure {
   width: 100%;
@@ -67,6 +74,7 @@
   line-height: 1.45;
 }
 
+/* ---------------- video ---------------- */
 /* Direct video embeds share the same responsive 16:9 frame as hosted embeds. */
 .content-body video {
   display: block;
@@ -95,6 +103,7 @@
   object-fit: contain;
 }
 
+/* ---------------- galleries ---------------- */
 /* Inline galleries wrap around the available width. Items grow to use the
    space, but stay capped so a small gallery does not become oversized. */
 .content-gallery {
@@ -138,6 +147,7 @@
   text-align: center;
 }
 
+/* ---------------- side media ---------------- */
 /* Side media share a row with their preceding paragraph on wide layouts.
    Grid gives text and media independent columns, so images never change the
    reading column width or wrap text around themselves. */
@@ -166,6 +176,7 @@
   margin: 0;
 }
 
+/* ---------------- wide-container layout ---------------- */
 @container content-body (min-width: 63rem) {
   .content-body > :not(.content-figure):not(.content-figure-group):not(.content-gallery) {
     max-width: var(--content-text-width);
@@ -215,6 +226,7 @@
   }
 }
 
+/* ---------------- image viewer ---------------- */
 /* The native dialog enters the browser top layer, above the site frame and shader.
    Its backdrop stays transparent so the article remains visible behind the image. */
 .content-image-viewer {
@@ -385,6 +397,7 @@
 
 
 
+/* ---------------- project feature media ---------------- */
 .project-feature {
   width: 100%;
   max-width: var(--content-text-width);

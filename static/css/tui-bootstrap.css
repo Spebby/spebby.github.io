@@ -2,7 +2,9 @@
    Opt-in via .tui-* modifier classes; plain Bootstrap components
    elsewhere on the site are untouched. Compound selectors
    (.card.tui-card) beat Bootstrap's variant classes regardless of
-   stylesheet order. */
+   stylesheet order.
+   Sections: card, tags, links, load-failure message, content filters (the last is used
+   by templates/partials/content-filter.html and ts/content-filter.ts). */
 
 /* ---- card ---- */
 .card.tui-card {

@@ -3,8 +3,7 @@
 {% if extra.layout == "split" %}
 <div class="page split">
   <div class="pane pane-info scrollpane">
-    <h1>{{ content_page.title }}</h1>
-    {% if extra.tagline %}<p class="tagline">{{ extra.tagline }}</p>{% endif %}
+    {{<page_heading title={content_page.title} tagline={extra.tagline | default(value="")} />}}
     {{ content_page.content | safe }}
     {% if extra.profiles %}
     <nav class="d-flex flex-wrap" aria-label="Profiles">
@@ -36,8 +35,7 @@
 </div>
 {% else %}
 <div class="page scrollpane">
-  <h1>{{ content_page.title }}</h1>
-  {% if extra.tagline %}<p class="tagline">{{ extra.tagline }}</p>{% endif %}
+  {{<page_heading title={content_page.title} tagline={extra.tagline | default(value="")} />}}
   {% if extra.links and extra.links_first %}{% include "partials/links.html" %}{% endif %}
   {{ content_page.content | safe }}
   {% if extra.links and not extra.links_first %}{% include "partials/links.html" %}{% endif %}

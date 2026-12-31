@@ -1,5 +1,7 @@
 /** Base16 theme manager. Themes live in a plain-text file (static/data/themes.txt). */
 
+import { readStored, writeStored } from "./storage";
+
 const STORAGE_KEY = "tui-theme";
 const DEFAULT_THEMES_URL = "/data/themes.txt";
 const SLOT_COUNT = 16;
@@ -72,24 +74,15 @@ function applyTheme(theme: Theme): void {
   const button = document.getElementById("themeBtn");
   if (button) button.textContent = `theme: ${theme.name}`;
 
-  try {
-    localStorage.setItem(STORAGE_KEY, theme.name);
-  } catch {
-    // localStorage may be unavailable; the theme still applies for this visit.
-  }
+  writeStored(STORAGE_KEY, theme.name);
 }
 
 function savedIndex(themes: readonly Theme[]): number {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const index = themes.findIndex((theme) => theme.name === saved);
-      if (index >= 0) return index;
-    }
-  } catch {
-    // Ignore localStorage errors.
-  }
-  return 0;
+  const saved = readStored(STORAGE_KEY);
+  return Math.max(
+    0,
+    themes.findIndex((theme) => theme.name === saved),
+  );
 }
 
 export async function initThemes(): Promise<void> {
