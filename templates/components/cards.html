@@ -5,6 +5,7 @@
 {% component card_shell(item: map, column: string) %}
 <div class="{{ column }}"
      data-content-filter-card
+     data-content-sort-date="{{ item.date | default(value='') }}"
      data-content-filter-title="{{ item.title }}"
      data-content-filter-description="{{ item.description | default(value='') }}">
   <article class="card tui-card h-100">
@@ -22,7 +23,7 @@
       </div>
       <h2 class="card-title fs-6 fw-semibold"><a href="{{ post.permalink }}">{{ post.title }}</a></h2>
       {% if post.description %}<p class="card-text text-body-secondary">{{ post.description }}</p>{% endif %}
-      {{<taxonomy_links tags={post.taxonomies.tags | default(value=[])} categories={post.taxonomies.categories | default(value=[])} filterable={true} class="content-taxonomies mb-3" />}}
+      {{<taxonomy_links tags={post.taxonomies.tags | default(value=[])} categories={post.taxonomies.categories | default(value=[])} filterable={true} class="content-taxonomies mb-3" date={post.date} />}}
       <div class="mt-auto"><a class="btn tui-btn tui-btn-accent" href="{{ post.permalink }}">Read post</a></div>
     </div>
   {% </card_shell> %}
@@ -41,7 +42,7 @@
       <h5 class="card-title fs-6 fw-semibold"><a href="{{ project.permalink }}">{{ project.title }}</a></h5>
       <p class="card-text text-body-secondary small">{{ project.description }}</p>
       <div class="mt-auto">
-        {{<taxonomy_links tags={project.taxonomies.tags | default(value=[])} categories={project.taxonomies.categories | default(value=[])} filterable={true} class="content-taxonomies mb-3" />}}
+        {{<taxonomy_links tags={project.taxonomies.tags | default(value=[])} categories={project.taxonomies.categories | default(value=[])} filterable={true} class="content-taxonomies mb-3" date={project.date} />}}
         <div class="d-flex flex-wrap gap-2">
           <a href="{{ project.permalink }}" class="btn tui-btn tui-btn-accent">Details</a>
           {{<project_links extra={project.extra} />}}

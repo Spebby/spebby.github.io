@@ -179,19 +179,28 @@
   padding-top: 0.25rem;
 }
 
-.project-sidebar-section {
+.detail-section {
   min-width: 0;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
 
-.project-sidebar-section h2 {
+.detail-section h2 {
   margin: 0 0 0.75rem;
   color: var(--dim);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* Blog posts stack the same sections under the article; projects move them to a
+   sidebar when there is room. */
+.detail-footer {
+  display: grid;
+  gap: 1.35rem;
+  width: min(100%, var(--content-text-width));
+  margin: 2rem 0 1.35rem;
 }
 
 .project-facts {
@@ -217,13 +226,13 @@
   margin: 0;
 }
 
-.project-sidebar-note {
+.detail-note {
   margin: 0.65rem 0 0;
   color: var(--dim);
   font-size: 0.8rem;
 }
 
-.project-related-posts {
+.detail-related {
   display: grid;
   gap: 0.55rem;
   margin: 0;

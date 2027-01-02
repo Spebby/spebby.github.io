@@ -1,6 +1,7 @@
 +++
 title = "Fly-By"
 description = "An Endless Runner where you pilot a paper airplane, weaving through an ever increasing volley of obstacles."
+date = 2025-03-07
 weight = 9
 
 [extra]
@@ -9,7 +10,7 @@ link = "https://spebby.net/Fly-By/"
 source = "https://github.com/Spebby/Fly-By"
 
 [taxonomies]
-tags = ["2025", "Phaser"]
+tags = ["Phaser"]
 categories = ["Games", "Web"]
 +++
 

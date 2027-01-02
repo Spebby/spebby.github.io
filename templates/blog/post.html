@@ -37,20 +37,15 @@
     {% endif %}
 
     {% include "partials/content-body.html" %}
-  </article>
 
-  {# Backlinks: every project that lists this post in its `extra.related_posts`. #}
+  {# Related projects are backlinks: every project listing this post in `extra.related_posts`. #}
   {% set section = get_section(path="projects/_index.md") %}
-  {% set projects = section.pages %}
-  {% set related = [p for p in projects if page.relative_path in p.extra.related_posts | default(value=[])] %}
-  {% if related %}
-  <section class="post-related-projects">
-    <h2>Related projects</h2>
-    <ul>
-      {% for project in related %}<li><a href="{{ project.permalink }}">{{ project.title }}</a></li>{% endfor %}
-    </ul>
-  </section>
-  {% endif %}
+  {% set related = [p for p in section.pages if page.relative_path in p.extra.related_posts | default(value=[])] %}
+  <footer class="detail-footer">
+    {{<topics_section tags={page.taxonomies.tags | default(value=[])} date={page.date} />}}
+    {{<related_section title="Related projects" pages={related} />}}
+  </footer>
+  </article>
 
   <nav class="blog-post-nav" aria-label="Post navigation">
     {% if page.higher %}<a href="{{ page.higher.permalink }}">← {{ page.higher.title }}</a>{% endif %}

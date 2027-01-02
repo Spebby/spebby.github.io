@@ -5,9 +5,11 @@
   </url>
   {% set root = get_section(path="_index.md") %}
   {% for page in root.pages %}
+  {% if page.slug != "launcher-index" %}
   <url>
     <loc>{{ page.permalink }}</loc>
   </url>
+  {% endif %}
   {% endfor %}
   {% set blog = get_section(path="blog/_index.md") %}
   <url>

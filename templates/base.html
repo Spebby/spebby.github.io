@@ -13,7 +13,7 @@
 
   <script type="module" src="{{ get_url(path='js/main.js') }}?h={{ get_hash(path='static/js/main.js', sha_type=256, base64=false) | truncate(length=12, end='') }}" data-turbo-track="reload"></script>
 </head>
-<body class="shader-fallback" data-base-url="{{ config.base_url }}" data-themes-url="{{ get_url(path='data/themes.txt') }}">
+<body class="shader-fallback" data-launcher-url="{{ get_url(path='launcher-index/') }}" data-base-url="{{ config.base_url }}" data-themes-url="{{ get_url(path='data/themes.txt') }}">
   <canvas id="terrain-bg" data-turbo-permanent aria-hidden="true"></canvas>
   <div class="scanlines"></div>
   <div class="frame">
@@ -26,6 +26,7 @@
       <div class="statusbar" id="statusbar" data-turbo-permanent>
         <span>{{ config.extra.statusbar }}</span>
         <span class="right">
+          <button class="themebtn desktop-only" type="button" data-keys-help>? keys</button>
           <button id="themeBtn" class="themebtn" type="button"></button>
           <span id="clock">--:--:--</span>
         </span>

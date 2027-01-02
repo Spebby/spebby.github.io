@@ -1,9 +1,14 @@
 {# Pieces of articles and pages: taxonomies, dates, headers and the table of contents. #}
 
 {# Tag and category links. `filterable` adds the attributes read by ts/content-filter.ts. #}
-{% component taxonomy_links(tags: array = [], categories: array = [], filterable: bool = false, class: string = "content-taxonomies") %}
-  {% if tags or categories %}
+{% component taxonomy_links(tags: array = [], categories: array = [], filterable: bool = false, class: string = "content-taxonomies", date) %}
+  {% if tags or categories or date %}
   <div class="{{ class }}">
+    {# The year is derived from the publication date and behaves like a tag. #}
+    {% if date %}
+    {% set year = date | date(format="%Y") %}
+    <a class="content-taxonomy"{% if filterable %} data-content-filter-term data-content-filter-kind="tags" data-content-filter-value="{{ year }}"{% endif %} href="{{ get_url(path='years/') }}#{{ year }}">#{{ year }}</a>
+    {% endif %}
     {% for tag in tags %}
     <a class="content-taxonomy"{% if filterable %} data-content-filter-term data-content-filter-kind="tags" data-content-filter-value="{{ tag }}"{% endif %} href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
     {% endfor %}
@@ -26,14 +31,14 @@
     <h1>{{ item.title }}</h1>
     {{ body }}
     {% if item.description %}<p class="tagline">{{ item.description }}</p>{% endif %}
-    {{<taxonomy_links tags={item.taxonomies.tags | default(value=[])} categories={item.taxonomies.categories | default(value=[])} />}}
+    {{<taxonomy_links tags={item.taxonomies.tags | default(value=[])} categories={item.taxonomies.categories | default(value=[])} date={item.date} />}}
   </header>
 {% endcomponent detail_header %}
 
 {# Header shared by the taxonomy index and term pages. #}
 {% component taxonomy_header(heading: string, tagline: string) %}
   <header>
-    <p><a href="{{ get_url(path='projects/', trailing_slash=true) }}">Projects</a> · <a href="{{ get_url(path='blog/', trailing_slash=true) }}">Writing</a></p>
+    <p><a href="{{ get_url(path='projects/', trailing_slash=true) }}">Projects</a> · <a href="{{ get_url(path='blog/', trailing_slash=true) }}">Writing</a> · <a href="{{ get_url(path='tags/') }}">All tags</a> · <a href="{{ get_url(path='categories/') }}">All categories</a> · <a href="{{ get_url(path='years/') }}">All years</a></p>
     <h1>{{ heading }}</h1>
     <p class="tagline">{{ tagline }}</p>
   </header>
@@ -55,3 +60,30 @@
   <h1>{{ title }}</h1>
   {% if tagline %}<p class="tagline">{{ tagline }}</p>{% endif %}
 {% endcomponent page_heading %}
+
+{# One titled block in the footer/sidebar of a blog post or project page. #}
+{% component detail_section(title: string) %}
+  <section class="detail-section">
+    <h2>{{ title }}</h2>
+    {{ body }}
+  </section>
+{% endcomponent detail_section %}
+
+{% component topics_section(tags: array = [], date) %}
+  {% if tags or date %}
+    {% <detail_section title="Related topics"> %}
+      {{<taxonomy_links tags={tags} date={date} />}}
+      <p class="detail-note">Browse each topic for related projects and writing.</p>
+    {% </detail_section> %}
+  {% endif %}
+{% endcomponent topics_section %}
+
+{% component related_section(title: string, pages: array) %}
+  {% if pages %}
+    {% <detail_section title={title}> %}
+      <ul class="detail-related">
+        {% for item in pages %}<li><a href="{{ item.permalink }}">{{ item.title }}</a></li>{% endfor %}
+      </ul>
+    {% </detail_section> %}
+  {% endif %}
+{% endcomponent related_section %}

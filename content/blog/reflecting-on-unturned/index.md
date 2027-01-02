@@ -4,7 +4,7 @@ date = 2027-01-01
 description = "A reflection on my time modding Unturned."
 
 [taxonomies]
-tags = ["2027"]
+tags = []
 categories = ["Unturned"]
 +++
 

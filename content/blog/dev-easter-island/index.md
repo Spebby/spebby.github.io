@@ -1,10 +1,10 @@
 +++
 title = "The Development of Easter Island"
 date = 2020-02-13
-description = "A peak behind the curtain of Easter Island's Development."
+description = "A peek behind the curtain of Easter Island's Development."
 
 [taxonomies]
-tags = ["2020"]
+tags = ["Devlog"]
 categories = ["Unturned"]
 +++
 
@@ -63,6 +63,8 @@ members: Thom "Spebby" Mott, Ben "Paladin" Hoefer and Steven "MeloCa" Nadeau.
 Development ended in late January of 2020, with the aforementioned members,
 as well as Nolan "nolamo" Ross--who joined in the middle of development--and
 Daniel "danaby2", who helped out with the Easter Island mystery box.
+
+![The sell of a lifetime](./sellofalifetime.png "The pitch of a lifetime.")
 
 # The Original Plan
 
@@ -365,11 +367,203 @@ The original model is a reskin of Candyland's Taffaes.
 
 # Team Communication
 
+Team communication is **really** important to maintain a functional team.
+That's something all of us have from past projects, but even the experienced
+can fall victim to poor communication. One really, really important thing to
+have is an organised workflow. The Easter Island team did not put in the leg
+work to establish this. Most of the time, modellers were given a list of
+vague object names at random intervals. There was a chat called `#object-requests`
+an entire chat where requests would be made with minimal detail, and the
+modeller had to supply. This is great for a level editor, not so much for
+a artist, who has to guess at what is needed.
+The cost is a lot of wasted time, where predictable follow-ups and clarifications
+are asked, and times when our main artist was essentially idle,
+their time not being used properly[^communication].
+Take this as a cautionary tale, to give your modellers an immediate and consistent
+list to go off of, instead of a cluttered IRC chat with requests that double
+as vague questions.
+
+![Object Request](./obj-req.png "Hello Paladin")
+{position=right}
+
 # Locations
 
-# Objects and Details
+In this section, we'll run through some of the numerous changes locations have
+received, and the thought process behind them.
+
+## Hanga Roa
+
+We were really worried about Hanga Roa's balance, being the lone town on the map,
+we were worried it would be overpopulated. Over time, as Easter Island became
+more PvP oriented, this concern was lessened.
+
+{% <gallery> %}
+![Hanga Roa Old](./roa0.png "Early version of the layout")
+![Hanga Roa Old 2](./roa1.jpeg "Picture of the second version")
+![Hanga Roa Final](./roa2.jpeg "The final version")
+{% </gallery> %}
+
+## Terevaka
+
+The main volcanic structure of the map, it received many changes throughout
+development, mainly visual, but they're still worth documenting.
+When building Terevaka, we wanted to take the volcanic concept that Hawaii
+introduced and expand upon it. To do that, we added much more lava, as well as
+a sizable, more-tightly designed cave system for players to explore.
+Players are funnelled towards the "content" rather than being put into
+a never-ending loop. There are merits to that design style, but it was not
+the goal of the map to be obtuse.
+
+{% <gallery> %}
+![Terevaka 0](./terevaka0.jpeg "Old iteration of Terevaka")
+![Terevaka 1](./terevaka1.jpeg "View of the summit of Terevaka")
+![Terevaka 2](./terevaka2.jpeg "Alternative angle of Terevaka")
+![Final Terevaka](./fissures-final.jpeg "Final version of the Northern Fissures and Terevaka")
+{% </gallery> %}
+
+### Vermillin Base
+
+In-game the Vermillin base doesn't have a name, it's just included with Terevaka.
+Canonically, it's called the "Omega Research Center". The surface of the facility
+never changed substantially. A few vantage points were added, and an additional
+catwalk to the summit was present, but was removed due to looking silly.
+Other than that, once the location received its models, it was finished.
+But there's more to the facility than the surface. As you probably know,
+the Vermillin base has a bunker, a sizable one at that. The bunker was originally
+much, much smaller. The top floor didn't exist in the earliest version, along
+with the control room, manger's office and conference room. The vents were
+also much, much simpler. The original version did not have the maze the current
+version has, because the maze was added so a player without a keycard could reach
+the control room.
+
+Speaking of the keycard...you were originally supposed to obtain it after
+locating...something. We never quite decided on it, we weren't even sure
+if we wanted NPCs at this point. Point is, it was originally conceived as a quest
+exclusive item.
+
+{% <gallery> %}
+![Surface Facility](./facility0.jpeg "Oldest version of the summit facility.")
+![Terevaka Crown](./facility1.jpeg "Old version of the crown.")
+{% </gallery> %}
+
+### Northern Fissures
+
+On Terevaka's slopes, the Northern Fissures lie. This was one of the first parts
+of the map designed, besides Terevaka itself. It was originally conceived as an
+arena location, but it had to be retooled once the concept was dropped.
+It became mainly a visual area, with burnt houses and a helicopter crash being added.
+Post release it received some more content in the form of the rat tunnels,
+used to craft an exclusive armour.
+
+Along the slopes of the volcanic areas, we were thinking of adding a wide variety
+of plant life. Ultimately, we did not do this, but one asset was made.
+
+![Volcanic Flower](./flower.png "Volcanic flower.")
+
+## Giant Chasm
+
+Originally named the "Great Ravine", this location went through several changes.
+Originally, we planned to have an "Atlantis-Esque biodome" location, something
+like Rapture from the Bioshock games. This was deemed as too out of place,
+and definitely too ambitious, so it was swapped for the chasm.
+
+{% <gallery> %}
+![Old Giant Chasm](./chasm0.jpeg "Old iteration of the Giant Chasm")
+![Current Giant Chasm](./chasm1.jpeg "Current iteration of the Giant Chasm")
+{% </gallery> %}
+
+## Crustation Station
+
+This location, like any kind of word play, originally started as a joke between
+team members. Eventually, it made its way into the map, where you can get all
+your auto parts and where high prices are truly gone 🦀!
+The first version of it had this funky roof, but we decided to remove it,
+because it was a bit too funky. The final version, while looking more basic,
+fit the area better.
+
+{% <gallery> %}
+![Old Crustation Station](./station0.jpeg "Funky roof")
+![Current Crustation Station](./station1.jpeg "Final version")
+{% </gallery> %}
+
+## Akahanga Burial Grounds
+
+Akahanga Burial Grounds is meant to represent an actual real world location,
+the burial ground for ancient leaders of the island. In terms of gameplay,
+the location did not change very much, as it's quite simple. Only a couple
+assets were required to make it.
+
+{% <gallery> %}
+![Old Burial Grounds](./burial0.jpeg "Early iteration of burial grounds.")
+![Current Burial Grounds](./burial1.jpeg "Current iteration of the burial grounds.")
+{% </gallery> %}
+
+# Assets
+
+Every curated map is defined by its assets, whether that be trees, guns,
+vehicles or buildings; maps wouldn't be the same without them.
+
+## Vehicles
+
+This, along with many other's was Nolan's job. Every vehicle was planned
+as a land vehicle, besides a few canoes. Every vehicle being a land vehicle
+on a map that is more than 50% water (at the time) is not a very good idea.
+So, he went rogue, and made some amphibious vehicles.
+
+Each vehicle was primarily designed to fill the void that the Hawaii vehicles
+left. The Pelican was added to the map, so it could have a useful helicopter,
+and the same can be said for the Albatross. Speaking of the Albatross...the
+plane was always meant to be the extremely versatile plane it is today,
+if not even more so. It was originally able to make turns on par with the
+Fighter Jet. This was toned down, due to being a bit ridiculous.
+
+### The Hornet
+
+Of course, Land Vehicles are quite important, and there were some fun niches
+that could be filled. The Hornet, was born. It came with a boost function,
+that could be triggered when `Shift` is held. Originally, it was going to be
+a constant force triggered by pressing `Ctrl`, but this was hacky, and the
+vehicle continued to move while out of fuel. However, even though it's odd,
+the bicycle's stamina boost mechanic was able to be reused for the Hornet.
+
+The Hornet, along with the other land vehicles, tend to handle better than
+Vanilla's vehicles. How? Unturned makes poor use of Unity's physics system,
+a tank has the same mass as a coffee machine. Not very intuitive, right?
+That's why the Easter Island vehicles handle better, it's because they weigh
+more than one coffee machine[^mass].
+
+## Animals
+
+Easter Island has a large variety of animals, I'd like to take some time
+to tell you about how nightmarishly terrible animals are[^animals].
+
+For the most part, the animals picked are nothing special. Some how, Unturned
+has never had horses. I assume this is because there'd be the expectation that
+they'd be ridable? Anyhow, Easter Island has a lot of horses in real life,
+so they were a necessary addition.
+Crabs are also quite plentiful on the map, and likely on Easter Island itself
+(I haven't fact-checked this claim). Their animations are a bit stiff, because
+Unturned doesn't have support for inverse kinematics, so the limbs of the
+crab could not be individually animated. Instead, they pull a Minecraft spider
+and shuffle.
+Another weird animal is Boars. At one point in development, they were both
+the size of the entire island, and could fly. That was an annoying bug.
+In terms of funny ragdolls, the turtle is a top contender. When killed,
+it would often bounce into the sky, with its limbs spinning rapidly, before
+falling off the body--as far as I'm aware, this is how turtle work in real life.
+Lastly, we have the Sea Snail. These funny guys were the simplest to set up,
+because they have no animations. They were donated by Dieselsisel, a developer
+on the Ireland map.
 
 # Scrapped Content
+
+It's everyone's favourite section: scrapped content. Not a ton was scrapped
+from the final version of the map. So, there isn't anything too crazy.
+We'll be listing everything we can, but a lot of what we have to show are
+older iterations of content we ended up using. To keep things interesting,
+let's start with the big stuff first.
+
+## Trailer
 
 What's this, a trailer!? Indeed, Easter Island was supposed to have one!
 However, Froggo couldn't record at 1080p due to poor hardware. The low res,
@@ -377,6 +571,126 @@ combined with a lack of availability from our gracious actors, led us to
 can it. What we did make can be seen below.
 
 ![Trailer](./trailer.mp4)
+
+## Cosmetics
+
+I don't quite recall what the crown is called in Polynesian culture.
+It was originally intended for the mystery box, but was never sent for approval.
+I believe we felt it may have been insensitive, and we didn't think it would have
+much appeal for players.
+The other two are the MakeMake Veil and the Stormbrand mask's first versions.
+We did not seriously consider these models--they were proof of concept which
+was handed over to Danaby for remodelling.
+
+{% <gallery> %}
+![Crown 0](./crown0.jpeg "Scrapped crown headgear.")
+![Crown 1](./crown1.jpeg "Alternative shape of crown headgear.")
+![Early Stormbrand](./stormbrand.jpeg "Early iteration of the Stormbrand Mask.")
+![Early MakeMake Veil](./makemake.jpeg "Early iteration of the MakeMake Veil.")
+{% </gallery> %}
+
+Something else we were working on was an Explorer outfit, and a banana hat.
+The explorer outfit was originally modelled as a bundle, but due to the
+reintroduction of mystery boxes (and a lack of ideas for other bundles...)
+the bundle was split up for the box. The pants and shirt were scrapped,
+with only the hat and gear being retained.
+Another cosmetic we were working on was a banana hat. We ultimately scrapped
+it because we couldn't get a look that worked with the Unturned art style.
+The player's head is too bulky, and to make it look right, it would have to
+be made a lot larger, which would have interfered with PvP and looked odd.
+Boa Bro is another cosmetic that was rejected due to being animated[^animated].
+The cosmetic would have opened and closed its mouth, and rattle its
+tail. Which, would have been biologically inaccurate, as boas do not
+have rattles.
+Another skin considered, and rejected, was a club skin, which would have looked
+too much like the makeshift bat to be acceptable.
+
+{% <gallery> %}
+![Explorer](./explorer.png "Full explorer bundle.")
+![Banana Hat](./banana.png "Banana Hat.")
+![Boa Bro](./boa.jpeg "Boa Bro!")
+![Club](./club.png "Club")
+{% </gallery> %}
+
+The next few are some skin concepts. They were all rejected, unfortunately.
+Nelson is quite particular about gun skins, so these were some of the only
+things we thought up that were struck down. We had two sets, Blooming
+and Brimstone. The Blooming set had a Zubeknakov, Peacemaker and machete.
+The Zubeknakov was cut before being presented to Nelson, and the machete was
+made to replace it. The set also came with a built-in mythical effect,
+falling leaves. Unfortunately, the set was rejected due to the flowers on them
+--the pixel art didn't look good up close, and anything more detailed would
+have clashed too hard with Unturned's vanilla style, and important consideration
+for weapon skins. I am still bummed that these didn't make it in, but in the end
+it was Nelson's call.
+
+The Brimstone set was designed to combo with the Stormbrand set,
+being more "volcanic" with animated lava cracked into the stone weapons.
+We made an Empire and Nightraider skin. The skins were rejected for being
+too low quality, which, fair.
+
+{% <gallery> %}
+![Blooming Guns](./blooming0.png "Blooming Zubeknakov and Peacemaker.")
+![Blooming Melee](./blooming1.png "Blooming machete skin.")
+![Brimstone Empire](./brimstone0.png "Brimstone Empire.")
+![Brimstone Nightraider](./brimstone1.png "Brimstone Nightraider.")
+{% </gallery> %}
+
+Three additional mythicals were worked on. Ahi Curse, Fireball and Tropical Tempest.
+Unfortunately, only visuals for Ahi Curse and Tropical Tempest still exist.
+Fireball was cut before being showed to Nelson, it was essentially TF2's
+orbiting fire. Ahi Curse was a smoke effect with rising flames. It was accepted,
+but we decided to scrap it.
+Tropical Tempest was a flashing thunder effect. It was denied due to epilepsy concerns.
+
+{% <gallery> %}
+![Tropical Tempest](./tropical-tempest.jpeg "Tropical tempest.")
+![Ahi Curse](./ahi-curse.jpeg "Ahi Curse.")
+{% </gallery> %}
+
+## Mutant Crab
+
+The Mutant Crab! It was meant to be the "boss" of the map, spawning around
+Freighter, warding off would-be adventurers who would dare trespass in the
+domain of a nightmare-fueled crustacean. That was the intended effect, at least.
+In actuality, these crabs would launch at you out of nowhere, sometimes
+running at you backwards. Due to this, and a few other bugs related to ragdolls,
+the Mutant Crab was ultimately scrapped.
+
+![Mutant Crab](./mutant-crab.png "Mutant crab!")
+
+## Old/Outdated
+
+Here's a quick lightning round of some content that still exists in the final
+version, but had prior revisions. Check the image gallery comments for specifics.
+Though the bow and guitar specifically have an interesting story.
+The Heavy Bow was an upgrade to the Compound Bow, intended to be viable for PvP.
+It wasn't specifically made for Easter Island, but was repurposed for it.
+It was cut due to technical difficulties which no one on the team could quite
+figure out. In hindsight, maybe a good thing, as the only way it could have feasibly
+been made PvP viable, was to make it overpowered.
+The Guitar is another interesting fragment, as it was originally intended for a
+concert stage on a beach, but we never ended up doing this. It was repurposed
+into a cosmetic for the map.
+
+{% <gallery> %}
+![Old Hazmat](./old-hazmat.png "Old Hazmat suit, coloured green. The tourist shirt is also in this image.")
+![Chiminea](./chiminea.jpeg "Old iteration of the Chiminea.")
+![Urchin](./urchin.jpeg "Old iterations of the Sea Urchin.")
+![EI Sign](./ei-sign.jpeg "Old iterations of the 'Welcome to Easter Island' sign. It had pink lips... Promptly removed.")
+![Bathrobes](./bathrobe.jpeg "Bathrobes item.")
+![Bow](./bow.png "A heavy bow.")
+![Guitar](./guitar.png "The original guitar.")
+{% </gallery> %}
+
+Here are some old photographs of the map, before we added so many trees.
+
+{% <gallery> %}
+![Terevaka](./terevaka-old.jpeg "Old iteration of Terevaka")
+![Poike](./poike-old.jpeg "Old iteration of Poike Resort")
+![Northern Fissure](./northern-fissure-old.jpeg "Old iteration of Northern Fissure")
+![Moai](./statues.jpeg "The Moai")
+{% </gallery> %}
 
 # Final Note
 
@@ -414,3 +728,11 @@ Thanks for playing the map, and reading this devpost!
 [^archive]: For a time I did--California 2 had almost all of the first year and a half of development archived. At some point, I would like to make a blog post about that maps development.
 
 [^hand-chart]: I was so pleased with this detail, that I made sure we repeated it in California 2. Now, that map had some good reason for it, given how many regions it has. On Easter Island, it largely served the purpose of making the chart _pop_.
+
+[^communication]: California 2 also suffered from this problem; there was not a clear vision, so there was a _lot_ of asset churn from things being remade. Large parts of that map sat blank.
+
+[^mass]: This certainly used to be true, but since the blog post originally went out, Unturned's vehicle physics received an overhaul. Now, they perform a lot, lot better, probably better than Easter Island's vehicles. Granted, they also received a tune up to be more inline with Vanilla in a post-release patch.
+
+[^animals]: Every project I've ever worked on that has had to deal with animals has been torture. The way Unity handles armature data is torture. It is never simple.
+
+[^animated]: Pre-Elver, animated cosmetics were permitted. Some got around this restriction with complicated particle effects, but this restriction was lifted after Easter Island.

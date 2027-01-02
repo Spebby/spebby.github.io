@@ -2,6 +2,14 @@
   <label class="visually-hidden" for="{{ content_filter_type }}-search">Search {{ content_filter_label }}</label>
   <input id="{{ content_filter_type }}-search" class="content-filter-search" type="search"
          placeholder="search {{ content_filter_label }}..." autocomplete="off" data-content-filter-search>
+  {# Blog posts are always newest first, so only projects offer a choice. #}
+  {% if content_filter_type == "projects" %}
+  <select class="content-filter-sort" aria-label="Sort projects" data-content-sort>
+    <option value="">curated order</option>
+    <option value="newest">newest first</option>
+    <option value="oldest">oldest first</option>
+  </select>
+  {% endif %}
   <details class="content-filter-select" data-content-filter-menu>
     <summary data-content-filter-summary>all tags &amp; categories</summary>
     <div class="content-filter-options">
@@ -21,3 +29,4 @@
   </details>
   <output class="content-filter-count" aria-live="polite" data-content-filter-count>All {{ content_filter_label }}</output>
 </div>
+<p class="small mb-3"><a href="{{ get_url(path='tags/') }}">browse all tags →</a></p>

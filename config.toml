@@ -7,7 +7,6 @@ taxonomies = [
   {name = "tags", feed = true},
   {name = "categories", feed = true},
 ]
-taxonomy_root = "blog"
 
 [markdown]
 bottom_footnotes = true
@@ -41,6 +40,7 @@ stylesheets = [
   "sprites",
   "statusbar",
   "theme",
+  "keyboard",
   "tui-bootstrap",
   "blog",
   "blog-media"

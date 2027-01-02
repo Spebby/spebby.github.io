@@ -1,0 +1,28 @@
+{# Every dated project and post, grouped by publication year. Year chips link here. #}
+{% extends "base.html" %}
+
+{% block meta %}
+  {{<page_meta site={config} url={current_url} title={page.title}
+      description="Projects and writing by year." />}}
+{% endblock meta %}
+
+{% block content %}
+{% set projects = get_section(path="projects/_index.md") %}
+{% set blog = get_section(path="blog/_index.md") %}
+{% set dated = [p for p in [...projects.pages, ...blog.pages] if p.date] %}
+<main class="content-article scrollpane">
+  {{<taxonomy_header heading={page.title} tagline="Projects and writing by publication year." />}}
+  {# Newest first; a new list starts whenever the year changes. #}
+  {% set_global current = 0 %}
+  {% for item in dated | sort(attribute="date") | reverse %}
+    {% if item.year != current %}
+      {% if current %}</ul></section>{% endif %}
+      <section id="{{ item.year }}"><h2>{{ item.year }}</h2><ul>
+      {% set_global current = item.year %}
+    {% endif %}
+    <li><a href="{{ item.permalink }}">{{ item.title }}</a></li>
+  {% endfor %}
+  {% if current %}</ul></section>{% endif %}
+  <div class="more-indicator"></div>
+</main>
+{% endblock content %}

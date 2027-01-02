@@ -7,6 +7,7 @@ import { initClock } from "./clock";
 import { startPeekers } from "./peekers";
 import { initContentFilters } from "./content-filter";
 import { initScrollIndicators } from "./scroll-indicator";
+import { initKeyboard } from "./keyboard";
 import { mountSettings, unmountSettings } from "./settings";
 import { startTerrain } from "./terrain";
 import { initThemes } from "./themes";
@@ -26,6 +27,10 @@ function updateNavigation(): void {
 
 function initPage(): void {
   updateNavigation();
+
+  const missingPath = document.querySelector("[data-missing-path]");
+  if (missingPath) missingPath.textContent = window.location.pathname;
+
   initScrollIndicators();
   initContentFilters();
   initContentMedia();
@@ -46,6 +51,7 @@ void initThemes();
 initClock();
 startTerrain();
 startPeekers();
+initKeyboard();
 
 // Page-specific UI is rebuilt after every Turbo visit, including the first load.
 document.addEventListener("turbo:load", initPage);

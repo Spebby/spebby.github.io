@@ -177,7 +177,41 @@ export function initContentFilters(): void {
   menu.hidden = !hasOptions;
 
   applyUrlFilters(root);
+  applyUrlSort(root);
   commitSelection(root);
+}
+
+/** Reorders the cards. Ties keep the curated (weight) order; undated cards go last. */
+function sortContent(root: HTMLElement): void {
+  const select = root.querySelector<HTMLSelectElement>("[data-content-sort]");
+  const list = document.querySelector<HTMLElement>("[data-content-filter-list]");
+  if (!select || !list) return;
+
+  const cards = findCards(list);
+  // Remember the server order before the first move; it survives Turbo snapshots.
+  cards.forEach((card, index) => {
+    card.dataset.contentSortIndex ??= String(index);
+  });
+
+  const direction = select.value === "newest" ? -1 : 1;
+  cards.sort((a, b) => {
+    const curated = Number(a.dataset.contentSortIndex) - Number(b.dataset.contentSortIndex);
+    if (!select.value) return curated;
+    const x = a.dataset.contentSortDate ?? "";
+    const y = b.dataset.contentSortDate ?? "";
+    if (!x || !y) return Number(!x) - Number(!y) || curated;
+    return direction * x.localeCompare(y) || curated;
+  });
+  list.append(...cards);
+}
+
+/** Selects the order named by `?sort=` and applies it. */
+function applyUrlSort(root: HTMLElement): void {
+  const select = root.querySelector<HTMLSelectElement>("[data-content-sort]");
+  if (!select) return;
+  const wanted = new URL(window.location.href).searchParams.get("sort");
+  select.value = wanted === "newest" || wanted === "oldest" ? wanted : "";
+  sortContent(root);
 }
 
 /** Call after checkboxes change: syncs the URL, then re-filters. */
@@ -194,6 +228,16 @@ document.addEventListener("input", (event: Event) => {
 });
 
 document.addEventListener("change", (event: Event) => {
+  const select = event.target;
+  if (select instanceof HTMLSelectElement && select.matches("[data-content-sort]")) {
+    const root = findRoot();
+    if (!root) return;
+    const url = new URL(window.location.href);
+    if (select.value) url.searchParams.set("sort", select.value);
+    else url.searchParams.delete("sort");
+    window.history.replaceState(window.history.state, "", url.toString());
+    sortContent(root);
+  }
   if ((event.target as Element | null)?.matches("[data-content-filter-option]")) {
     const root = findRoot();
     if (root) commitSelection(root);
@@ -215,5 +259,6 @@ window.addEventListener("popstate", () => {
   const root = findRoot();
   if (!root) return;
   applyUrlFilters(root);
+  applyUrlSort(root);
   filterContent();
 });

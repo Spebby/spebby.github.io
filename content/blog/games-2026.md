@@ -4,6 +4,6 @@ date = 2026-12-29
 description = "."
 
 [taxonomies]
-tags = ["2026"]
+tags = []
 categories = ["Meta"]
 +++

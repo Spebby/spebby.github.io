@@ -17,6 +17,7 @@ export interface SettingValues {
   critterCount: number;
   peekerOn: boolean;
   peekerCount: number;
+  shortcuts: boolean;
 }
 
 export type SettingKey = keyof SettingValues;
@@ -42,6 +43,7 @@ const DEFAULTS: Readonly<SettingValues> = {
   critterCount: 1,
   peekerOn: true,
   peekerCount: 3,
+  shortcuts: true,
 };
 
 const KEYS = Object.keys(DEFAULTS) as SettingKey[];
@@ -255,6 +257,11 @@ const SCHEMA: readonly Group[] = [
         format: multiplier,
       },
     ],
+  },
+  {
+    title: "keyboard",
+    desktopOnly: true,
+    controls: [{ type: "toggle", key: "shortcuts", label: "single-key shortcuts" }],
   },
   {
     title: "critters",
