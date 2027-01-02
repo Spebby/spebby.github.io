@@ -1,0 +1,84 @@
+/* Keyboard UI: dialogs (shortcut list, launcher) and the "/" command line. */
+.tui-dialog {
+    border: 1px solid var(--line);
+    padding: 1.25rem 1.5rem;
+    color: var(--fg);
+    background: var(--backdrop);
+}
+
+.tui-dialog::backdrop { background: rgb(0 0 0 / 60%); }
+
+/* ---------------- shortcut list ---------------- */
+.keys-help { max-width: min(26rem, 90vw); }
+.keys-help h2 { font-size: 1rem; color: var(--accent); }
+.keys-help dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; }
+.keys-help dt { color: var(--accent); }
+.keys-help dd { margin: 0; }
+
+/* ---------------- launcher ---------------- */
+.launcher {
+    width: min(40rem, 92vw);
+    margin-top: 12vh;
+    padding: 0.75rem;
+}
+
+.launcher-input {
+    width: 100%;
+    border: 1px solid var(--accent);
+    padding: 0.5em 0.75em;
+    color: var(--fg);
+    background: transparent;
+    font: inherit;
+    outline: none;
+}
+
+.launcher-results {
+    max-height: 55vh;
+    margin-top: 0.5rem;
+    overflow-y: auto;
+}
+
+.launcher-result {
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4em 0.75em;
+    color: var(--fg);
+}
+
+/* Same treatment as the active tab. */
+.launcher-result.selected,
+.launcher-result.selected:hover {
+    color: #000;
+    background: var(--accent);
+}
+
+.launcher-kind { opacity: 0.6; white-space: nowrap; }
+.launcher-empty { margin: 0; padding: 0.4em 0.75em; color: var(--dim); }
+
+/* ---------------- command line ---------------- */
+.cmdline {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.25em;
+    padding: 0.25em 1em;
+    border-top: 1px solid var(--line);
+    font-size: 0.8em;
+}
+
+.cmdline input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    color: var(--fg);
+    background: transparent;
+    font: inherit;
+    outline: none;
+}
+
+.cmdline-count { color: var(--dim); }
+
+::highlight(find) { color: var(--fg); background-color: rgb(255 255 255 / 20%); }
+::highlight(find-current) { color: #000; background-color: var(--accent); }

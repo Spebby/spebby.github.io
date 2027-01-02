@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block meta %}
+  {{<page_meta site={config} url={current_url} twitter={false}
+      title={term.name ~ " · " ~ (taxonomy.name | capitalize)}
+      description={"Projects and writing filed under " ~ term.name ~ "."} />}}
+{% endblock meta %}
+
+{% block content %}
+<div class="page scrollpane">
+  {{<taxonomy_header heading={term.name} tagline={"Projects and writing filed under " ~ taxonomy.name ~ "."} />}}
+
+  {% set project_pages = [item for item in term.pages if item.components[0] == "projects"] %}
+  {% if project_pages %}
+  <section class="taxonomy-content-group">
+    <h2>Projects</h2>
+    <div class="row g-4">
+      {% for project in project_pages %}
+        {{<project_card project={project} />}}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% set blog_pages = [item for item in term.pages if item.components[0] == "blog"] %}
+  {% if blog_pages %}
+  <section class="taxonomy-content-group">
+    <h2>Writing</h2>
+    <div class="row g-4">
+      {% for post in blog_pages %}
+        {{<blog_card post={post} />}}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if not project_pages and not blog_pages %}
+  <p>No content in this {{ taxonomy.name }} yet.</p>
+  {% endif %}
+  <div class="more-indicator"></div>
+</div>
+{% endblock content %}

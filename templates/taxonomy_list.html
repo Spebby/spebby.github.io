@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block meta %}
+  {{<page_meta site={config} url={current_url} twitter={false}
+      title={taxonomy.name | capitalize}
+      description={"Browse by " ~ taxonomy.name ~ "."} />}}
+{% endblock meta %}
+
+{% block content %}
+<div class="page scrollpane">
+  {{<taxonomy_header heading={taxonomy.name | capitalize} tagline={"Browse by " ~ taxonomy.name ~ "."} />}}
+
+  <div class="content-taxonomy-index">
+    {% for term in terms %}
+    <a class="content-taxonomy-index-item" href="{{ term.permalink }}">
+      <span>{{ term.name }}</span>
+      <span class="content-taxonomy-count">{{ term.page_count }}</span>
+    </a>
+    {% else %}
+    <p>No {{ taxonomy.name }} yet.</p>
+    {% endfor %}
+  </div>
+  <div class="more-indicator"></div>
+</div>
+{% endblock content %}

@@ -1,0 +1,23 @@
+{% if project_show_filters %}
+  {% set content_filter_type = "projects" %}
+  {% set content_filter_label = "projects" %}
+  {% include "partials/content-filter.html" %}
+{% endif %}
+<div class="cards row g-4 justify-content-center" data-content-filter-list>
+  {% if project_featured_only %}
+    {% for featured_slug in project_featured %}
+      {% for project in project_source.pages %}
+        {% if project.slug == featured_slug %}
+          {{<project_card project={project} />}}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  {% else %}
+    {% for project in project_source.pages %}
+      {{<project_card project={project} />}}
+    {% endfor %}
+  {% endif %}
+</div>
+{% if project_show_filters %}
+<p class="small text-body-secondary text-center mt-3" data-content-filter-empty hidden>No projects match those filters.</p>
+{% endif %}

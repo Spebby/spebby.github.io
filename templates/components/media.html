@@ -1,0 +1,63 @@
+{# Images and video. These are the only places that decide what counts as a video. #}
+
+{# Direct-file video extensions, as a regex alternation. Also used by content-body.html. #}
+{% component video_extensions() -%}
+mp4|m4v|mov|webm|ogv|ogg
+{%- endcomponent video_extensions %}
+
+{# Prints "direct" (video file), "embed" (hosted player) or "image" (anything else). #}
+{% component media_kind(source: string) -%}
+  {%- set lower = source | lower -%}
+  {%- set path = lower | regex_replace(pattern=`[?#].*$`, rep=``) -%}
+  {%- set video_ext %}{{<video_extensions />}}{% endset -%}
+  {%- set direct = `[.](?:` ~ video_ext ~ `)$` -%}
+  {%- set image = `[.](?:jpg|jpeg|png|gif|webp|avif|bmp|svg)$` -%}
+  {%- set provider = `youtube(?:-nocookie)?[.]com/|youtu[.]be/|vimeo[.]com/|dailymotion[.]com/|dai[.]ly/|/embed[/?]` -%}
+  {%- if path is matching(pat=direct) -%}
+    direct
+  {%- elif path is not matching(pat=image) and lower is matching(pat=provider) -%}
+    embed
+  {%- else -%}
+    image
+  {%- endif -%}
+{%- endcomponent media_kind %}
+
+{# An <img>, <video> or provider <iframe>, chosen from `source`
+   (a full URL or a static-relative path). #}
+{% component project_media(source: string, title: string, image_wrapper_class: string = "", video_wrapper_class: string = "ratio ratio-16x9", image_class: string = "", video_class: string = "", lazy: bool = false) %}
+  {% set kind %}{{<media_kind source={source} />}}{% endset %}
+  {% if source is starting_with(pat="http") %}
+    {% set url = source %}
+  {% else %}
+    {% set url = get_url(path=source | trim_start(pat="/")) %}
+  {% endif %}
+
+  {% if kind == "image" %}
+  <figure class="{{ image_wrapper_class }}">
+    <img src="{{ url }}" class="{{ image_class }}" alt="{{ title }}"{% if lazy %} loading="lazy"{% endif %}>
+  </figure>
+  {% else %}
+  <div class="{{ video_wrapper_class }}">
+    {% if kind == "direct" %}
+    <video src="{{ url }}" class="{{ video_class }}" title="{{ title }}" controls playsinline preload="metadata"></video>
+    {% else %}
+    <iframe src="{{<embed_url url={url} />}}" title="{{ title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    {% endif %}
+  </div>
+  {% endif %}
+{% endcomponent project_media %}
+
+{# Turns a share/watch URL into the provider's player URL. Each regex only matches its
+   own provider, so anything unrecognised passes through unchanged. #}
+{% component embed_url(url: string) -%}
+  {%- set result = url
+    | regex_replace(pattern=`^.*youtube[.]com/watch[?]v=([^&#]*).*$`, rep=`https://www.youtube-nocookie.com/embed/$1`)
+    | regex_replace(pattern=`^.*(?:youtu[.]be/|youtube[.]com/(?:shorts|live)/)([^?#/]*).*$`, rep=`https://www.youtube-nocookie.com/embed/$1`)
+    | replace(from="youtube.com/embed/", to="youtube-nocookie.com/embed/")
+    | regex_replace(pattern=`^.*(?:dai[.]ly/)([^?#/]*).*$`, rep=`https://www.dailymotion.com/embed/video/$1`)
+    | regex_replace(pattern=`^.*dailymotion[.]com/video/([^?#_/]*).*$`, rep=`https://www.dailymotion.com/embed/video/$1`) -%}
+  {%- if result is not containing(pat="player.vimeo.com/video/") -%}
+    {%- set result = result | regex_replace(pattern=`^.*vimeo[.]com/([^?#/]*).*$`, rep=`https://player.vimeo.com/video/$1`) -%}
+  {%- endif -%}
+  {{ result }}
+{%- endcomponent embed_url %}

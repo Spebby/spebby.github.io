@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block meta %}
+  {{<page_meta site={config} url={current_url} title={section.title}
+      social_title={config.title ~ " - " ~ section.title}
+      description={section.description} />}}
+{% endblock meta %}
+
+{% block content %}
+  {% set content_page = section %}
+  {% include "partials/page-content.html" %}
+{% endblock content %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block meta %}
+  {# Social image: the thumbnail if it is a still image, else the hero if it is,
+     else the site default (the last match in this loop wins). #}
+  {% set social_image = "" %}
+  {% for candidate in [page.extra.hero | default(value=""), page.extra.thumbnail | default(value="")] %}
+    {% if candidate %}
+      {% set kind %}{{<media_kind source={candidate} />}}{% endset %}
+      {% if kind == "image" %}{% set_global social_image = candidate %}{% endif %}
+    {% endif %}
+  {% endfor %}
+  {{<page_meta site={config} url={current_url} title={page.title} kind="article" image={social_image}
+      description={page.description} />}}
+{% endblock meta %}
+
+{% block content %}
+<div class="page scrollpane">
+  <div class="project-page">
+    <div class="project-layout">
+      <article class="project-main">
+        {% <detail_header item={page} back_path="projects/" back_label="All projects"> %}{% </detail_header> %}
+
+        {% set media_source = page.extra.hero | default(value=page.extra.thumbnail, boolean=true) %}
+        {% if media_source %}
+          {{<project_media source={media_source} title={page.title}
+              image_wrapper_class="project-feature" image_class="project-feature-image"
+              video_wrapper_class="project-feature project-feature--video ratio ratio-16x9" />}}
+        {% endif %}
+
+        {% include "partials/content-body.html" %}
+      </article>
+
+      {% if page.extra.status or page.extra.technologies or page.extra.languages or page.extra.platforms or page.extra.link or page.extra.source or page.extra.credit or page.taxonomies.tags or page.extra.related_posts %}
+      <aside class="project-sidebar" aria-label="Project information">
+        {% if page.extra.status or page.extra.technologies or page.extra.languages or page.extra.platforms %}
+        {% <detail_section title="Project info"> %}
+          <dl class="project-facts">
+            {% if page.extra.status %}
+            <div><dt>Status</dt><dd>{{ page.extra.status }}</dd></div>
+            {% endif %}
+            {% for fact in [["technologies", "Technologies"], ["languages", "Languages"], ["platforms", "Platforms"]] %}
+              {% if page.extra[fact[0]] %}
+              <div><dt>{{ fact[1] }}</dt><dd>{{ page.extra[fact[0]] | join(sep=", ") }}</dd></div>
+              {% endif %}
+            {% endfor %}
+          </dl>
+        {% </detail_section> %}
+        {% endif %}
+
+        {% if page.extra.link or page.extra.source or page.extra.credit %}
+        {% <detail_section title="Links"> %}
+          <div class="d-flex flex-wrap gap-2">
+            {{<project_links extra={page.extra} />}}
+          </div>
+        {% </detail_section> %}
+        {% endif %}
+
+        {{<topics_section tags={page.taxonomies.tags | default(value=[])} date={page.date} />}}
+
+        {% set found = [get_page(path=path, allow_missing=true) for path in page.extra.related_posts | default(value=[])] %}
+        {% set related = [post for post in found if post] %}
+        {{<related_section title="Related writing" pages={related} />}}
+      </aside>
+      {% endif %}
+    </div>
+  </div>
+  <div class="more-indicator"></div>
+</div>
+{% endblock content %}

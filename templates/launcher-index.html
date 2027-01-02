@@ -1,0 +1,59 @@
+{# Everything the launcher (ts/launcher.ts) can open, as plain links. It is fetched the
+   first time the launcher is used. data-kind is the label shown beside each result. #}
+{% component entry(kind: string, title: string, href: string, keywords: string = "") %}
+<li><a href="{{ href | safe }}" data-kind="{{ kind }}" data-keywords="{{ keywords }}">{{ title }}</a></li>
+{% endcomponent entry %}
+
+{% component heading_entries(headings: array, parent: string) %}
+  {% for heading in headings %}
+    {{<entry kind="section" title={parent ~ " › " ~ heading.title} href={heading.permalink} />}}
+    {% if heading.children %}{{<heading_entries headings={heading.children} parent={parent} />}}{% endif %}
+  {% endfor %}
+{% endcomponent heading_entries %}
+
+{% component page_entries(item: map, kind: string) %}
+  {% set words = [item.description | default(value="", boolean=true)] %}
+  {% set terms = [...item.taxonomies.tags | default(value=[]), ...item.taxonomies.categories | default(value=[])] %}
+  {{<entry kind={kind} title={item.title} href={item.permalink} keywords={words[0] ~ " " ~ (terms | join(sep=" "))} />}}
+  {{<heading_entries headings={item.toc} parent={item.title} />}}
+{% endcomponent page_entries %}
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Site index</title></head>
+<body>
+<ul>
+  {{<entry kind="tab" title="home" href={get_url(path="/", trailing_slash=true)} />}}
+  {% for name in ["about", "projects", "blog", "resume", "contact", "settings"] %}
+    {{<entry kind="tab" title={name} href={get_url(path=name ~ "/", trailing_slash=true)} />}}
+  {% endfor %}
+  {% set root = get_section(path="_index.md") %}
+  {% for item in root.pages %}
+    {% if item.slug != "launcher-index" %}{{<heading_entries headings={item.toc} parent={item.title} />}}{% endif %}
+  {% endfor %}
+
+  {% set projects = get_section(path="projects/_index.md") %}
+  {% for item in projects.pages %}
+    {{<page_entries item={item} kind="project" />}}
+    {% for link in [["link", "view project"], ["source", "source"]] %}
+      {% set href = item.extra[link[0]] | default(value="") %}
+      {% if href %}{{<entry kind="link" title={item.title ~ " › " ~ link[1]} href={href} />}}{% endif %}
+    {% endfor %}
+  {% endfor %}
+
+  {% set blog = get_section(path="blog/_index.md") %}
+  {% for item in blog.pages %}{{<page_entries item={item} kind="post" />}}{% endfor %}
+
+  {% for taxonomy in [["tags", "tag"], ["categories", "category"]] %}
+    {{<entry kind="index" title={"all " ~ taxonomy[0]} href={get_url(path=taxonomy[0] ~ "/")} />}}
+    {% set found = get_taxonomy(kind=taxonomy[0]) %}
+    {% for term in found.items %}{{<entry kind={taxonomy[1]} title={term.name} href={term.permalink} />}}{% endfor %}
+  {% endfor %}
+
+  {{<entry kind="index" title="all years" href={get_url(path="years/")} />}}
+  {% set dated = [p for p in [...projects.pages, ...blog.pages] if p.date] %}
+  {% for year, items in dated | group_by(attribute="year") %}
+    {{<entry kind="year" title={year ~ ""} href={get_url(path="years/") ~ "#" ~ year} />}}
+  {% endfor %}
+</ul>
+</body>
+</html>

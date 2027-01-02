@@ -1,0 +1,7 @@
+{# partial, for sites that want different navigation comp #}
+<nav class="tabs" aria-label="Primary navigation">
+  <a class="tab" data-nav href="{{ get_url(path='/', trailing_slash=true) }}">~/home</a>
+  {% for name in ["about", "projects", "blog", "resume", "contact", "settings"] %}
+  <a class="tab" data-nav href="{{ get_url(path=name ~ '/', trailing_slash=true) }}">~/{{ name }}</a>
+  {% endfor %}
+</nav>

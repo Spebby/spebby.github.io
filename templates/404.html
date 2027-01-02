@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block meta %}
+  <title>404 · {{ config.title }}</title>
+  <meta name="description" content="The page you're looking for could not be found.">
+  <meta name="robots" content="noindex">
+{% endblock meta %}
+
+{% block content %}
+<div class="page scrollpane">
+  <h1>404</h1>
+  {# ts/main.ts swaps in the address that was actually requested. #}
+  <pre><code>$ cd <span data-missing-path>/that-page</span>
+cd: no such file or directory
+
+ /\_/\
+( o.o )  nothing here but me
+ &gt; ^ &lt;</code></pre>
+  <p>
+    <a class="btn tui-btn tui-btn-accent" href="{{ get_url(path='/', trailing_slash=true) }}">cd ~</a>
+    <a class="btn tui-btn" href="{{ get_url(path='projects/', trailing_slash=true) }}">ls projects</a>
+    <a class="btn tui-btn" href="{{ get_url(path='blog/', trailing_slash=true) }}">ls blog</a>
+  </p>
+  <div class="more-indicator"></div>
+</div>
+{% endblock content %}

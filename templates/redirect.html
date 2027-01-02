@@ -1,0 +1,4 @@
+{%- set dest = page.extra.to | default(value=get_url(path="/") ~ "#" ~ page.slug) -%}
+{%- set base = config.base_url -%}
+{%- set target = base ~ dest -%}
+{{<redirect_document target={target} />}}

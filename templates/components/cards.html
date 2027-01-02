@@ -1,0 +1,61 @@
+{# Listing cards. #}
+
+{# Outer shell shared by both card types. The data attributes on the wrapper are how
+   ts/content-filter.ts finds and searches cards. #}
+{% component card_shell(item: map, column: string) %}
+<div class="{{ column }}"
+     data-content-filter-card
+     data-content-sort-date="{{ item.date | default(value='') }}"
+     data-content-filter-title="{{ item.title }}"
+     data-content-filter-description="{{ item.description | default(value='') }}">
+  <article class="card tui-card h-100">
+    {{ body }}
+  </article>
+</div>
+{% endcomponent card_shell %}
+
+{% component blog_card(post: map) %}
+  {% <card_shell item={post} column="col-12"> %}
+    <div class="card-body d-flex flex-column">
+      <div class="blog-entry-meta text-body-secondary small mb-2 d-flex flex-wrap gap-3">
+        {% if post.date %}{{<entry_date date={post.date} />}}{% endif %}
+        {% if post.reading_time %}<span>{{ post.reading_time }} min read</span>{% endif %}
+      </div>
+      <h2 class="card-title fs-6 fw-semibold"><a href="{{ post.permalink }}">{{ post.title }}</a></h2>
+      {% if post.description %}<p class="card-text text-body-secondary">{{ post.description }}</p>{% endif %}
+      {{<taxonomy_links tags={post.taxonomies.tags | default(value=[])} categories={post.taxonomies.categories | default(value=[])} filterable={true} class="content-taxonomies mb-3" date={post.date} />}}
+      <div class="mt-auto"><a class="btn tui-btn tui-btn-accent" href="{{ post.permalink }}">Read post</a></div>
+    </div>
+  {% </card_shell> %}
+{% endcomponent blog_card %}
+
+{% component project_card(project: map) %}
+  {% <card_shell item={project} column="col-12 col-xl-4 project-card-item"> %}
+    {% if project.extra.thumbnail %}
+      {{<project_media source={project.extra.thumbnail} title={project.title}
+          image_wrapper_class="ratio ratio-16x9 border-bottom project-card-media"
+          video_wrapper_class="ratio ratio-16x9 border-bottom project-card-media"
+          image_class="object-fit-cover w-100 h-100" video_class="object-fit-cover" lazy={true} />}}
+    {% endif %}
+
+    <div class="card-body d-flex flex-column">
+      <h5 class="card-title fs-6 fw-semibold"><a href="{{ project.permalink }}">{{ project.title }}</a></h5>
+      <p class="card-text text-body-secondary small">{{ project.description }}</p>
+      <div class="mt-auto">
+        {{<taxonomy_links tags={project.taxonomies.tags | default(value=[])} categories={project.taxonomies.categories | default(value=[])} filterable={true} class="content-taxonomies mb-3" date={project.date} />}}
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ project.permalink }}" class="btn tui-btn tui-btn-accent">Details</a>
+          {{<project_links extra={project.extra} />}}
+        </div>
+      </div>
+    </div>
+  {% </card_shell> %}
+{% endcomponent project_card %}
+
+{# External-link buttons; each appears only if the matching `extra` key is set. #}
+{% component project_links(extra: map) %}
+  {% for button in [["link", "View Project"], ["source", "Source"], ["credit", "Image Credit"]] %}
+    {% set href = extra[button[0]] | default(value="") %}
+    {% if href %}<a href="{{ href }}" class="btn tui-btn" target="_blank" rel="noopener noreferrer">{{ button[1] }}</a>{% endif %}
+  {% endfor %}
+{% endcomponent project_links %}

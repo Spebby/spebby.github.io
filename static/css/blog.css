@@ -1,0 +1,332 @@
+/* Long-form content and listings (main site). Sections, in order:
+ *   taxonomy links and index, code blocks, project showcase,
+ *   table of contents, heading permalinks.
+ * Images, figures, galleries and the image viewer are in blog-media.css.
+ */
+
+/* ---------------- taxonomy links and index ---------------- */
+.content-taxonomies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.content-article > header > .content-taxonomies {
+  margin-top: 0.85rem;
+}
+
+.content-taxonomy {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.15rem 0.45rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.content-taxonomy:hover,
+.content-taxonomy:focus-visible {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.content-taxonomy--category {
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+}
+
+.content-taxonomy-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.65rem;
+}
+
+.content-taxonomy-index-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.85rem;
+  color: var(--fg);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+
+.content-taxonomy-index-item:hover,
+.content-taxonomy-index-item:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.content-taxonomy-count {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- code blocks ---------------- */
+.content-code-block {
+  margin: 1.25rem 0;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, #000 30%, transparent);
+  overflow: hidden;
+}
+
+.content-code-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.2rem;
+  padding: 0.3rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.content-code-copy {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.15rem 0.5rem;
+  color: var(--fg);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.content-code-copy:hover,
+.content-code-copy:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.content-code-block pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: transparent !important;
+  tab-size: 4;
+}
+
+.content-code-block pre code {
+  display: block;
+  min-width: max-content;
+  color: inherit;
+  background: transparent;
+}
+
+.content-code-block .giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+
+.content-code-block .giallo-ln {
+  display: inline-block;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0.4em;
+  min-width: 3ch;
+  text-align: right;
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-taxonomy { transition: none; }
+}
+
+
+
+/* ---------------- project showcase ---------------- */
+/* Project showcase information. The sidebar remains deliberately compact;
+   project pages are landing pages, not a second long-form article format. */
+.taxonomy-content-group + .taxonomy-content-group {
+  margin-top: 2rem;
+}
+
+.project-page {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  container-name: project-page;
+  container-type: inline-size;
+}
+
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.project-main {
+  min-width: 0;
+}
+
+.project-sidebar {
+  display: grid;
+  gap: 1.35rem;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+.detail-section {
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.detail-section h2 {
+  margin: 0 0 0.75rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Blog posts stack the same sections under the article; projects move them to a
+   sidebar when there is room. */
+.detail-footer {
+  display: grid;
+  gap: 1.35rem;
+  width: min(100%, var(--content-text-width));
+  margin: 2rem 0 1.35rem;
+}
+
+.project-facts {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.project-facts > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.project-facts dt {
+  color: var(--dim);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.project-facts dd {
+  margin: 0;
+}
+
+.detail-note {
+  margin: 0.65rem 0 0;
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+
+.detail-related {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+@container project-page (min-width: 64rem) {
+  .project-layout {
+    grid-template-columns: minmax(0, 48rem) minmax(14rem, 1fr);
+    column-gap: 2rem;
+  }
+
+  .project-sidebar {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+/* ---------------- table of contents ---------------- */
+/* Blog navigation: only render a TOC when a post has multiple headings. */
+.content-toc {
+  width: min(100%, var(--content-text-width));
+  margin: 1.4rem 0 2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+
+.scrollpane .content-toc > h2 {
+  margin: 0 0 0.65rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.content-toc__list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content-toc__list .content-toc__list {
+  margin: 0.3rem 0 0.1rem 0.65rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--line);
+}
+
+.content-toc a {
+  color: var(--fg);
+  border: 0;
+}
+
+.content-toc a:hover,
+.content-toc a:focus-visible {
+  color: var(--accent);
+}
+
+/* ---------------- heading permalinks ---------------- */
+/* The heading permalink sits just outside the right edge without shifting text. */
+.content-article .content-body :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+}
+
+.content-heading-anchor {
+  position: relative;
+  left: 0.5rem;
+  color: var(--dim) !important;
+  font-family: "Symbols Nerd Font", "Symbols Nerd Font Mono", "FiraCode Nerd Font",
+    "JetBrainsMono Nerd Font", monospace;
+  font-size: 0.8em;
+  font-weight: normal;
+  line-height: 1;
+  text-decoration: none;
+  border: 0 !important;
+  opacity: 0;
+  transition: opacity 120ms ease, color 120ms ease;
+}
+
+.content-body :is(h1, h2, h3, h4, h5, h6):hover > .content-heading-anchor,
+.content-body :is(h1, h2, h3, h4, h5, h6):focus-within > .content-heading-anchor,
+.content-heading-anchor:focus-visible {
+  color: var(--accent) !important;
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .content-heading-anchor { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-heading-anchor { transition: none; }
+}

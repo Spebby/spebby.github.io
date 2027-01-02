@@ -1,0 +1,432 @@
+/* Shared image and figure layout for blog articles and project showcases.
+ *
+ * The markup comes from templates/partials/content-body.html (figures, video) and
+ * ts/content-media.ts (gallery items, side groups, image viewer).
+ * Sections, in order: article and body, figures, video, galleries, side media,
+ * wide-container layout, image viewer, project feature media.
+ */
+
+:root {
+  --content-text-width: 48rem;
+  --content-side-gap: 2rem;
+}
+
+.content-article {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+}
+
+@media (max-width: 820px) {
+  .content-article > header {
+    max-width: none;
+  }
+}
+
+.content-body {
+  width: 100%;
+  display: flow-root;
+  container-name: content-body;
+  container-type: inline-size;
+}
+
+/* Narrow layouts use the available width. The reading-column limit is only
+   applied once the container is wide enough to accommodate the side layout. */
+.content-body > :not(.content-figure) {
+  max-width: none;
+}
+
+.content-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.content-body img:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.content-body p img {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ---------------- figures ---------------- */
+/* Standalone images are figures. Placement is inline unless opted into the rail. */
+.content-body .content-figure {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.75rem 0;
+}
+
+.content-body .content-figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.content-body .content-figure figcaption {
+  margin-top: 0.55rem;
+  color: var(--dim, #929292);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* ---------------- video ---------------- */
+/* Direct video embeds share the same responsive 16:9 frame as hosted embeds. */
+.content-body video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(60dvh, 34rem);
+  margin: 1.75rem 0;
+  background: #000;
+}
+
+.content-body .content-figure--video {
+  width: 100%;
+}
+
+.content-body .content-video {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.content-body .content-video > video {
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+}
+
+/* ---------------- galleries ---------------- */
+/* Inline galleries wrap around the available width. Items grow to use the
+   space, but stay capped so a small gallery does not become oversized. */
+.content-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  justify-content: center;
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.75rem auto;
+}
+
+.content-gallery__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 18rem;
+  justify-self: center;
+  margin: 0;
+}
+
+.content-gallery__item > a {
+  display: block;
+  width: 100%;
+}
+
+.content-gallery__item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.content-gallery__item figcaption {
+  width: 100%;
+  margin-top: 0.55rem;
+  color: var(--dim, #929292);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* ---------------- side media ---------------- */
+/* Side media share a row with their preceding paragraph on wide layouts.
+   Grid gives text and media independent columns, so images never change the
+   reading column width or wrap text around themselves. */
+.content-figure-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "text"
+    "image";
+  row-gap: 0.75rem;
+  margin: 1.75rem 0;
+}
+
+.content-figure-group > p {
+  grid-area: text;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.content-figure-group > :is(.content-figure--side, .content-gallery--side) {
+  grid-area: image;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* ---------------- wide-container layout ---------------- */
+@container content-body (min-width: 63rem) {
+  .content-body > :not(.content-figure):not(.content-figure-group):not(.content-gallery) {
+    max-width: var(--content-text-width);
+  }
+
+  .content-body .content-figure:not(.content-figure--side) {
+    width: min(100%, var(--content-text-width));
+  }
+
+  .content-body > .content-gallery:not(.content-gallery--side) {
+    max-width: var(--content-text-width);
+    margin-inline: 0;
+  }
+
+  .content-figure-group {
+    grid-template-columns: minmax(0, var(--content-text-width)) minmax(0, 1fr);
+    grid-template-areas: "text image";
+    column-gap: var(--content-side-gap);
+    row-gap: 0;
+    max-width: none;
+  }
+
+  .content-figure-group > :is(.content-figure--side, .content-gallery--side) {
+    width: 100%;
+    max-width: none;
+  }
+
+  .content-figure-group > .content-figure--side img {
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(32dvh, 22rem);
+    object-fit: contain;
+    object-position: top center;
+  }
+
+  /* A side gallery is vertical only while it occupies the side rail. */
+  .content-gallery--side {
+    grid-template-columns: minmax(0, 18rem);
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .content-gallery--side .content-gallery__item {
+    width: 100%;
+  }
+}
+
+/* ---------------- image viewer ---------------- */
+/* The native dialog enters the browser top layer, above the site frame and shader.
+   Its backdrop stays transparent so the article remains visible behind the image. */
+.content-image-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+}
+
+.content-image-viewer::backdrop {
+  background: #1111116e;
+}
+
+.content-image-viewer__figure {
+  position: absolute;
+  inset: 3.5rem 4.5rem 1.25rem;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+/* The stage gets only the space left after the caption. Avoid percentage
+   heights here: the flex item's resolved height is the image's actual bound. */
+.content-image-viewer__stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.content-image-viewer__image {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 28%);
+  cursor: default;
+}
+
+.content-image-viewer__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: min(100%, 80ch);
+  max-height: 25dvh;
+  flex: 0 1 auto;
+  overflow: auto;
+  box-sizing: border-box;
+  margin: 0.75rem 0 0;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg);
+  text-align: center;
+  line-height: 1.45;
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+.content-image-viewer__caption-text[hidden] {
+  display: none;
+}
+
+.content-image-viewer__count {
+  color: var(--dim);
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+.content-image-viewer__button {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+.content-image-viewer__button:hover,
+.content-image-viewer__button:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #000;
+}
+
+.content-image-viewer__button[hidden] {
+  display: none;
+}
+
+.content-image-viewer__close {
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+}
+
+.content-image-viewer__previous,
+.content-image-viewer__next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.content-image-viewer__previous {
+  left: 1rem;
+}
+
+.content-image-viewer__next {
+  right: 1rem;
+}
+
+@media (max-width: 820px) {
+  .content-image-viewer__figure {
+    inset: 3.5rem 2.75rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .content-image-viewer__button {
+    width: 2.35rem;
+    height: 2.35rem;
+    font-size: 1.5rem;
+  }
+
+  .content-image-viewer__close {
+    top: max(0.5rem, env(safe-area-inset-top));
+    right: 0.5rem;
+  }
+
+  .content-image-viewer__previous {
+    left: 0.25rem;
+  }
+
+  .content-image-viewer__next {
+    right: 0.25rem;
+  }
+
+  .content-image-viewer__caption {
+    gap: 0.35rem;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.875rem;
+  }
+}
+
+
+
+/* ---------------- project feature media ---------------- */
+.project-feature {
+  width: 100%;
+  max-width: var(--content-text-width);
+  margin: 1.5rem 0;
+}
+
+.project-feature-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(60dvh, 34rem);
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.project-feature--video {
+  max-width: var(--content-text-width);
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+
+@media (max-width: 820px) {
+  .project-feature {
+    margin-block: 1.1rem;
+  }
+}
+
+.project-card-media {
+  margin: 0;
+}

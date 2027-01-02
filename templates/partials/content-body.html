@@ -1,0 +1,35 @@
+{# Upgrades Markdown images into figures and videos, in stages:
+
+     ![alt](src)                  alone in a paragraph -> <figure>
+     ![alt](src "caption")        ... with a <figcaption>
+     ... followed by {position=right}                  -> side figure
+     video files (any of the above, or inline in text) -> <video>
+
+   src is never rewritten, so page-bundle-relative paths keep resolving. #}
+{% set video_ext %}{{<video_extensions />}}{% endset %}
+{% set video_src = `[^"]+[.](?i:` ~ video_ext ~ `)(?:[?#][^"]*)?` %}
+
+{# Regex fragments. `image` is exactly what Markdown emits for one image. #}
+{% set image = `(?P<img><img src="[^"]*" alt="[^"]*"(?: title="[^"]*")?[[:space:]]*/>)` %}
+{# The marker may be on the next line, or in a paragraph of its own. #}
+{% set marker = `(?:</p>[[:space:]]*<p>[[:space:]]*)?[{]position=right[}]` %}
+{% set figure = `(?P<open><figure class="content-figure[^"]*">)(?P<img><img src="[^"]*" alt="[^"]*")` %}
+
+{% set side_pattern = `<p>[[:space:]]*` ~ image ~ `[[:space:]]*` ~ marker ~ `[[:space:]]*</p>` %}
+{% set inline_pattern = `<p>[[:space:]]*` ~ image ~ `[[:space:]]*</p>` %}
+{% set caption_pattern = figure ~ ` title="(?P<caption>[^"]+)"[[:space:]]*/></figure>` %}
+{% set bare_pattern = figure ~ `(?: title="")?[[:space:]]*/>` %}
+{% set video_figure_pattern = `<figure class="(?P<class>content-figure[^"]*)"><img src="(?P<src>` ~ video_src ~ `)" alt="(?P<alt>[^"]*)">(?P<caption><figcaption>[^<]*</figcaption>)?</figure>` %}
+{% set inline_video_pattern = `<img src="(?P<src>` ~ video_src ~ `)" alt="(?P<alt>[^"]*)"(?: title="[^"]*")?[[:space:]]*/>` %}
+
+{% set rendered_content = page.content
+  | regex_replace(pattern=side_pattern, rep=`<figure class="content-figure content-figure--side">${img}</figure>`)
+  | regex_replace(pattern=inline_pattern, rep=`<figure class="content-figure">${img}</figure>`)
+  | regex_replace(pattern=caption_pattern, rep=`${open}${img}><figcaption>${caption}</figcaption></figure>`)
+  | regex_replace(pattern=bare_pattern, rep=`${open}${img}>`)
+  | regex_replace(pattern=video_figure_pattern, rep=`<figure class="${class} content-figure--video"><div class="content-video ratio ratio-16x9"><video src="${src}" title="${alt}" aria-label="${alt}" controls playsinline preload="metadata"></video></div>${caption}</figure>`)
+  | regex_replace(pattern=inline_video_pattern, rep=`<video src="${src}" class="content-video__player" title="${alt}" aria-label="${alt}" controls playsinline preload="metadata"></video>`)
+%}
+<div class="content-body" data-content-body>
+  {{ rendered_content | safe }}
+</div>

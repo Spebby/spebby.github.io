@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block meta %}
+  {% <page_meta site={config} url={current_url} title={page.title} kind="article"
+      description={page.description}> %}
+    {% if page.date %}
+    <meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
+    {% endif %}
+    {% if page.updated %}
+    <meta property="article:modified_time" content="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
+    {% endif %}
+  {% </page_meta> %}
+  {{<blog_feed_link site_title={config.title} />}}
+{% endblock meta %}
+
+{% block content %}
+<div class="page scrollpane">
+  <article class="content-article">
+    {% <detail_header item={page} back_path="blog/" back_label="All posts"> %}
+      <div class="blog-entry-meta">
+        {% if page.date %}{{<entry_date date={page.date} />}}{% endif %}
+        {% if page.updated %}<span>Updated {{ page.updated | date(format='%B %d, %Y') }}</span>{% endif %}
+        {% if page.reading_time %}<span>{{ page.reading_time }} min read</span>{% endif %}
+      </div>
+    {% </detail_header> %}
+
+    {% set toc_length = page.toc | length %}
+    {% set show_toc = toc_length > 1 %}
+    {% if toc_length == 1 and page.toc[0].children | length > 0 %}
+      {% set show_toc = true %}
+    {% endif %}
+    {% if show_toc %}
+      <nav class="content-toc" aria-label="Table of contents">
+        <h2>Contents</h2>
+        {{<toc_list headings={page.toc} />}}
+      </nav>
+    {% endif %}
+
+    {% include "partials/content-body.html" %}
+
+  {# Related projects are backlinks: every project listing this post in `extra.related_posts`. #}
+  {% set section = get_section(path="projects/_index.md") %}
+  {% set related = [p for p in section.pages if page.relative_path in p.extra.related_posts | default(value=[])] %}
+  <footer class="detail-footer">
+    {{<topics_section tags={page.taxonomies.tags | default(value=[])} date={page.date} />}}
+    {{<related_section title="Related projects" pages={related} />}}
+  </footer>
+  </article>
+
+  <nav class="blog-post-nav" aria-label="Post navigation">
+    {% if page.higher %}<a href="{{ page.higher.permalink }}">← {{ page.higher.title }}</a>{% endif %}
+    {% if page.lower %}<a href="{{ page.lower.permalink }}">{{ page.lower.title }} →</a>{% endif %}
+  </nav>
+  <div class="more-indicator"></div>
+</div>
+{% endblock content %}

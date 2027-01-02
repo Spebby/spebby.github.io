@@ -1,0 +1,45 @@
+{# Renders a home section or a regular page using its existing extra.layout metadata. #}
+{% set extra = content_page.extra %}
+{% if extra.layout == "split" %}
+<div class="page split">
+  <div class="pane pane-info scrollpane">
+    {{<page_heading title={content_page.title} tagline={extra.tagline | default(value="")} />}}
+    {{ content_page.content | safe }}
+    {% if extra.profiles %}
+    <nav class="d-flex flex-wrap" aria-label="Profiles">
+      {% for p in extra.profiles %}
+      <a class="tui-icon-link" href="{{ p.url }}" aria-label="{{ p.label }}" data-label="{{ p.display }}" style="--icon:url('{{ get_url(path='icons/' ~ p.icon ~ '.svg') }}')"></a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+    <div class="more-indicator"></div>
+  </div>
+
+  <div class="pane pane-cards scrollpane">
+    {% if extra.featured or extra.all_projects %}
+      {% if extra.featured %}
+        {% set project_source = get_section(path="projects/_index.md") %}
+        {% set project_featured = extra.featured %}
+        {% set project_featured_only = true %}
+        {% set project_show_filters = false %}
+      {% else %}
+        {% set project_source = content_page %}
+        {% set project_featured = [] %}
+        {% set project_featured_only = false %}
+        {% set project_show_filters = true %}
+      {% endif %}
+      {% include "partials/project-grid.html" %}
+    {% endif %}
+    <div class="more-indicator"></div>
+  </div>
+</div>
+{% else %}
+<div class="page scrollpane">
+  {{<page_heading title={content_page.title} tagline={extra.tagline | default(value="")} />}}
+  {% if extra.links and extra.links_first %}{% include "partials/links.html" %}{% endif %}
+  {{ content_page.content | safe }}
+  {% if extra.links and not extra.links_first %}{% include "partials/links.html" %}{% endif %}
+  {% if extra.layout == "settings" %}<div id="settingsRoot"></div>{% endif %}
+  <div class="more-indicator"></div>
+</div>
+{% endif %}

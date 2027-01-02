@@ -1,0 +1,23 @@
+/* MAIN SITE ONLY. Shader backdrop: the fallback gradient and the canvas's layout.
+   ts/terrain.ts only sizes the drawing buffer and hides the canvas if WebGL fails. */
+body.shader-fallback {
+    background: radial-gradient(
+        circle at 30% 20%,
+        #1c1a22,
+        #08080a 70%
+    );
+}
+
+#terrain-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    pointer-events: none;
+
+    /* Must not be negative: the canvas would disappear behind body's background.
+     * .panel is positioned and comes later in the DOM, so it still paints on top.
+     */
+    z-index: 0;
+}
